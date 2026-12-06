@@ -1,0 +1,23 @@
+{
+ "era_label": "Icons",
+ "new_sets": ["IC27"],
+ "ref_players": 546,
+ "top_n_leaders": 10,
+ "class_weights": {"tournoi": 0.6667, "reco": 0.3333},
+ "active_sources": ["tournoi"],
+ "event_label": "qualifiers officiels Icons (Planetary Qualifiers Premier)",
+ "page_warning": "Page <b>provisoire</b> : seuls les qualifiers officiels Icons du {first} au {last} sont comptés ({n_events} tournois). Les résultats SWUStats (parties en ligne) sont mis de côté jusqu'au prochain set. Échantillon encore petit : un leader très présent peut sortir par simple effet de volume.",
+ "decks_warning": "Page <b>provisoire</b> : moyenne des decks du top cut des qualifiers officiels Icons du {first} au {last} (Competitive Hub). Petit échantillon. Cartes triées par coût croissant. Les lignes dorées sont des cartes du set Icons 2027.",
+ "exclus": [
+  {"nom": "Wang Thonglang", "date": "2026-11-28", "joueurs": 7, "raison": "3 rondes suisses, pas de top cut"},
+  {"nom": "TwoMoons Championship", "date": "2026-11-28", "joueurs": 27, "raison": "en cours"}
+ ],
+ "alias": {"Hemlock|HMW": "Doctor Hemlock", "Ezra|ASH": "Ezra Bridger", "Admiral Sloane|ASH": "Grand Admiral Sloane"},
+ "bases": {
+  "Blue": ["Bleue (30 PV)", "HMW_022"], "Red": ["Rouge (30 PV)", "SEC_024"], "Yellow": ["Jaune (30 PV)", "SEC_026"], "Green": ["Verte (30 PV)", "SEC_021"],
+  "Blue Force": ["Bleue Force (28 PV)", "LOF_020"], "Yellow Force": ["Jaune Force (28 PV)", "LOF_029"], "Green Force": ["Verte Force (28 PV)", "LOF_023"],
+  "Blue 27hp Multiaspect": ["Bleue 27 PV", "LAW_020"], "Yellow 27hp Multiaspect": ["Jaune 27 PV", "LAW_028"], "Red 27hp Multiaspect": ["Rouge 27 PV", "LAW_027"], "Green 27hp Multiaspect": ["Verte 27 PV", "LAW_022"],
+  "Data Vault": ["Crypte des Données", "JTL_024"], "Colossus": ["Colossus", "JTL_021"], "Lake Country": ["Région des Lacs", "JTL_031"],
+  "Mystic Monastery": ["Monastère Mystique", "LOF_022"], "Vergence Temple": ["Temple de la Vergence", "LOF_019"]
+ }
+}
