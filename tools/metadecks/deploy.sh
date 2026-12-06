@@ -2,8 +2,8 @@
 # Usage: deploy.sh <dossier_out> "<message commit>"   (out = sortie de build_meta/build_decks ; SWU_WORK/out)
 # Publie sur GitHub : pages méta + decks types + icônes + carte d'accueil + copie des scripts/données (tools/metadecks/). Jamais de force-push.
 set -e
-R=/home/claude/team-ar; O="$(realpath "$1")"; MSG="${2:-Mise à jour méta + decks types}"; H="$(dirname "$(realpath "$0")")"
-cd $R && git pull --ff-only -q
+R=${SWU_REPO:-/home/claude/team-ar}; O="$(realpath "$1")"; MSG="${2:-Mise à jour méta + decks types}"; H="$(dirname "$(realpath "$0")")"
+cd $R; [ -n "$SWU_DRY" ] || git pull --ff-only -q
 mkdir -p img tools/metadecks
 # pages générées : on retire les anciennes pages deck_type_* listées dans le manifeste précédent mais plus produites
 [ -f tools/metadecks/generated.txt ] && for f in $(cat tools/metadecks/generated.txt); do [ -f "$O/$f" ] || git rm -q --ignore-unmatch "$f"; done
@@ -19,4 +19,4 @@ git commit -q -m "$MSG
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01PSL7uc18MjjRa9o7DTnrVE"
-git push origin main
+[ -n "$SWU_DRY" ] && echo '(dry-run : pas de push)' || git push origin main
