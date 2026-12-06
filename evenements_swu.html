@@ -111,6 +111,14 @@
   @media (max-width:700px) { body { padding:20px 10px 48px; } }
   footer { margin-top:40px; color:var(--muted); font-size:0.8rem; line-height:1.6; }
   footer h3 { color:var(--text); font-size:0.95rem; margin-bottom:6px; }
+#swucal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px}
+.swucal-card{position:relative;background:#161b26;color:#e8ecf4;border:1px solid #3a4560;border-radius:14px;padding:20px 20px 14px;max-width:360px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.6);font-family:inherit}
+.swucal-card h3{margin:0 0 8px;font-size:1.05rem}
+.swucal-ev{margin:0 0 12px;font-size:.9rem;line-height:1.35}.swucal-ev span{color:#9aa6bf;font-size:.8rem}
+.swucal-b{display:block;box-sizing:border-box;width:100%;text-align:center;padding:9px 10px;margin:6px 0;border-radius:9px;border:1px solid #4a5a80;background:#1f2940;color:#e8ecf4;font-size:.9rem;text-decoration:none;cursor:pointer;font-family:inherit}
+.swucal-b:hover{background:#2a3a5e}
+.swucal-x{position:absolute;top:8px;right:10px;background:none;border:0;color:#9aa6bf;font-size:1rem;cursor:pointer}
+.swucal-f{display:flex;justify-content:space-between;margin-top:8px}.swucal-f button{background:none;border:0;color:#9aa6bf;font-size:.78rem;cursor:pointer;text-decoration:underline;font-family:inherit}
 </style>
 </head>
 <body>
@@ -360,6 +368,82 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbwvfUSQ2lMmEBfTmXTJuWak
   });
   buildFilters(); applyFilters();
 
+
+// ---------- Ajout au calendrier (popup après inscription / intérêt) ----------
+const SWUCAL = (function () {
+  const pad = n => String(n).padStart(2, '0');
+  const DUR = { planetary: 8, showdown: 8, sector: 8, galactic: 8, regional: 8, weekly: 3, training: 3 };
+  function parse(info) { // info: {date:'YYYY-MM-DD', time:'HH:MM'|null, type, title, location, url, status}
+    const [y, m, d] = info.date.split('-').map(Number);
+    const ymd = (Y, M, D) => '' + Y + pad(M) + pad(D);
+    const fmtDay = dt => ymd(dt.getFullYear(), dt.getMonth() + 1, dt.getDate());
+    const out = { allDay: !info.time };
+    if (out.allDay) {
+      const n = new Date(y, m - 1, d + 1);
+      out.g = ymd(y, m, d) + '/' + fmtDay(n);
+      out.ics = [ymd(y, m, d), fmtDay(n)];
+      out.o = [info.date, n.getFullYear() + '-' + pad(n.getMonth() + 1) + '-' + pad(n.getDate())];
+    } else {
+      const [hh, mm] = info.time.split(':').map(Number), h = DUR[info.type] || 3;
+      const s = new Date(y, m - 1, d, hh, mm), e = new Date(y, m - 1, d, hh + h, mm);
+      const f = t => fmtDay(t) + 'T' + pad(t.getHours()) + pad(t.getMinutes()) + '00';
+      const fo = t => t.getFullYear() + '-' + pad(t.getMonth() + 1) + '-' + pad(t.getDate()) + 'T' + pad(t.getHours()) + ':' + pad(t.getMinutes()) + ':00';
+      out.g = f(s) + '/' + f(e); out.ics = [f(s), f(e)]; out.o = [fo(s), fo(e)];
+    }
+    return out;
+  }
+  function title(info) { return (info.status === 'inscrit' ? '✅ ' : '❓ ') + info.title + (info.status === 'inscrit' ? '' : ' (intéressé)'); }
+  function desc(info) { return 'Team AR (Alliance Rebelle)' + (info.url ? '\n' + info.url : ''); }
+  function links(info) {
+    const p = parse(info), t = title(info), q = encodeURIComponent;
+    return {
+      google: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + q(t) + '&dates=' + p.g + '&location=' + q(info.location || '') + '&details=' + q(desc(info)),
+      outlook: b => b + '/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject=' + q(t) + '&startdt=' + q(p.o[0]) + '&enddt=' + q(p.o[1]) + (p.allDay ? '&allday=true' : '') + '&location=' + q(info.location || '') + '&body=' + q(desc(info)),
+      ics() {
+        const esc = s => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+        const dt = p.allDay ? ';VALUE=DATE:' : ':';
+        const stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
+        return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Team AR//SWU//FR', 'BEGIN:VEVENT', 'UID:' + (info.id || info.date) + '@team-ar', 'DTSTAMP:' + stamp,
+          'DTSTART' + dt + p.ics[0], 'DTEND' + dt + p.ics[1], 'SUMMARY:' + esc(t), 'LOCATION:' + esc(info.location || ''), 'DESCRIPTION:' + esc(desc(info)), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+      }
+    };
+  }
+  function skip() { try { return localStorage.getItem('swu_nocal') === '1'; } catch (e) { return false; } }
+  function show(info) {
+    if (skip() || !info || !info.date) return;
+    const L = links(info); let box = document.getElementById('swucal');
+    if (box) box.remove();
+    box = document.createElement('div'); box.id = 'swucal';
+    const e = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+    box.innerHTML = '<div class="swucal-card" role="dialog" aria-label="Ajouter au calendrier"><button class="swucal-x" aria-label="Fermer">✕</button>' +
+      '<h3>📅 Ajouter à ton calendrier ?</h3><p class="swucal-ev">' + e(title(info)) + '<br><span>' + e(info.date.split('-').reverse().join('/') + (info.time ? ' · ' + info.time.replace(':', 'h') : ' · journée entière')) + '</span></p>' +
+      '<a class="swucal-b" target="_blank" rel="noopener" href="' + e(L.google) + '">Google Agenda</a>' +
+      '<a class="swucal-b" target="_blank" rel="noopener" href="' + e(L.outlook('https://outlook.live.com')) + '">Outlook.com</a>' +
+      '<a class="swucal-b" target="_blank" rel="noopener" href="' + e(L.outlook('https://outlook.office.com')) + '">Outlook 365 (pro)</a>' +
+      '<button class="swucal-b" id="swucal-ics">Fichier .ics (Apple, Outlook bureau…)</button>' +
+      '<div class="swucal-f"><button id="swucal-later">Plus tard</button><button id="swucal-never">Ne plus demander</button></div></div>';
+    document.body.appendChild(box);
+    const close = () => box.remove();
+    box.addEventListener('click', ev => { if (ev.target === box || ev.target.closest('.swucal-x') || ev.target.id === 'swucal-later' || ev.target.closest('a.swucal-b')) close(); });
+    box.querySelector('#swucal-never').onclick = () => { try { localStorage.setItem('swu_nocal', '1'); } catch (x) {} close(); };
+    box.querySelector('#swucal-ics').onclick = () => {
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([L.ics()], { type: 'text/calendar;charset=utf-8' }));
+      a.download = 'evenement-swu.ics'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); close();
+    };
+  }
+  return { show };
+})();
+
+  function calInfo(id, status) {
+    const tr = document.querySelector('tr[data-id="' + id + '"]'); if (!tr) return null;
+    const td = tr.children, m = id.match(/^(\d{4}-\d{2}-\d{2})_([a-z]+)_/); if (!m) return null;
+    const name = td[2].textContent.replace(/\s+/g, ' ').trim(), tm = name.match(/(\d{1,2})h(\d{2})?/);
+    const href = tr.querySelector('a.linkbtn');
+    return { id, date: m[1], type: m[2], status, title: name.replace(/\s*\(portes[^)]*\)/, ''), time: tm ? pad2(tm[1]) + ':' + (tm[2] || '00') : null,
+      location: td[4].textContent.replace(/\s*\(~[^)]*\)/, '').replace(/\s+/g, ' ').trim(), url: href ? href.href : '' };
+  }
+  const pad2 = n => String(n).padStart(2, '0');
+
   // ---------- Team AR : 3 colonnes ----------
   function render() {
     buildInitials();
@@ -436,7 +520,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbwvfUSQ2lMmEBfTmXTJuWak
     await load();
     if (okMsg) {
       const applied = leaving ? !regs.some(r => r.id === id && mine(r)) : regs.some(r => r.id === id && mine(r) && r.status === status);
-      if (applied) toast(okMsg, true); else toast('Le script Google n’est pas à jour : redéploie la dernière version (voir instructions).');
+      if (applied) { toast(okMsg, true); if (!leaving && status !== 'nodispo') SWUCAL.show(calInfo(id, status)); } else toast('Le script Google n’est pas à jour : redéploie la dernière version (voir instructions).');
     }
   });
 
