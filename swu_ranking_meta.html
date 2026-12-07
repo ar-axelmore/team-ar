@@ -21,7 +21,7 @@ a.t10{display:flex;align-items:center;gap:10px;background:#171b21;border:1px sol
 a.t10 span{display:flex;flex-direction:column}
 th.sortable{cursor:pointer;user-select:none}th.sortable:hover{color:#e6e8eb}
 .flt{display:flex;gap:8px;margin:8px 0}.fbtn{background:#161a20;color:#c9cfd8;border:1px solid #2a2f38;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}.fbtn[aria-pressed="true"]{background:#2b3a52;border-color:#5a8fd8;color:#fff}
-</style></head><body>
+</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"><link rel="stylesheet" href="css/chrome.css"></head><body><div id="site-header"></div>
 <div class="site-brand">Alliance Rebelle</div>
 <div class="back-nav"><a href="index.html">← Retour à l'accueil</a> · <a href="swu_decks_types.html">Tous les decks types</a></div>
 <h1>Méta Icons — classement des archétypes (leader + base)</h1>
@@ -41,4 +41,4 @@ ths.forEach(function(t,j){t.addEventListener('click',function(){if(cur.k===j)cur
 rows.slice().sort(function(a,b){var u=+a.cells[3+j].dataset.v,v=+b.cells[3+j].dataset.v;return (u-v)*cur.d||a._i-b._i}).forEach(function(r){tb.appendChild(r)});mark()})});
 [].slice.call(document.querySelectorAll('.fbtn')).forEach(function(b){b.addEventListener('click',function(){F[b.dataset.f]=!F[b.dataset.f];b.setAttribute('aria-pressed',String(F[b.dataset.f]));apply()})});mark()})();</script>
 
-</body></html>
+<div id="site-footer"></div><script src="js/site.js"></script></body></html>
