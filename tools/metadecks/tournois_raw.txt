@@ -1,3 +1,165 @@
+#Lebanon|2026-12-06|42|8|planetary-qualifier-2026-12-06-spellbound-gaming-and-collectibles-lebanon-oh
+1 Darth Maul (LOF) - Blue Force
+2 Kazuda Xiono (JTL) - Data Vault
+3 Vel Sartha (LAW) - Green
+4 Mace Windu (IC27) - Red
+5 Greef Karga (ASH) - Red
+6 Vel Sartha (LAW) - Red
+7 Greef Karga (ASH) - Green 27hp Multiaspect
+8 Darth Maul (LOF) - Blue Force
+#Southampton|2026-12-06|47|8|planetary-qualifier-2026-12-06-board-in-the-city-southampton
+1 Darth Maul (LOF) - Blue Force
+2 Mace Windu (IC27) - Blue
+3 Boba Fett (JTL) - Blue
+4 Mace Windu (IC27) - Red
+5 Bossk (HMW) - Red
+6 Lando Calrissian (LAW) - Yellow
+7 Mace Windu (IC27) - Red
+8 Obi-Wan Kenobi (LOF) - Vergence Temple
+#Piossasco|2026-12-06|33|8|planetary-qualifier-2026-12-06-la-quarta-era-piossasco
+1 Dedra Meero (SEC) - Colossus
+2 Mother Talzin (LOF) - Green Force
+3 Mace Windu (IC27) - Blue
+4 Ahsoka Tano (ASH) - Yellow 27hp Multiaspect
+5 Mace Windu (IC27) - Blue
+6 Hemlock (HMW) - Data Vault
+7 Greef Karga (ASH) - Red
+8 Dedra Meero (SEC) - Colossus
+#Athens|2026-12-06|23|8|planetary-qualifier-2026-12-06-no-label-x-athens
+1 Obi-Wan Kenobi (LOF) - Blue Force
+2 Hemlock (HMW) - Red
+3 Luke Skywalker (JTL) - Yellow 27hp Multiaspect
+4 Dedra Meero (SEC) - Yellow
+5 Lando Calrissian (LAW) - Blue
+6 Hemlock (HMW) - Red
+7 Darth Vader (IC27) - Yellow
+8 Luke Skywalker (JTL) - Green
+#Périgueux|2026-12-06|45|8|planetary-qualifier-2026-12-06-apothicarte-perigueux
+1 Lando Calrissian (LAW) - Blue
+2 Mace Windu (IC27) - Blue
+3 Bossk (HMW) - Red
+4 Boba Fett (JTL) - Lake Country
+5 Luke Skywalker (JTL) - Green
+6 Darth Vader (IC27) - Yellow
+7 Mace Windu (IC27) - Blue
+8 Darth Vader (IC27) - Yellow
+#Altamonte Springs|2026-12-05|43|8|planetary-qualifier-2026-12-05-the-collective-comics-games-altamonte-springs
+1 Lando Calrissian (LAW) - Blue
+2 Kylo Ren (IC27) - Yellow 27hp Multiaspect
+3 Kylo Ren (LOF) - Yellow
+4 Lando Calrissian (LAW) - Blue
+5 Sabé (SEC) - Yellow
+6 Greef Karga (ASH) - Red
+7 Mace Windu (IC27) - Blue
+8 Lando Calrissian (LAW) - Blue
+#Rochester|2026-12-05|28|8|planetary-qualifier-2026-12-05-rochester-ccg-rochester
+1 Lando Calrissian (LAW) - Blue
+2 Mace Windu (IC27) - Red
+3 Dedra Meero (SEC) - Colossus
+4 Hemlock (HMW) - Red
+5 Mace Windu (IC27) - Blue
+6 Shin Hati (ASH) - Red
+7 Lando Calrissian (LAW) - Blue
+8 Baylan Skoll (ASH) - Yellow
+#Menifee|2026-12-05|58|8|planetary-qualifier-2026-12-05-ready-set-game-menifee-ca
+1 Mace Windu (IC27) - Red
+2 Mace Windu (IC27) - Blue
+3 Wicket (HMW) - Green
+4 Mace Windu (IC27) - Blue
+5 Darth Vader (JTL) - Yellow
+6 Hemlock (HMW) - Red
+7 Hemlock (HMW) - Red
+8 Lando Calrissian (LAW) - Blue
+#Yukon|2026-12-05|29|8|planetary-qualifier-2026-12-05-primal-nerds-yukon
+1 Baylan Skoll (ASH) - Red
+2 Hemlock (HMW) - Red
+3 Mace Windu (IC27) - Red
+4 Mother Talzin (LOF) - Yellow Force
+5 Lando Calrissian (LAW) - Yellow
+6 Dedra Meero (SEC) - Colossus
+7 Boba Fett (JTL) - Blue
+8 Darth Maul (LOF) - Blue Force
+#Greer|2026-12-05|59|8|planetary-qualifier-2026-12-05-not-just-gamin-greer
+1 Hemlock (HMW) - Data Vault
+2 Boba Fett (JTL) - Blue
+3 Hemlock (HMW) - Yellow
+4 Hemlock (HMW) - Red
+5 Boba Fett (JTL) - Blue
+6 Mace Windu (IC27) - Blue
+7 Hemlock (HMW) - Red
+8 Darth Vader (HMW) - Green
+#Lincoln|2026-12-05|45|8|planetary-qualifier-2026-12-05-hobbytown-lincoln-lincoln
+1 Mace Windu (IC27) - Red
+2 Mace Windu (IC27) - Blue
+3 Mace Windu (IC27) - Blue
+4 Hemlock (HMW) - Red
+5 Luke Skywalker (ASH) - Green
+6 Mace Windu (IC27) - Blue
+7 Wicket (HMW) - Green 27hp Multiaspect
+8 Boba Fett (JTL) - Lake Country
+#Mobile|2026-12-05|22|8|planetary-qualifier-2026-12-05-gamers-n-geeks-mobile
+1 Lando Calrissian (LAW) - Yellow
+2 Luke Skywalker (JTL) - Data Vault
+3 Hemlock (HMW) - Red
+4 Darth Vader (LAW) - Blue
+5 Kylo Ren (IC27) - Yellow 27hp Multiaspect
+6 Grand Admiral Thrawn (JTL) - Yellow Force
+7 Lando Calrissian (LAW) - Blue
+8 Boba Fett (JTL) - Lake Country
+#Austin|2026-12-05|36|8|planetary-qualifier-2026-12-05-game-kastle-austin-austin
+1 Hemlock (HMW) - Data Vault
+2 Hemlock (HMW) - Data Vault
+3 Luke (IC27) - Blue
+4 Mace Windu (IC27) - Green Force
+5 Kylo Ren (IC27) - Yellow 27hp Multiaspect
+6 Mace Windu (IC27) - Blue Force
+7 Vel Sartha (LAW) - Red 27hp Multiaspect
+8 Vel Sartha (LAW) - Red 27hp Multiaspect
+#Herriman|2026-12-05|40|8|planetary-qualifier-2026-12-05-galaxy-of-games-herriman
+1 Lando Calrissian (LAW) - Blue 27hp Multiaspect
+2 Darth Vader (IC27) - Yellow
+3 Mace Windu (IC27) - Blue
+4 Obi-Wan Kenobi (LOF) - Vergence Temple
+5 Darth Maul (IC27) - Blue
+6 The Mandalorian (ASH) - Colossus
+7 Darth Maul (LOF) - Blue Force
+8 Leia Organa (IBH) - Blue
+#Queretaro|2026-12-05|22|8|planetary-qualifier-2026-12-05-the-champion-s-gallery-queretaro
+1 Lando Calrissian (LAW) - Blue
+2 Darth Sidious (HMW) - Green
+3 Hemlock (HMW) - Red
+4 Hemlock (HMW) - Red
+5 Hemlock (HMW) - Red
+6 Mace Windu (IC27) - Blue
+7 Lando Calrissian (LAW) - Data Vault
+8 Admiral Piett (JTL) - Red
+#Madrid|2026-12-05|87|8|planetary-qualifier-2026-12-05-jupiter-madrid-norte-madrid
+1 Mother Talzin (LOF) - Mystic Monastery
+2 Mace Windu (IC27) - Blue
+3 Hemlock (HMW) - Red
+4 Mace Windu (IC27) - Blue
+5 Darth Vader (JTL) - Yellow
+6 Ahsoka Tano (ASH) - Yellow
+7 Hemlock (HMW) - Data Vault
+8 Hemlock (HMW) - Red
+#Brno|2026-12-05|34|8|planetary-qualifier-2026-12-05-hero-comics-brno
+1 Darth Sidious (HMW) - Green
+2 Bossk (HMW) - Red
+3 Mace Windu (IC27) - Red
+4 Darth Vader (JTL) - Yellow 27hp Multiaspect
+5 Bossk (HMW) - Red
+6 Boba Fett (JTL) - Lake Country
+7 Lando Calrissian (LAW) - Blue
+8 Bossk (HMW) - Red
+#Concord|2026-12-05|29|8|planetary-qualifier-2026-12-05-401-games-vaughan-concord
+1 Boba Fett (JTL) - Blue
+2 Hemlock (HMW) - Red
+3 Mace Windu (IC27) - Blue
+4 Jyn Erso (LAW) - Red
+5 Lando Calrissian (LAW) - Blue
+6 Lando Calrissian (LAW) - Blue
+7 Lando Calrissian (LAW) - Yellow
+8 The Mandalorian (ASH) - Colossus
 #São Paulo|2026-11-29|51|8|planetary-qualifier-2026-11-29-meruru-liberdade-sao-paulo
 1 Hemlock (HMW) - Red
 2 Boba Fett (JTL) - Lake Country

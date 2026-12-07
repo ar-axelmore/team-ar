@@ -1,0 +1,10 @@
+deck_type_boba-fett-any-methods-necessary-bleue.html
+deck_type_bossk-cruel-hunter-rouge.html
+deck_type_darth-maul-sith-revealed-nightsister-lair.html
+deck_type_darth-vader-victor-squadron-leader-jaune.html
+deck_type_doctor-hemlock-emotion-has-no-place-here-rouge.html
+deck_type_lando-calrissian-full-sabacc-bleue.html
+deck_type_luke-skywalker-hero-of-yavin-data-vault.html
+deck_type_mace-windu-here-with-backup-bleue.html
+deck_type_mother-talzin-power-through-magick-crystal-caves.html
+deck_type_wicket-few-greater-battles-to-fight-verte.html

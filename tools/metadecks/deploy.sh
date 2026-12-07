@@ -12,7 +12,7 @@ cp $O/deck_type_*.html $R/
 cp $O/img/meta_icons_ic.jpg $O/img/decks_icons.jpg $R/img/
 python3 $H/home_cards.py $R/index.html $O/meta.json
 ( cd $O && ls deck_type_*.html ) > tools/metadecks/generated.txt
-for f in swu_cfg.py swu_lib.py sprites.py build_meta.py build_decks.py ingest_batch.py check.py home_cards.py deploy.sh extract_event.js extract_decklist.js config.json page.css decks.css tournois_raw.txt decks_sources.json; do [ "$H/$f" -ef "$R/tools/metadecks/$f" ] || cp $H/$f tools/metadecks/; done
+for f in swu_cfg.py swu_lib.py sprites.py build_meta.py build_decks.py ingest_batch.py check.py home_cards.py decode_fast.py run.sh add_events.py list_events.js extract_decklist_fast.js decklist_ids.json deploy.sh extract_event.js extract_decklist.js config.json page.css decks.css tournois_raw.txt decks_sources.json; do [ "$H/$f" -ef "$R/tools/metadecks/$f" ] || cp $H/$f tools/metadecks/; done
 git add -A swu_ranking_meta.html swu_decks_types.html deck_type_*.html img/meta_icons_ic.jpg img/decks_icons.jpg index.html tools/metadecks
 git status --short | head -40
 git commit -q -m "$MSG

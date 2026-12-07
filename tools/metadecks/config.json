@@ -12,7 +12,7 @@
   {"nom": "Wang Thonglang", "date": "2026-11-28", "joueurs": 7, "raison": "3 rondes suisses, pas de top cut"},
   {"nom": "TwoMoons Championship", "date": "2026-11-28", "joueurs": 27, "raison": "en cours"}
  ],
- "alias": {"Hemlock|HMW": "Doctor Hemlock", "Ezra|ASH": "Ezra Bridger", "Admiral Sloane|ASH": "Grand Admiral Sloane"},
+ "alias": {"Hemlock|HMW": "Doctor Hemlock", "Ezra|ASH": "Ezra Bridger", "Admiral Sloane|ASH": "Grand Admiral Sloane", "Luke|IC27": "Luke Skywalker"},
  "bases": {
   "Blue": ["Bleue (30 PV)", "HMW_022"], "Red": ["Rouge (30 PV)", "SEC_024"], "Yellow": ["Jaune (30 PV)", "SEC_026"], "Green": ["Verte (30 PV)", "SEC_021"],
   "Blue Force": ["Bleue Force (28 PV)", "LOF_020"], "Yellow Force": ["Jaune Force (28 PV)", "LOF_029"], "Green Force": ["Verte Force (28 PV)", "LOF_023"],
