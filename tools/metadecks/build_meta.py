@@ -22,6 +22,21 @@ for l in open(RAW):
     elif l.strip():
         r, rest = l.split(' ', 1); ev[-1]['decks'].append((int(r), rest))
 ev.sort(key=lambda e: (e['date'], e['nom']), reverse=True)
+FIELD = collections.defaultdict(collections.Counter)   # (nom tournoi) -> Counter((leader code, base label)) sur tout le champ (field_raw.txt, optionnel)
+fp = HERE + '/field_raw.txt'
+if os.path.exists(fp):
+    cur = None
+    for l in open(fp):
+        l = l.rstrip('\n')
+        if l.startswith('#'): cur = l[1:].split('|')[0]
+        elif l.strip() and cur:
+            mm = re.match(r'(?:(\d+)x )?(.+?) \((\w+)\) - (.+)$', l)
+            if mm and mm[4] in BASES:
+                try: FIELD[cur][(leader_code(mm[2], mm[3]), mm[4])] += int(mm[1] or 1)
+                except SystemExit: pass   # leader hors Icons/inconnu : sans effet sur les archétypes classés
+PLAYED = collections.Counter()
+for e in ev:
+    for k, v in FIELD.get(e['nom'], {}).items(): PLAYED[k] += v
 L = collections.defaultdict(lambda: dict(pts=0.0, top=0, win=0, ev=set(), bases=collections.Counter()))
 AR = collections.defaultdict(lambda: dict(pts=0.0, top=0, win=0)); unknown = 0; nd = 0; badbase = set()
 for e in ev:
@@ -40,7 +55,8 @@ for c, d in L.items():
              base_info=dict(info(BASES[b][1]), name=BASES[b][0], fam=b in FAM), bases=[[BASES[k][0], v] for k, v in d['bases'].most_common()])
     leaders.append(r)
 leaders.sort(key=lambda r: (-r['pts'], -r['top']))
-archs = [dict(leader=info(c), base=dict(info(BASES[b][1]), name=BASES[b][0], fam=b in FAM), pts=round(a['pts'], 1), top=a['top'], win=a['win']) for (c, b), a in AR.items()]
+archs = [dict(leader=info(c), base=dict(info(BASES[b][1]), name=BASES[b][0], fam=b in FAM), pts=round(a['pts'], 1), top=a['top'], win=a['win'], played=PLAYED.get((c, b), 0)) for (c, b), a in AR.items()]
+for a in archs: a['conv'] = round(100 * a['top'] / a['played'], 1) if a['played'] >= a['top'] and a['played'] else None
 archs.sort(key=lambda a: (-a['pts'], -a['top']))
 seen = {r['code'] for r in leaders}
 new_sets = set(CFG['new_sets'])
@@ -80,8 +96,10 @@ def lrow(i, r):
             f'<td><span class="dot" style="background:{dot(b["asp"])}"></span>{E_(b["name"])}</td><td class="num wr">{r["pts"]:.1f}</td><td class="num">{r["top"]}</td><td class="num">{r["win"]}</td><td class="num">{r["tournois"]}</td></tr>')
 def arow(i, a):
     l, b = a['leader'], a['base']
+    pl = a['played'] or None
     return (f'<tr><td class="rank">{i}</td><td><div class="leader">{icon(l["code"])}<div><b>{E_(l["name"])}</b>{(' <a class="dl" href="deck_type_' + a["deck"] + '.html"><span class="tag">deck type ›</span></a>') if a.get("deck") else ''}<div class="muted">{E_(l["sub"])}</div></div></div></td>'
-            f'<td><span class="dot" style="background:{dot(b["asp"])}"></span>{E_(b["name"])}</td><td class="num wr">{a["pts"]:.1f}</td><td class="num">{a["top"]}</td><td class="num">{a["win"]}</td></tr>')
+            f'<td><span class="dot" style="background:{dot(b["asp"])}"></span>{E_(b["name"])}</td><td class="num wr">{a["pts"]:.1f}</td><td class="num">{a["top"]}</td><td class="num">{a["win"]}</td>'
+            f'<td class="num">{pl if pl else "—"}</td><td class="num">{(str(a["conv"]).replace(".", ",") + " %") if a["conv"] is not None else "—"}</td></tr>')
 tl = ''.join(f'<li>{fd(t["date"])} · <a href="{t["url"]}">{E_(t["nom"])}</a> — {t["joueurs"]} joueurs, top {t["top_n"]}</li>' for t in tour)
 xl = ''.join(f'<li>{E_(x["nom"])} ({x["joueurs"]} joueurs) : {E_(x["raison"])}</li>' for x in CFG['exclus'])
 lowtxt = ', '.join(f'{E_(x["name"])} ({E_(x["sub"])})' for x in low)
@@ -93,19 +111,16 @@ page = f'''<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name
 {CSS}</style></head><body>
 <div class="site-brand">Alliance Rebelle</div>
 <div class="back-nav"><a href="index.html">← Retour à l'accueil</a>{' · <a href="swu_decks_types.html">Tous les decks types</a>' if slug_of else ''}</div>
-<h1>Méta Icons — classement des leaders (tournois officiels)</h1>
+<h1>Méta Icons — classement des archétypes (leader + base)</h1>
 <div class="meta">Mis à jour le {fd(A.date)} · {len(tour)} {E_(CFG["event_label"])} · {nd} decks de top cut pris en compte · données Competitive Hub.</div>
 <div class="warning">{CFG["page_warning"].format(first=fd(min(e["date"] for e in ev)), last=fd(max(e["date"] for e in ev)), n_events=len(ev))}</div>
-<div class="formula">Points d'un deck = 64 × √(joueurs / {CFG["ref_players"]}) × (top + 1 − rang) / top, sommés par leader (ou par leader + base). Référence : Galactic Championship Las Vegas, {CFG["ref_players"]} joueurs. Seuls les decks du top cut (top 8, ou top 4 pour les très petits tournois) marquent des points.</div>
+<div class="formula">Points d'un deck = 64 × √(joueurs / {CFG["ref_players"]}) × (top + 1 − rang) / top, sommés par archétype (leader + base). Référence : Galactic Championship Las Vegas, {CFG["ref_players"]} joueurs. Seuls les decks du top cut (top 8, ou top 4 pour les très petits tournois) marquent des points.</div>
 <div class="legend"><span><i class="dot" style="background:#3b82c4"></i>Vigilance</span><span><i class="dot" style="background:#4c9a5b"></i>Command</span><span><i class="dot" style="background:#c1443f"></i>Aggression</span><span><i class="dot" style="background:#d4b23c"></i>Cunning</span><span><i class="dot" style="background:#8a8f98"></i>Sans aspect</span></div>
 {t10blk}
-<h2>Classement des leaders</h2><div class="tw"><table><thead><tr><th>#</th><th>Leader</th><th>Édition</th><th>Base la plus jouée</th><th class="num">Points</th><th class="num">Top cut</th><th class="num">Victoires</th><th class="num">Tournois</th></tr></thead><tbody>
-{''.join(lrow(i+1,r) for i,r in enumerate(leaders))}</tbody></table></div>
-<div class="meta" style="margin-top:10px">Leaders Icons sans aucun top cut pour l'instant : {lowtxt}.</div>
-<h2>Archétypes (leader + base)</h2><div class="tw"><table><thead><tr><th>#</th><th>Leader</th><th>Base</th><th class="num">Points</th><th class="num">Top cut</th><th class="num">Victoires</th></tr></thead><tbody>
+<h2>Classement des archétypes (leader + base)</h2><div class="tw"><table><thead><tr><th>#</th><th>Leader</th><th>Base</th><th class="num">Points</th><th class="num">Top cut</th><th class="num">Victoires</th><th class="num">Joué</th><th class="num">Top cut / joueurs</th></tr></thead><tbody>
 {''.join(arow(i+1,a) for i,a in enumerate(archs))}</tbody></table></div>
 <details class="comps"><summary>Tournois pris en compte ({len(tour)})</summary><ul>{tl}</ul><p class="muted">Non comptés : </p><ul>{xl}</ul><p class="muted">{unknown} deck(s) du top cut sans liste publiée (« Unknow Leader ») ignoré(s).</p></details>
-<div class="meta">Source : <a href="https://www.swu-competitivehub.com/tournaments-results/">SWU Competitive Hub</a>. Les bases « Bleue / Rouge / Jaune / Verte (30 PV) » regroupent les bases standard de même aspect.</div>
+<div class="meta">« Joué » = nombre de decks joués sur l'ensemble des joueurs des tournois comptés ; « Top cut / joueurs » = part de ces decks qui atteignent le top cut. Source : <a href="https://www.swu-competitivehub.com/tournaments-results/">SWU Competitive Hub</a>. Les bases « Bleue / Rouge / Jaune / Verte (30 PV) » regroupent les bases standard de même aspect.</div>
 </body></html>'''
 open(OUT + '/swu_ranking_meta.html', 'w').write(page)
 print(len(leaders), 'leaders', len(archs), 'archétypes', nd, 'decks', unknown, 'inconnus;', sum(1 for a in archs if a.get('deck')), 'liens decks types')
