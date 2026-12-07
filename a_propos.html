@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>À propos - Team AR</title>
+<meta name="description" content="Qui sommes-nous, d'où viennent les données et comment lire le calendrier.">
+<link rel="icon" href="alliance_rebelle_logo.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="apropos">
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header id="site-header"></header>
+<main id="contenu" class="wrap" style="padding-top:40px;padding-bottom:8px">
+<h1 class="page-title">À propos du site</h1>
+<div style="display:flex;flex-direction:column;gap:20px;max-width:800px;margin-top:24px">
+<section class="panel"><h2>Qui sommes-nous</h2><p>Team AR, pour Alliance Rebelle, est une équipe de joueurs de Star Wars Unlimited autour de Lille. Ce site rassemble les tournois à venir, les actualités du jeu et la méta du moment.</p></section>
+<section class="panel"><h2>D'où viennent les données</h2><ul>
+<li><strong>Événements :</strong> les pages des boutiques lilloises (Au Beau Jeu, Ludotrotter, Rocambole, Maxi Rêves).</li>
+<li><strong>Qualifiers :</strong> <a class="link" href="https://www.swu-competitivehub.com/upcoming-events/">swu-competitivehub.com</a> et fanfinity.gg.</li>
+<li><strong>Méta :</strong> les résultats des tournois officiels, avec le classement des leaders et les decks types. L'ancien classement SWUStats reste en archive.</li></ul></section>
+<section class="panel"><h2>Lire le calendrier</h2><ul>
+<li><strong>X/Y :</strong> inscrits confirmés sur le nombre de places.</li>
+<li><strong>Complet :</strong> plus de places disponibles.</li>
+<li><strong>n/d :</strong> donnée indisponible.</li>
+<li><strong>Près de Lille :</strong> moins de 3 h de route (Hauts-de-France, Île-de-France, Normandie, Belgique, Luxembourg).</li>
+<li><strong>Temps de trajet :</strong> estimations depuis Lille, à vérifier avant de partir.</li></ul></section>
+<section class="panel"><h2>Dernière mise à jour</h2><p id="maj">Le calendrier est lu directement dans <code>swu_events_data.json</code> : la date ci-dessous est celle de ce fichier.</p><p id="maj-date" style="color:#fff;font-weight:600"></p></section>
+</div>
+</main>
+<script>
+fetch('swu_events_data.json').then(function (r) { return r.json(); }).then(function (d) {
+  var s = (d.meta && d.meta.last_updated) || ''; if (!s) return;
+  var p = s.split('-'); document.getElementById('maj-date').textContent = 'Mise à jour du ' + p[2] + '/' + p[1] + '/' + p[0];
+}).catch(function () {});
+</script>
+<footer id="site-footer"></footer>
+<script src="js/site.js"></script>
+</body>
+</html>
