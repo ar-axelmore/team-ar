@@ -1,17 +1,9 @@
-// Competitive Hub : slugs d'événements (PQ Premier) -> blocs au format tournois_raw.txt + ligne "@ids" (ids de décklists du top cut, par rang).
-// Usage : mettre les slugs dans SLUGS, exécuter via javascript_tool sur une page swu-competitivehub.com (≈12 événements par appel), coller le résultat dans <work>/events_in.txt,
-//         puis `python3 add_events.py events_in.txt` (ajoute les blocs à tournois_raw.txt et sort la liste des décklists à récupérer).
-await (async()=>{const SLUGS=[/*'planetary-qualifier-2026-11-29-city-comics-leipzig'*/];const res=[];
-for(const slug of SLUGS){const fr=document.createElement('iframe');fr.style.cssText='position:fixed;left:-9999px;width:1200px;height:900px';fr.src='/event/'+slug+'/';document.body.appendChild(fr);
- await new Promise(r=>fr.onload=r);let t='';
- for(let k=0;k<30;k++){await new Promise(r=>setTimeout(r,300));const m=fr.contentDocument.querySelector('main');t=m?m.innerText:'';if(/Results\s+Results/.test(t)||/No results/i.test(t))break}
- const g=r=>(t.match(r)||[])[1]||'';
- const nom=fr.contentDocument.querySelector('h1').innerText.replace(/^Planetary Qualifier\s*/,'').trim();
- const date=g(/DATE\s+(\d{4}\/\d\d\/\d\d)/).replace(/\//g,'-'); const pl=g(/·(\d+) players/); const top=+g(/Swiss \+ Top ?(\d+)/);
- const type=g(/TYPE\s+(.+?)·/), set=g(/·\s*Set (\w+)/);
- let out=`#${nom}|${date}|${pl}|${top}|${slug}   <!--${type.trim()}|${set}-->`;
- const re=/^(\d+)\s*\n\s*\n?\s*(.+?) - See list/gm; let m;
- while((m=re.exec(t))) if(+m[1]<=top) out+=`\n${m[1]} ${m[2]}`;
- const ids=[...fr.contentDocument.querySelectorAll('main a[href*="/decklist/"]')].map(a=>a.getAttribute('href').split('/').filter(Boolean).pop()).slice(0,top);
- res.push(out+'\n@'+ids.join(',')); fr.remove()}
-return res.join('\n')})()
+// Competitive Hub : slugs -> blocs tournois_raw (+ "@ids" des décklists) via fetch (rapide, sans iframe : les iframes gèlent Chrome). 19 événements en < 5 s.
+// Résultat dans window.__o ; lire par tranches de 900 car. (limite d'affichage ≈ 1000 car. par appel), puis fichier -> python3 add_events.py add events_in.txt
+await (async()=>{const S=[/*'planetary-qualifier-2026-12-06-...'*/];
+const res=await Promise.all(S.map(async slug=>{const h=await (await fetch('/event/'+slug+'/')).text();const d=new DOMParser().parseFromString(h,'text/html');const m=d.querySelector('main');const t=m.textContent;const g=r=>(t.match(r)||[])[1]||'';
+const nom=d.querySelector('h1').textContent.replace(/^Planetary Qualifier\s*/,'').replace(/(France|Germany|Spain|Italy|Belgium|United Kingdom|Czechia|Greece|Mexico|Philippines|Canada|United States)$/,'').trim();
+const date=g(/Date(\d{4}\/\d\d\/\d\d)/).replace(/\//g,'-'),pl=g(/·(\d+) players/),top=+g(/Swiss \+ Top ?(\d+)/),type=g(/Type(.+?)·/),set=g(/Set ([A-Z0-9]+?)Location/);
+let out=`#${nom}|${date}|${pl}|${top}|${slug}   <!--${type.trim()}|${set}-->`;const ids=[];const seen=new Set();
+[...m.querySelectorAll('a[href*="/decklist/"]')].forEach(a=>{const tr=a.closest('tr');if(!tr)return;const r=+(tr.textContent.match(/^\s*(\d+)/)||[])[1];if(r&&r<=top&&!seen.has(r)){seen.add(r);out+=`\n${r} ${a.textContent.replace(/ - See list\s*$/,'').trim()}`;ids.push(a.getAttribute('href').split('/').filter(Boolean).pop())}});
+return out+'\n@'+ids.join(',')}));window.__o=res.join('\n');return window.__o.length})()
