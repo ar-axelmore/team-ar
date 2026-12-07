@@ -46,14 +46,15 @@ seen = {r['code'] for r in leaders}
 new_sets = set(CFG['new_sets'])
 low = [info(c) for c in sorted(LEAD.values()) if c.split('_')[0] in new_sets and c not in seen]
 N = CFG['top_n_leaders']
-top10 = [dict(rank=i + 1, code=r['code'], name=r['name'], pts=r['pts'], top=r['top'], base=r['base']) for i, r in enumerate(leaders[:N])]
+top10 = [dict(rank=i + 1, code=a['leader']['code'], name=a['leader']['name'], pts=a['pts'], top=a['top'], base=a['base']['code'], base_name=a['base']['name']) for i, a in enumerate(archs[:N])]
 json.dump(top10, open(OUT + '/top10.json', 'w'), ensure_ascii=False, indent=1)
 # ---- liens vers les decks types (si build_decks déjà passé)
 slug_of = {}
 dj = OUT + '/decks.json'
 if os.path.exists(dj):
-    for t in json.load(open(dj))['types']: slug_of[key(t['leader'])] = t['id']
-for r in leaders: r['deck'] = slug_of.get(key(r['code']))
+    for t in json.load(open(dj))['types']: slug_of[(key(t['leader']), base_group(t['base']))] = t['id']
+for a in archs: a['deck'] = slug_of.get((key(a['leader']['code']), base_group(a['base']['code'])))
+for r in leaders: r['decks'] = [dict(slug=a['deck'], base=a['base']['name']) for a in archs if a['leader']['code'] == r['code'] and a.get('deck')]
 # ---- icônes
 ids = [r['code'] for r in leaders] + [x['code'] for x in low] + [r['base'] for r in leaders]
 for a in archs: ids += [a['leader']['code'], a['base']['code']]
@@ -72,20 +73,20 @@ def icon(c): x, y = pos[c]; return f'<span class="icon" style="background-positi
 E_ = html.escape; fd = lambda s: '/'.join(s.split('-')[::-1])
 def lname(r):
     n = E_(r['name'])
-    return f'<a class="dl" href="deck_type_{r["deck"]}.html"><b>{n}</b></a> <span class="tag">deck type ›</span>' if r.get('deck') else f'<b>{n}</b>'
+    return f'<b>{n}</b> ' + ' '.join(f'<a class="dl" href="deck_type_{d["slug"]}.html"><span class="tag">{E_(d["base"])} ›</span></a>' for d in r.get('decks', []))
 def lrow(i, r):
     b = r['base_info']
     return (f'<tr><td class="rank">{i}</td><td><div class="leader">{icon(r["code"])}<div>{lname(r)}<div class="muted">{E_(r["sub"])}</div></div></div></td><td><span class="set-badge">{r["set"]}</span></td>'
             f'<td><span class="dot" style="background:{dot(b["asp"])}"></span>{E_(b["name"])}</td><td class="num wr">{r["pts"]:.1f}</td><td class="num">{r["top"]}</td><td class="num">{r["win"]}</td><td class="num">{r["tournois"]}</td></tr>')
 def arow(i, a):
     l, b = a['leader'], a['base']
-    return (f'<tr><td class="rank">{i}</td><td><div class="leader">{icon(l["code"])}<div><b>{E_(l["name"])}</b><div class="muted">{E_(l["sub"])}</div></div></div></td>'
+    return (f'<tr><td class="rank">{i}</td><td><div class="leader">{icon(l["code"])}<div><b>{E_(l["name"])}</b>{(' <a class="dl" href="deck_type_' + a["deck"] + '.html"><span class="tag">deck type ›</span></a>') if a.get("deck") else ''}<div class="muted">{E_(l["sub"])}</div></div></div></td>'
             f'<td><span class="dot" style="background:{dot(b["asp"])}"></span>{E_(b["name"])}</td><td class="num wr">{a["pts"]:.1f}</td><td class="num">{a["top"]}</td><td class="num">{a["win"]}</td></tr>')
 tl = ''.join(f'<li>{fd(t["date"])} · <a href="{t["url"]}">{E_(t["nom"])}</a> — {t["joueurs"]} joueurs, top {t["top_n"]}</li>' for t in tour)
 xl = ''.join(f'<li>{E_(x["nom"])} ({x["joueurs"]} joueurs) : {E_(x["raison"])}</li>' for x in CFG['exclus'])
 lowtxt = ', '.join(f'{E_(x["name"])} ({E_(x["sub"])})' for x in low)
-t10 = ''.join(f'<a class="t10" href="deck_type_{r["deck"]}.html">{icon(r["code"])}<span><b>{i+1}. {E_(r["name"])}</b><span class="muted"> {r["pts"]:.0f} pts · {r["top"]} top cut</span></span></a>' for i, r in enumerate(leaders[:N]) if r.get('deck'))
-t10blk = f'<h2>Top {N} — decks types détaillés</h2><div class="t10w">{t10}</div>' if t10 else ''
+t10 = ''.join(f'<a class="t10" href="deck_type_{a["deck"]}.html">{icon(a["leader"]["code"])}<span><b>{i+1}. {E_(a["leader"]["name"])}</b><span class="muted"> {E_(a["base"]["name"])} · {a["pts"]:.0f} pts · {a["top"]} top cut</span></span></a>' for i, a in enumerate(archs[:N]) if a.get('deck'))
+t10blk = f'<h2>Top {N} — decks types détaillés (leader + base)</h2><div class="t10w">{t10}</div>' if t10 else ''
 CSS = open(HERE + '/page.css').read()
 page = f'''<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Méta Icons – tournois officiels – Alliance Rebelle</title><style>
@@ -107,4 +108,4 @@ page = f'''<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name
 <div class="meta">Source : <a href="https://www.swu-competitivehub.com/tournaments-results/">SWU Competitive Hub</a>. Les bases « Bleue / Rouge / Jaune / Verte (30 PV) » regroupent les bases standard de même aspect.</div>
 </body></html>'''
 open(OUT + '/swu_ranking_meta.html', 'w').write(page)
-print(len(leaders), 'leaders', len(archs), 'archétypes', nd, 'decks', unknown, 'inconnus;', sum(1 for r in leaders if r.get('deck')), 'liens decks types')
+print(len(leaders), 'leaders', len(archs), 'archétypes', nd, 'decks', unknown, 'inconnus;', sum(1 for a in archs if a.get('deck')), 'liens decks types')

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """decks_sources.json (+ out/top10.json) -> pages deck type du TOP N (site), hub swu_decks_types.html, out/decks.json (artefact), icônes incrémentales.
-Moyenne pondérée par deck : poids tournoi = 64*sqrt(joueurs/546)*(top+1-rang)/top. Un deck type par leader = sa base principale (la plus jouée parmi les decks avec liste).
+Moyenne pondérée par deck : poids tournoi = 64*sqrt(joueurs/546)*(top+1-rang)/top. Un deck type par archétype du top N = couple leader + base (bases 30 PV de même aspect = équivalentes).
 Sans out/top10.json : tous les leaders ayant des decks. Usage : python3 build_decks.py [--date AAAA-MM-JJ] [--all]"""
 import json, os, math, html, datetime, argparse, sys
 from collections import defaultdict, Counter
@@ -14,17 +14,18 @@ store = json.load(open(HERE + '/decks_sources.json')); decks_all = [d for d in s
 rank_of = {}
 tp = OUT + '/top10.json'
 if os.path.exists(tp) and not A.all:
-    for t in json.load(open(tp)): rank_of[key(t['code'])] = t['rank']
-    decks_all = [d for d in decks_all if key(d['leader']) in rank_of]
+    for t in json.load(open(tp)): rank_of[(key(t['code']), base_group(t['base']))] = t['rank']
+    decks_all = [d for d in decks_all if (key(d['leader']), base_group(d['base'])) in rank_of]
 def dw(d):
     if d['source'] == 'tournoi' and d.get('rank') and d.get('players'): return 64 * math.sqrt(d['players'] / REFP) * (d.get('top', 8) + 1 - d['rank']) / d.get('top', 8)
     return float(d.get('weight', 1))
 groups = defaultdict(list)
 for d in decks_all: groups[(key(d['leader']), base_group(d['base']))].append(d)
-best = {}
-for (lk, bk), ds in groups.items():
-    if lk not in best or len(ds) > len(groups[(lk, best[lk])]): best[lk] = bk
-groups = {k: v for k, v in groups.items() if best[k[0]] == k[1]}
+if not rank_of:   # sans top 10 : un seul deck type par leader (sa base principale)
+    best = {}
+    for (lk, bk), ds in groups.items():
+        if lk not in best or len(ds) > len(groups[(lk, best[lk])]): best[lk] = bk
+    groups = {k: v for k, v in groups.items() if best[k[0]] == k[1]}
 def rnd(v): return min(3, int(v + 0.5))
 def suggest(pond, target):
     r = {c: rnd(v) for c, v in pond.items()}; t = sum(r.values())
@@ -60,15 +61,15 @@ SRC = {'reco': 'recommandations jouées', 'tournoi': 'tournois officiels'}
 dates = [d['date'] for d in decks_all] or [A.date]; W = dict(first=fdate(min(dates)), last=fdate(max(dates)))
 lw = defaultdict(float)
 for d in decks_all: lw[key(d['leader'])] += dw(d)
-order = sorted(groups.items(), key=lambda kv: (rank_of.get(kv[0][0], 999), -lw[kv[0][0]]))
+order = sorted(groups.items(), key=lambda kv: (rank_of.get(kv[0], 999), -lw[kv[0][0]]))
 types = []; pages = []
 for (lk, bk), decks in order:
     bc = Counter(); [bc.update({d['base']: dw(d)}) for d in decks]
     bbase = bc.most_common(1)[0][0]; Lc = card_of(decks[0]['leader']); B = card_of(bbase)
-    bg = base_group(bbase); fam = isinstance(bg, str) and bg.startswith('aspect:')
+    bg = base_group(bbase); fam = is_fam(bg); fa, fhp = (bg.split(':')[1], bg.split(':')[2]) if fam else ('', '')
     bases_txt = ', '.join(f"{nm(card_of(c))} ({n})" for c, n in Counter(d['base'] for d in decks).most_common())
-    btitle = f"Base {ASPECT_FR[bg[7:]]} 30 PV" if fam else nm(B)
-    title = f"{ERA} - {Lc['name'].get('fr') or en(Lc['name'])} - " + (f"{ASPECT_COLOR[bg[7:]]} {B.get('hp')}" if fam else (B['name'].get('fr') or en(B['name'])))
+    btitle = f"Base {ASPECT_FR[fa]} {fhp} PV" if fam else nm(B)
+    title = f"{ERA} - {Lc['name'].get('fr') or en(Lc['name'])} - " + (f"{ASPECT_COLOR[fa]} {B.get('hp')}" if fam else (B['name'].get('fr') or en(B['name'])))
     sl = deck_slug(decks[0]['leader'], bbase)
     am, top, cw = agg(decks, 'main'); sd = any(d['side'] for d in decks)
     asd = agg(decks, 'side')[0] if sd else {}
@@ -79,7 +80,7 @@ for (lk, bk), decks in order:
     bo = ['Unit - Ground', 'Unit - Space', 'Event', 'Upgrade']; order_c = [k for k in bo if k in cats] + [k for k in cats if k not in bo]
     if sd: cats['Sideboard'] = rows(asd, ss); order_c.append('Sideboard')
     n_by = {k: sum(1 for d in decks if d['source'] == k) for k in {d['source'] for d in decks}}
-    jt = dict(id=sl, title=title, btitle=btitle, bases=bases_txt, leader=decks[0]['leader'], base=bbase, n=len(decks), sources=n_by, meta_rank=rank_of.get(lk),
+    jt = dict(id=sl, title=title, btitle=btitle, bases=bases_txt, leader=decks[0]['leader'], base=bbase, n=len(decks), sources=n_by, meta_rank=rank_of.get((lk, bk)),
               main={c: n for c, n in sm.items() if n}, side={c: n for c, n in ss.items() if n},
               cards=[dict(c=c, z='m', avg=round(v['avg'], 2), w=round(v['pond'], 2), best=v['best'] or 0, s=sg, nd=sum(1 for d in decks if d['main'].get(c, 0) > 0)) for c, v, sg in rows(am, sm)] +
                     [dict(c=c, z='s', avg=round(v['avg'], 2), w=round(v['pond'], 2), best=v['best'] or 0, s=sg, nd=sum(1 for d in decks if d['side'].get(c, 0) > 0)) for c, v, sg in rows(asd, ss)])
@@ -105,7 +106,7 @@ for (lk, bk), decks in order:
 <div class="site-brand">Team AR Meta Analysis</div>
 <header><h1><span class="icon" style="background-position:-0px -0px" data-ic="{Lc["printings"][0]["code"]}"></span>{rk}Deck idéal — {E_(title)}</h1>
 <div class="subtitle">{E_(btitle)} · {len(decks)} deck{"s" if len(decks) > 1 else ""}</div>
-<div class="best-info" style="margin-top:6px">Bases jouées dans les decks : {E_(bases_txt)}. Les bases de 30 PV d'un même aspect sont considérées équivalentes ; le deck idéal utilise la plus jouée ({E_(nm(B))}).</div>
+<div class="best-info" style="margin-top:6px">Bases jouées dans les decks : {E_(bases_txt)}. Les bases de même aspect et de mêmes PV sont considérées équivalentes ; le deck idéal utilise la plus jouée ({E_(nm(B))}).</div>
 <div class="meta">Sources : {E_(wtxt)} · Dernière mise à jour : {fdate(A.date)}</div>
 <div class="warning">{CFG["decks_warning"].format(**W)}</div>
 <div class="best-info">Colonne « Deck de référence » : {E_(top["name"])} ({E_(SRC.get(top["source"], top["source"]))}), le deck au poids le plus élevé.</div>
@@ -136,7 +137,7 @@ for sl, pg, jt in pages:
               f'<div><div class="t">{(str(jt["meta_rank"]) + ". ") if jt["meta_rank"] else ""}{E_(jt["title"])}</div><div class="s">{E_(jt["btitle"])} · {n} deck{"s" if n > 1 else ""} · {", ".join(f"{v} {SRC.get(k, k)}" for k, v in jt["sources"].items())}</div></div></a>')
 hub = f'''<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Team AR Meta Analysis — Decks types</title><style>
 {open(HERE + '/decks.css').read()}</style></head><body><div class="wrap hub"><div class="back-nav"><a href="index.html">&larr; Accueil</a> &nbsp;·&nbsp; <a href="swu_ranking_meta.html">Méta Icons</a></div><div class="site-brand">Team AR Meta Analysis</div>
-<header><h1>Decks types — top {CFG["top_n_leaders"]} de la méta</h1><div class="subtitle">Un deck idéal par leader du top {CFG["top_n_leaders"]} : moyenne pondérée des decks du top cut des qualifiers officiels {ERA} (Competitive Hub).</div><div class="meta">Dernière mise à jour : {fdate(A.date)}</div></header>{hrows or "<p class='meta'>Aucun deck pour le moment.</p>"}</div></body></html>'''
+<header><h1>Decks types — top {CFG["top_n_leaders"]} de la méta</h1><div class="subtitle">Un deck idéal par couple leader + base du top {CFG["top_n_leaders"]} : moyenne pondérée des decks du top cut des qualifiers officiels {ERA} (Competitive Hub).</div><div class="meta">Dernière mise à jour : {fdate(A.date)}</div></header>{hrows or "<p class='meta'>Aucun deck pour le moment.</p>"}</div></body></html>'''
 open(OUT + '/swu_decks_types.html', 'w', encoding='utf-8').write(hub)
 json.dump(dict(generated=A.date, class_weights=CLASS_W, icons=pos, icon_size=56, types=types), open(OUT + '/decks.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print(len(pages), 'decks types;', len(decks_all), 'decks utilisés')

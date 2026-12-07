@@ -53,17 +53,20 @@ def parse_deck(j):
 ASPECT_EN = {'vigilance':'bleue','command':'verte','aggression':'rouge','cunning':'jaune'}
 ASPECT_FR = {'vigilance':'Bleue','command':'Verte','aggression':'Rouge','cunning':'Jaune'}
 ASPECT_COLOR = {'vigilance':'Blue','command':'Green','aggression':'Red','cunning':'Yellow'}
+FAM_HP = {30, 28, 27}   # PV des bases « standard » : même aspect + mêmes PV = bases équivalentes (un seul archétype)
 def base_group(code):
+    """Groupe d'équivalence d'une base : 'aspect:<aspect>:<PV>' si la base n'a qu'un aspect (même couleur + mêmes PV = équivalentes), sinon la base elle-même."""
     x = card_of(code); a = [t for t in x.get('aspects', []) if t in ASPECT_FR]
-    if x.get('hp') == 30 and len(a) == 1 and len(x.get('aspects', [])) == 1: return 'aspect:' + a[0]
+    if len(a) == 1 and len(x.get('aspects', [])) == 1 and x.get('hp'): return 'aspect:%s:%d' % (a[0], x['hp'])
     return key(code)
+def is_fam(bg): return isinstance(bg, str) and bg.startswith('aspect:') and int(bg.split(':')[2]) in FAM_HP
 def slugify(s):
     s = unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode().lower(); return re.sub(r'[^a-z0-9]+', '-', s).strip('-')
 def deck_slug(leader_code, base_code):
     """Slug d'un deck type (leader + base ou famille d'aspect) — identique pour build_decks et build_meta."""
     L = card_of(leader_code); B = card_of(base_code); bg = base_group(base_code)
-    fam = isinstance(bg, str) and bg.startswith('aspect:')
-    return slugify(en(L['name']) + '-' + en(L.get('subtitle') or {}) + '-' + (ASPECT_EN[bg[7:]] if fam else en(B['name'])))
+    fam = is_fam(bg); a, hp = (bg.split(':')[1], bg.split(':')[2]) if fam else ('', '')
+    return slugify(en(L['name']) + '-' + en(L.get('subtitle') or {}) + '-' + ((ASPECT_EN[a] + ('' if hp == '30' else '-' + hp)) if fam else en(B['name'])))
 
 # --- leaders : (nom EN, set) -> code ; alias de config.json ("Hemlock|HMW": "Doctor Hemlock")
 import sys
