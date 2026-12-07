@@ -98,14 +98,14 @@ def arow(i, a):
     l, b = a['leader'], a['base']
     pl = a['played'] or None
     return (f'<tr><td class="rank">{i}</td><td><div class="leader">{icon(l["code"])}<div><b>{E_(l["name"])}</b>{(' <a class="dl" href="deck_type_' + a["deck"] + '.html"><span class="tag">deck type ›</span></a>') if a.get("deck") else ''}<div class="muted">{E_(l["sub"])}</div></div></div></td>'
-            f'<td><span class="dot" style="background:{dot(b["asp"])}"></span>{E_(b["name"])}</td><td class="num wr">{a["pts"]:.1f}</td><td class="num">{a["top"]}</td><td class="num">{a["win"]}</td>'
-            f'<td class="num">{pl if pl else "—"}</td><td class="num">{(str(a["conv"]).replace(".", ",") + " %") if a["conv"] is not None else "—"}</td></tr>')
+            f'<td><span class="dot" style="background:{dot(b["asp"])}"></span>{E_(b["name"])}</td><td class="num wr" data-v="{a["pts"]}">{a["pts"]:.1f}</td><td class="num" data-v="{a["top"]}">{a["top"]}</td><td class="num" data-v="{a["win"]}">{a["win"]}</td>'
+            f'<td class="num" data-v="{pl or -1}">{pl if pl else "—"}</td><td class="num" data-v="{a["conv"] if a["conv"] is not None else -1}">{(str(a["conv"]).replace(".", ",") + " %") if a["conv"] is not None else "—"}</td></tr>')
 tl = ''.join(f'<li>{fd(t["date"])} · <a href="{t["url"]}">{E_(t["nom"])}</a> — {t["joueurs"]} joueurs, top {t["top_n"]}</li>' for t in tour)
 xl = ''.join(f'<li>{E_(x["nom"])} ({x["joueurs"]} joueurs) : {E_(x["raison"])}</li>' for x in CFG['exclus'])
 lowtxt = ', '.join(f'{E_(x["name"])} ({E_(x["sub"])})' for x in low)
 t10 = ''.join(f'<a class="t10" href="deck_type_{a["deck"]}.html">{icon(a["leader"]["code"])}<span><b>{i+1}. {E_(a["leader"]["name"])}</b><span class="muted"> {E_(a["base"]["name"])} · {a["pts"]:.0f} pts · {a["top"]} top cut</span></span></a>' for i, a in enumerate(archs[:N]) if a.get('deck'))
 t10blk = f'<h2>Top {N} — decks types détaillés (leader + base)</h2><div class="t10w">{t10}</div>' if t10 else ''
-CSS = open(HERE + '/page.css').read()
+CSS = open(HERE + '/page.css').read(); SORTJS = open(HERE + '/sort.js').read()
 page = f'''<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Méta Icons – tournois officiels – Alliance Rebelle</title><style>
 {CSS}</style></head><body>
@@ -117,10 +117,11 @@ page = f'''<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name
 <div class="formula">Points d'un deck = 64 × √(joueurs / {CFG["ref_players"]}) × (top + 1 − rang) / top, sommés par archétype (leader + base). Référence : Galactic Championship Las Vegas, {CFG["ref_players"]} joueurs. Seuls les decks du top cut (top 8, ou top 4 pour les très petits tournois) marquent des points.</div>
 <div class="legend"><span><i class="dot" style="background:#3b82c4"></i>Vigilance</span><span><i class="dot" style="background:#4c9a5b"></i>Command</span><span><i class="dot" style="background:#c1443f"></i>Aggression</span><span><i class="dot" style="background:#d4b23c"></i>Cunning</span><span><i class="dot" style="background:#8a8f98"></i>Sans aspect</span></div>
 {t10blk}
-<h2>Classement des archétypes (leader + base)</h2><div class="tw"><table><thead><tr><th>#</th><th>Leader</th><th>Base</th><th class="num">Points</th><th class="num">Top cut</th><th class="num">Victoires</th><th class="num">Joué</th><th class="num">Top cut / joueurs</th></tr></thead><tbody>
+<h2>Classement des archétypes (leader + base)</h2><div class="tw"><table><thead><tr><th>#</th><th>Leader</th><th>Base</th><th class="num sortable" data-k="0">Points</th><th class="num sortable" data-k="1">Top cut</th><th class="num sortable" data-k="2">Victoires</th><th class="num sortable" data-k="3">Joué</th><th class="num sortable" data-k="4">Top cut / joueurs</th></tr></thead><tbody id="arch-body">
 {''.join(arow(i+1,a) for i,a in enumerate(archs))}</tbody></table></div>
 <details class="comps"><summary>Tournois pris en compte ({len(tour)})</summary><ul>{tl}</ul><p class="muted">Non comptés : </p><ul>{xl}</ul><p class="muted">{unknown} deck(s) du top cut sans liste publiée (« Unknow Leader ») ignoré(s).</p></details>
-<div class="meta">« Joué » = nombre de decks joués sur l'ensemble des joueurs des tournois comptés ; « Top cut / joueurs » = part de ces decks qui atteignent le top cut. Source : <a href="https://www.swu-competitivehub.com/tournaments-results/">SWU Competitive Hub</a>. Les bases « Bleue / Rouge / Jaune / Verte (30 PV) » regroupent les bases standard de même aspect.</div>
+<div class="meta">Clique sur un titre de colonne pour trier (le # reste le rang aux points ; le top 10 et les decks types restent classés aux points). « Joué » = nombre de decks joués sur l'ensemble des joueurs des tournois comptés ; « Top cut / joueurs » = part de ces decks qui atteignent le top cut. Source : <a href="https://www.swu-competitivehub.com/tournaments-results/">SWU Competitive Hub</a>. Les bases « Bleue / Rouge / Jaune / Verte (30 PV) » regroupent les bases standard de même aspect.</div>
+{SORTJS}
 </body></html>'''
 open(OUT + '/swu_ranking_meta.html', 'w').write(page)
 print(len(leaders), 'leaders', len(archs), 'archétypes', nd, 'decks', unknown, 'inconnus;', sum(1 for a in archs if a.get('deck')), 'liens decks types')
