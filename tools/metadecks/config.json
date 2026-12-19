@@ -18,6 +18,7 @@
   "Blue Force": ["Bleue Force (28 PV)", "LOF_020"], "Yellow Force": ["Jaune Force (28 PV)", "LOF_029"], "Green Force": ["Verte Force (28 PV)", "LOF_023"],
   "Blue 27hp Multiaspect": ["Bleue 27 PV", "LAW_020"], "Yellow 27hp Multiaspect": ["Jaune 27 PV", "LAW_028"], "Red 27hp Multiaspect": ["Rouge 27 PV", "LAW_027"], "Green 27hp Multiaspect": ["Verte 27 PV", "LAW_022"],
   "Data Vault": ["Crypte des Données", "JTL_024"], "Colossus": ["Colossus", "JTL_021"], "Lake Country": ["Région des Lacs", "JTL_031"],
-  "Mystic Monastery": ["Monastère Mystique", "LOF_022"], "Vergence Temple": ["Temple de la Vergence", "LOF_019"]
+  "Mystic Monastery": ["Monastère Mystique", "LOF_022"], "Vergence Temple": ["Temple de la Vergence", "LOF_019"],
+  "Alliance Outpost": ["Avant-Poste de l'Alliance", "LAW_019"], "Nabat Village": ["Village de Nabat", "JTL_028"]
  }
 }

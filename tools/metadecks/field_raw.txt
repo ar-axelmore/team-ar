@@ -1,3 +1,396 @@
+#Liverpool
+3x Bossk (HMW) - Red
+2x Director Krennic (LAW) - Blue
+2x Hemlock (HMW) - Red
+2x Darth Maul (LOF) - Blue Force
+2x Darth Sidious (HMW) - Green
+1x Director Krennic (LAW) - Yellow
+1x Luke Skywalker (JTL) - Data Vault
+1x Shin Hati (ASH) - Red 27hp Multiaspect
+1x Mace Windu (IC27) - Blue
+1x Ahsoka Tano (ASH) - Blue
+1x Maul (HMW) - Blue
+1x Vane (ASH) - Yellow 27hp Multiaspect
+1x Admiral Piett (JTL) - Yellow
+1x Tarfful (HMW) - Colossus
+1x Lando Calrissian (LAW) - Yellow
+1x Ahsoka Tano (ASH) - Yellow
+#Bern
+5x Lando Calrissian (LAW) - Blue
+4x Hemlock (HMW) - Red
+3x Mace Windu (IC27) - Red
+2x Boba Fett (JTL) - Blue
+2x Hemlock (HMW) - Data Vault
+1x The Mandalorian (ASH) - Colossus
+1x Wicket (HMW) - Green
+1x Ezra (ASH) - Yellow
+1x Vane (ASH) - Yellow
+1x Lando Calrissian (LAW) - Yellow
+1x Darth Sidious (HMW) - Green
+1x Luke Skywalker (ASH) - Green
+1x Bossk (HMW) - Red
+1x Director Krennic (LAW) - Yellow
+1x Boba Fett (JTL) - Lake Country
+1x Darth Vader (HMW) - Yellow
+1x Darth Vader (JTL) - Yellow
+1x Darth Maul (LOF) - Blue Force
+1x Mace Windu (IC27) - Blue
+1x Ahsoka Tano (ASH) - Yellow
+1x Mother Talzin (LOF) - Red Force
+1x Ezra (ASH) - Blue 27hp Multiaspect
+1x Vel Sartha (LAW) - Red
+1x Kazuda Xiono (JTL) - Blue
+1x Darth Sidious (HMW) - Red
+1x Darth Vader (IC27) - Yellow
+1x Kylo Ren (IC27) - Red
+1x Admiral Piett (JTL) - Red
+1x Obi-Wan Kenobi (LOF) - Yellow Force
+1x Lando Calrissian (LAW) - Colossus
+#Venezia
+3x Boba Fett (JTL) - Blue
+3x Hemlock (HMW) - Red
+3x Mace Windu (IC27) - Red
+2x Hemlock (HMW) - Data Vault
+2x Obi-Wan Kenobi (LOF) - Yellow Force
+2x Luke Skywalker (JTL) - Data Vault
+1x Mother Talzin (LOF) - Mystic Monastery
+1x Boba Fett (JTL) - Yellow
+1x Greef Karga (ASH) - Red
+1x Darth Vader (JTL) - Yellow 27hp Multiaspect
+1x Dedra Meero (SEC) - Colossus
+1x Darth Sidious (HMW) - Green
+1x Obi-Wan Kenobi (LOF) - Vergence Temple
+1x Shin Hati (ASH) - Red
+1x Admiral Piett (JTL) - Red
+1x Lando Calrissian (LAW) - Yellow
+1x Darth Sidious (HMW) - Blue
+1x Dedra Meero (SEC) - Yellow
+1x Mother Talzin (LOF) - Red Force
+1x Lama Su (SEC) - Green
+1x Darth Vader (JTL) - Yellow
+1x Darth Vader (IC27) - Red
+1x Wicket (HMW) - Data Vault
+1x Mother Talzin (LOF) - Yellow Force
+1x General Grievous (HMW) - Blue
+1x Osha (HMW) - Blue Force
+#Bogotá
+2x Luke Skywalker (JTL) - Data Vault
+2x Shin Hati (ASH) - Red
+1x Lando Calrissian (LAW) - Blue
+1x General Grievous (HMW) - Blue
+1x Darth Maul (LOF) - Blue Force
+1x Hemlock (HMW) - Data Vault
+1x Luke Skywalker (ASH) - Green
+1x Hemlock (HMW) - Red
+1x Luke Skywalker (ASH) - Green Force
+1x Poggle (HMW) - Blue
+1x Wicket (HMW) - Green
+#Santiago
+8x Hemlock (HMW) - Red
+8x Mace Windu (IC27) - Blue
+3x Mace Windu (IC27) - Red
+3x Wicket (HMW) - Green
+3x Hemlock (HMW) - Data Vault
+3x Boba Fett (JTL) - Lake Country
+2x Lando Calrissian (LAW) - Blue
+2x Obi-Wan Kenobi (LOF) - Blue Force
+2x Darth Vader (JTL) - Yellow
+2x Moff Gideon (ASH) - Blue
+1x Boba Fett (JTL) - Yellow
+1x Mace Windu (IC27) - Blue Force
+1x Luke Skywalker (JTL) - Data Vault
+1x Vel Sartha (LAW) - Red
+1x Admiral Piett (JTL) - Red
+1x The Mandalorian (ASH) - Colossus
+1x Greef Karga (ASH) - Red
+1x Luke Skywalker (JTL) - Green
+1x Maul (HMW) - Data Vault
+1x Shin Hati (ASH) - Red
+1x Sebulba (LAW) - Yellow
+1x Darth Vader (IC27) - Green
+1x Darth Vader (HMW) - Yellow
+1x Darth Maul (LOF) - Blue Force
+1x Greef Karga (ASH) - Blue 27hp Multiaspect
+1x Dedra Meero (SEC) - Colossus
+1x Ezra (ASH) - Blue
+1x General Grievous (HMW) - Red
+1x Hemlock (HMW) - Yellow
+1x Poe Dameron (JTL) - Yellow
+1x Moff Tarkin (HMW) - Red
+1x Kylo Ren (IC27) - Yellow 27hp Multiaspect
+1x Darth Maul (LOF) - Red Force
+1x Luke Skywalker (JTL) - Blue
+1x Luke Skywalker (JTL) - Yellow
+1x Aurra Sing (LAW) - Red
+1x Mace Windu (IC27) - Green
+1x Kylo Ren (IC27) - Red
+1x Ahsoka Tano (ASH) - Yellow 27hp Multiaspect
+#Pretoria
+3x Mace Windu (IC27) - Blue
+2x Boba Fett (JTL) - Lake Country
+2x Mother Talzin (LOF) - Red Force
+1x Lando Calrissian (LAW) - Blue
+1x Hemlock (HMW) - Yellow
+1x Wicket (HMW) - Green
+1x Mace Windu (IC27) - Red
+1x Boba Fett (JTL) - Green
+1x Hemlock (HMW) - Red
+1x Poe Dameron (JTL) - Data Vault
+1x Luke Skywalker (ASH) - Green
+1x Darth Maul (LOF) - Blue Force
+1x Darth Vader (IC27) - Red
+1x Darth Vader (HMW) - Yellow
+1x Ahsoka Tano (ASH) - Green
+1x Omega (HMW) - Red
+1x The Mandalorian (ASH) - Blue
+1x Darth Sidious (HMW) - Red
+1x Darth Sidious (HMW) - Green
+1x Grand Admiral Thrawn (ASH) - Green
+1x Moff Gideon (ASH) - Blue
+1x Jar Jar Binks (HMW) - Green
+1x Qui-Gon Jinn (LOF) - Green Force
+1x The Warrior (HMW) - Red
+1x Kylo Ren (IC27) - Yellow
+1x Asajj Ventress (HMW) - Yellow
+1x Ahsoka Tano (ASH) - Blue
+#Niles
+4x Wicket (HMW) - Green 27hp Multiaspect
+4x Mace Windu (IC27) - Red
+4x Mace Windu (IC27) - Blue
+4x Lando Calrissian (LAW) - Blue
+3x Hemlock (HMW) - Red
+3x Mother Talzin (LOF) - Yellow Force
+2x Luke (IC27) - Nabat Village
+2x Darth Maul (LOF) - Blue Force
+2x Greef Karga (ASH) - Green 27hp Multiaspect
+2x Luke Skywalker (ASH) - Green
+2x Admiral Piett (JTL) - Red
+2x Darth Sidious (HMW) - Green
+1x Greef Karga (ASH) - Alliance Outpost
+1x Han Solo (JTL) - Red 27hp Multiaspect
+1x General Grievous (HMW) - Lake Country
+1x Boba Fett (JTL) - Yellow
+1x Sabé (SEC) - Citadel Research Center
+1x Han Solo (JTL) - Data Vault
+1x Hemlock (HMW) - Yellow
+1x Sly Moore (SEC) - Blue
+1x Director Krennic (LAW) - Blue
+1x Sabine Wren (ASH) - Data Vault
+1x Bossk (HMW) - Red
+1x Mother Talzin (LOF) - Mystic Monastery
+1x Boba Fett (JTL) - Blue
+1x Darth Vader (HMW) - Yellow 27hp Multiaspect
+1x The Mandalorian (ASH) - Colossus
+1x Lando Calrissian (LAW) - Yellow
+1x Hemlock (HMW) - Data Vault
+1x Ezra (ASH) - Blue 27hp Multiaspect
+1x Boba Fett (JTL) - Data Vault
+1x Wicket (HMW) - Green
+1x Luke Skywalker (JTL) - Green
+1x Tarfful (HMW) - Blue
+#Portland
+6x Hemlock (HMW) - Red
+6x Lando Calrissian (LAW) - Blue
+4x Boba Fett (JTL) - Blue
+4x Mace Windu (IC27) - Blue
+4x Darth Maul (LOF) - Blue Force
+3x Mace Windu (IC27) - Red
+3x Bossk (HMW) - Red
+2x Vel Sartha (LAW) - Red
+2x Wicket (HMW) - Green
+2x Wicket (HMW) - Green 27hp Multiaspect
+2x Kazuda Xiono (JTL) - Blue 27hp Multiaspect
+2x Admiral Piett (JTL) - Red
+2x Kylo Ren (IC27) - Yellow 27hp Multiaspect
+2x Greef Karga (ASH) - Red
+2x Boba Fett (JTL) - Lake Country
+1x Lando Calrissian (LAW) - Yellow
+1x Kazuda Xiono (JTL) - Red
+1x Avar Kriss (LOF) - Yellow Force
+1x Mother Talzin (LOF) - Mystic Monastery
+1x The Client (LAW) - Red
+1x Captain Phasma (JTL) - Green
+1x Ahsoka Tano (ASH) - Yellow
+1x Luke Skywalker (JTL) - Data Vault
+1x Darth Vader (HMW) - Yellow 27hp Multiaspect
+1x Ezra (ASH) - Blue
+1x Lando Calrissian (LAW) - Colossus
+1x Greef Karga (ASH) - Red 27hp Multiaspect
+1x Mother Talzin (LOF) - Red Force
+1x Grand Admiral Thrawn (JTL) - Data Vault
+1x Dedra Meero (SEC) - Colossus
+1x Maul (HMW) - Blue
+1x Darth Vader (IC27) - Yellow
+1x Ezra (ASH) - Yellow 27hp Multiaspect
+1x Director Krennic (LAW) - Blue 27hp Multiaspect
+1x Hemlock (HMW) - Data Vault
+1x Snoke (LOF) - Green
+1x Chewbacca (HMW) - Blue
+1x Darth Sidious (HMW) - Blue
+1x Obi-Wan Kenobi (LOF) - Yellow Force
+1x General Grievous (HMW) - Green
+1x Luthen Rael (SEC) - Yellow
+1x Asajj Ventress (HMW) - Green
+1x Admiral Piett (JTL) - Colossus
+1x Hera Syndulla (LAW) - Yellow 27hp Multiaspect
+1x Rey (IC27) - Red
+1x Darth Vader (IC27) - Green
+#Jacksonville
+6x Lando Calrissian (LAW) - Blue
+5x Mace Windu (IC27) - Red
+2x Hemlock (HMW) - Red
+2x Kylo Ren (IC27) - Yellow 27hp Multiaspect
+2x Mace Windu (IC27) - Blue
+2x Kylo Ren (LOF) - Yellow
+1x Sabine Wren (ASH) - Data Vault
+1x Sabé (SEC) - Yellow
+1x Darth Vader (IC27) - Data Vault
+1x Padmé Amidala (SEC) - Red
+1x Director Krennic (LAW) - Yellow
+1x Boba Fett (JTL) - Data Vault
+1x Boba Fett (JTL) - Blue
+1x Greef Karga (ASH) - Yellow
+1x Baylan Skoll (ASH) - Red
+1x The Warrior (HMW) - Red
+#San Diego
+7x Mace Windu (IC27) - Red
+6x Wicket (HMW) - Green
+4x Hemlock (HMW) - Data Vault
+3x Lando Calrissian (LAW) - Blue
+3x Mother Talzin (LOF) - Yellow Force
+3x Mace Windu (IC27) - Blue
+3x Darth Sidious (HMW) - Green
+2x Bossk (HMW) - Red
+2x Boba Fett (JTL) - Blue
+2x Darth Maul (LOF) - Blue Force
+2x Darth Vader (JTL) - Yellow
+1x Luke Skywalker (JTL) - Green
+1x Dedra Meero (SEC) - Colossus
+1x Maul (HMW) - Data Vault
+1x Lando Calrissian (LAW) - Data Vault
+1x Shin Hati (ASH) - Red 27hp Multiaspect
+1x Luke Skywalker (JTL) - Data Vault
+1x Darth Maul (IC27) - Colossus
+1x Mother Talzin (LOF) - Mystic Monastery
+1x Greef Karga (ASH) - Green 27hp Multiaspect
+1x Admiral Piett (JTL) - Red 27hp Multiaspect
+1x Darth Maul (IC27) - Blue
+1x Wicket (HMW) - Data Vault
+1x Vel Sartha (LAW) - Red 27hp Multiaspect
+1x Lando Calrissian (LAW) - Blue 27hp Multiaspect
+1x Kylo Ren (IC27) - Red 27hp Multiaspect
+1x Boba Fett (JTL) - Lake Country
+1x Greef Karga (ASH) - Red
+1x Darth Vader (LAW) - Blue
+1x Ahsoka Tano (ASH) - Yellow
+1x Greef Karga (ASH) - Yellow
+1x Dedra Meero (SEC) - Yellow 27hp Multiaspect
+1x Boba Fett (JTL) - Yellow
+#Orangeville
+6x Hemlock (HMW) - Red
+5x Lando Calrissian (LAW) - Blue
+3x Mace Windu (IC27) - Red
+2x Wicket (HMW) - Green
+2x Mace Windu (IC27) - Blue
+2x Boba Fett (JTL) - Blue
+1x The Mandalorian (ASH) - Colossus
+1x Bossk (HMW) - Red
+1x Jyn Erso (LAW) - Red
+1x Darth Maul (LOF) - Blue Force
+1x Wicket (HMW) - Red
+1x Captain Phasma (JTL) - Green
+1x Obi-Wan Kenobi (LOF) - Blue Force
+1x Mother Talzin (LOF) - Yellow Force
+1x Luke Skywalker (ASH) - Green
+1x Lama Su (SEC) - Green
+1x Director Krennic (LAW) - Blue
+1x Lando Calrissian (LAW) - Yellow
+1x General Grievous (HMW) - Red
+#Valencia
+4x Mace Windu (IC27) - Red
+3x Darth Vader (JTL) - Yellow
+3x Hemlock (HMW) - Red
+2x Wicket (HMW) - Green 27hp Multiaspect
+2x Hemlock (HMW) - Data Vault
+2x Lando Calrissian (LAW) - Blue
+2x Wicket (HMW) - Yellow 27hp Multiaspect
+1x Luke Skywalker (JTL) - Green
+1x Jabba the Hutt (SEC) - Yellow Force
+1x Grand Admiral Thrawn (JTL) - Data Vault
+1x The Client (LAW) - Green 27hp Multiaspect
+1x Bossk (HMW) - Red
+1x Boba Fett (JTL) - Blue
+1x Lando Calrissian (LAW) - Yellow
+1x Hemlock (HMW) - Yellow
+1x Darth Sidious (HMW) - Green
+1x Sabine Wren (ASH) - Green Force
+1x Wicket (HMW) - Green
+1x Luke Skywalker (JTL) - Data Vault
+1x Boba Fett (JTL) - Lake Country
+1x Ezra (ASH) - Lake Country
+1x Mace Windu (IC27) - Blue
+1x Darth Vader (HMW) - Yellow
+1x Darth Vader (HMW) - Yellow 27hp Multiaspect
+1x Padmé Amidala (SEC) - Red
+#Oviedo
+4x Lando Calrissian (LAW) - Blue
+4x Mace Windu (IC27) - Blue
+3x Boba Fett (JTL) - Blue
+3x Mace Windu (IC27) - Red
+2x Ahsoka Tano (ASH) - Yellow
+2x Kylo Ren (IC27) - Yellow 27hp Multiaspect
+2x Mother Talzin (LOF) - Yellow Force
+2x Boba Fett (JTL) - Lake Country
+1x Admiral Piett (JTL) - Red
+1x Luke Skywalker (JTL) - Data Vault
+1x Luke Skywalker (ASH) - Green
+1x Mace Windu (IC27) - Green
+1x Lando Calrissian (LAW) - Colossus
+1x Wicket (HMW) - Green 27hp Multiaspect
+1x Mother Talzin (LOF) - Mystic Monastery
+1x Chancellor Palpatine (SEC) - Red
+1x Hemlock (HMW) - Data Vault
+1x Darth Maul (LOF) - Blue Force
+1x Mother Talzin (LOF) - Red Force
+1x Lama Su (SEC) - Green 27hp Multiaspect
+1x Darth Vader (IC27) - Yellow
+1x Darth Vader (HMW) - Yellow
+1x Bossk (HMW) - Red
+1x Hemlock (HMW) - Red
+1x Mace Windu (IC27) - Blue Force
+#Abbeville
+5x Lando Calrissian (LAW) - Blue
+4x Hemlock (HMW) - Data Vault
+4x Hemlock (HMW) - Red
+3x Mace Windu (IC27) - Red
+3x Darth Sidious (HMW) - Green
+2x Mace Windu (IC27) - Blue
+2x Luke Skywalker (JTL) - Data Vault
+1x Kylo Ren (IC27) - Red
+1x Kylo Ren (IC27) - Yellow 27hp Multiaspect
+1x Darth Vader (IC27) - Yellow Force
+1x Boba Fett (JTL) - Yellow
+1x Shin Hati (ASH) - Red 27hp Multiaspect
+1x Boba Fett (LAW) - Yellow
+1x Greef Karga (ASH) - Red
+1x Wicket (HMW) - Green
+1x Boba Fett (JTL) - Lake Country
+1x Greef Karga (ASH) - Data Vault
+1x Dedra Meero (SEC) - Colossus
+1x Luke Skywalker (JTL) - Green
+1x Admiral Piett (JTL) - Red
+1x Ezra (ASH) - Blue 27hp Multiaspect
+1x Mother Talzin (LOF) - Mystic Monastery
+1x Darth Maul (LOF) - Blue Force
+1x Vel Sartha (LAW) - Red
+#Taipei
+3x Admiral Piett (JTL) - Red
+2x Mace Windu (IC27) - Red
+1x Luke Skywalker (ASH) - Green
+1x Rey (LOF) - Yellow Force
+1x Ahsoka Tano (ASH) - Blue
+1x Darth Vader (HMW) - Green
+1x Poggle (HMW) - Blue
 #Lebanon
 2x Darth Maul (LOF) - Blue Force
 1x Kazuda Xiono (JTL) - Data Vault
