@@ -17,7 +17,7 @@ tr.new td{background:#2a2410}tr.new td.name{color:#f0d070;font-weight:600}.newb{
 .btn{cursor:pointer;background:#d4af37;color:#1a1400;border:0;border-radius:8px;padding:9px 16px;font-size:13px;font-weight:800}
 .btn:hover{background:#e6c24a}.btn.ok{background:#7fd39a}
 .exp .sub{font-size:12px}
-</style></head><body><div class="wrap">
+</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"><link rel="stylesheet" href="css/chrome.css"></head><body><div id="site-header"></div><div class="wrap">
 <div class="back-nav"><a href="index.html">&larr; Retour à l'accueil</a> &nbsp;·&nbsp; <a href="swu_ranking_set9.html">Classement Set 9</a></div>
 <div class="site-brand">Team AR Meta Analysis · Méthode 2 (test)</div>
 <h1>Deck type — Director Krennic bleu / Shield Generator Complex</h1>
@@ -39,4 +39,4 @@ var DECK="{\n \"metadata\": {\n  \"name\": \"Team AR \u2013 Krennic / Shield Gen
 document.getElementById('cpy').addEventListener('click',function(){var b=this;function ok(){b.classList.add('ok');b.textContent='✓ Copié dans le presse-papiers';setTimeout(function(){b.classList.remove('ok');b.textContent='📋 Copier le deck (JSON officiel)'},2500)}
 if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(DECK).then(ok,fb)}else fb();
 function fb(){var t=document.createElement('textarea');t.value=DECK;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){window.prompt('Copie le JSON (Ctrl+C) :',DECK)}document.body.removeChild(t)}});
-</script></body></html>
+</script><div id="site-footer"></div><script src="js/site.js"></script></body></html>

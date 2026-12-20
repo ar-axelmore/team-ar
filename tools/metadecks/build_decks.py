@@ -101,7 +101,7 @@ for (lk, bk), decks in order:
     rk = f'<span class="newbadge" style="margin-left:0;margin-right:8px">Top {jt["meta_rank"]} méta</span>' if jt['meta_rank'] else ''
     pg = f'''<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Team AR Meta Analysis — {E_(title)}</title><style>
-{open(HERE + '/decks.css').read()}</style></head><body><div class="wrap">
+{open(HERE + '/decks.css').read()}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"><link rel="stylesheet" href="css/chrome.css"></head><body><div id="site-header"></div><div class="wrap">
 <div class="back-nav"><a href="index.html">&larr; Accueil</a> &nbsp;·&nbsp; <a href="swu_ranking_meta.html">Méta Icons</a> &nbsp;·&nbsp; <a href="swu_decks_types.html">Tous les decks types</a></div>
 <div class="site-brand">Team AR Meta Analysis</div>
 <header><h1><span class="icon" style="background-position:-0px -0px" data-ic="{Lc["printings"][0]["code"]}"></span>{rk}Deck idéal — {E_(title)}</h1>
@@ -122,7 +122,7 @@ for (lk, bk), decks in order:
 var DECK={json.dumps(oj, ensure_ascii=False)};
 document.getElementById('cp').onclick=function(){{var t=JSON.stringify(DECK,null,1),m=document.getElementById('cpm');
  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){{m.textContent='Copié !'}}).catch(function(){{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{{document.execCommand('copy');m.textContent='Copié !'}}catch(e){{m.textContent='Copie impossible'}}a.remove()}})}};
-</script></body></html>'''
+</script><div id="site-footer"></div><script src="js/site.js"></script></body></html>'''
     pages.append((sl, pg, jt))
 ids = []
 for sl, pg, jt in pages: ids += [jt['leader'], jt['base']]
@@ -136,8 +136,8 @@ for sl, pg, jt in pages:
     hrows += (f'<a class="row" href="deck_type_{sl}.html"><span class="icon" style="background-position:-{x}px -{y}px"></span><span class="icon" style="background-position:-{bx}px -{by}px;border-radius:8px;margin-left:-4px" title="{E_(nm(card_of(jt["base"])))}"></span>'
               f'<div><div class="t">{(str(jt["meta_rank"]) + ". ") if jt["meta_rank"] else ""}{E_(jt["title"])}</div><div class="s">{E_(jt["btitle"])} · {n} deck{"s" if n > 1 else ""} · {", ".join(f"{v} {SRC.get(k, k)}" for k, v in jt["sources"].items())}</div></div></a>')
 hub = f'''<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Team AR Meta Analysis — Decks types</title><style>
-{open(HERE + '/decks.css').read()}</style></head><body><div class="wrap hub"><div class="back-nav"><a href="index.html">&larr; Accueil</a> &nbsp;·&nbsp; <a href="swu_ranking_meta.html">Méta Icons</a></div><div class="site-brand">Team AR Meta Analysis</div>
-<header><h1>Decks types — top {CFG["top_n_leaders"]} de la méta</h1><div class="subtitle">Un deck idéal par couple leader + base du top {CFG["top_n_leaders"]} : moyenne pondérée des decks du top cut des qualifiers officiels {ERA} (Competitive Hub).</div><div class="meta">Dernière mise à jour : {fdate(A.date)}</div></header>{hrows or "<p class='meta'>Aucun deck pour le moment.</p>"}</div></body></html>'''
+{open(HERE + '/decks.css').read()}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"><link rel="stylesheet" href="css/chrome.css"></head><body><div id="site-header"></div><div class="wrap hub"><div class="back-nav"><a href="index.html">&larr; Accueil</a> &nbsp;·&nbsp; <a href="swu_ranking_meta.html">Méta Icons</a></div><div class="site-brand">Team AR Meta Analysis</div>
+<header><h1>Decks types — top {CFG["top_n_leaders"]} de la méta</h1><div class="subtitle">Un deck idéal par couple leader + base du top {CFG["top_n_leaders"]} : moyenne pondérée des decks du top cut des qualifiers officiels {ERA} (Competitive Hub).</div><div class="meta">Dernière mise à jour : {fdate(A.date)}</div></header>{hrows or "<p class='meta'>Aucun deck pour le moment.</p>"}</div><div id="site-footer"></div><script src="js/site.js"></script></body></html>'''
 open(OUT + '/swu_decks_types.html', 'w', encoding='utf-8').write(hub)
 json.dump(dict(generated=A.date, class_weights=CLASS_W, icons=pos, icon_size=56, types=types), open(OUT + '/decks.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print(len(pages), 'decks types;', len(decks_all), 'decks utilisés')
