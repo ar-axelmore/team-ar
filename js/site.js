@@ -1,8 +1,8 @@
 /* Team AR - en-tête et pied de page communs.
    Chaque page déclare <body data-page="calendrier"> et deux conteneurs #site-header / #site-footer. */
 (function () {
-  var DISCORD_URL = '';   // à renseigner : lien d'invitation du serveur Discord
-  var WHATSAPP_URL = '';  // à renseigner : lien du groupe WhatsApp
+  var DISCORD_URL = '';   // volontairement vide : le Discord reste privé
+  var WHATSAPP_URL = '';  // volontairement vide : le groupe WhatsApp reste privé
   var PAGES = [
     ['calendrier', 'Calendrier', 'calendrier.html'],
     ['actualites', 'Actualités', 'actualites_swu.html'],

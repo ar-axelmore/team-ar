@@ -54,3 +54,8 @@ html.legacy-chrome { overflow-x: clip; }
   .burger { display: inline-flex; }
   .site-header .bar { height: 64px; }
 }
+
+/* Pages historiques : sur mobile, les tableaux larges défilent horizontalement au lieu de dépasser de l'écran */
+@media (max-width: 720px) {
+  html.legacy-chrome table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}
