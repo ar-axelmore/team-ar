@@ -107,9 +107,9 @@ t10 = ''.join(f'<a class="t10" href="deck_type_{a["deck"]}.html">{icon(a["leader
 t10blk = f'<h2>Top {N} — decks types détaillés (leader + base)</h2><div class="t10w">{t10}</div>' if t10 else ''
 CSS = open(HERE + '/page.css').read(); SORTJS = open(HERE + '/sort.js').read()
 page = f'''<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Méta Icons – tournois officiels – Alliance Rebelle</title><style>
-{CSS}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"><link rel="stylesheet" href="css/chrome.css"></head><body><div id="site-header"></div>
-<div class="site-brand">Alliance Rebelle</div>
+<title>Méta Icons – tournois officiels – Alliance Rebelle</title><link rel="icon" href="alliance_rebelle_logo.jpg"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"><link rel="stylesheet" href="css/chrome.css"><link rel="stylesheet" href="css/site.css"><style>
+{CSS}</style></head><body data-page="meta"><a class="skip" href="#contenu">Aller au contenu</a><header id="site-header"></header>
+<main id="contenu" class="wrap metapage">
 <div class="back-nav"><a href="index.html">← Retour à l'accueil</a>{' · <a href="swu_decks_types.html">Tous les decks types</a>' if slug_of else ''}</div>
 <h1>Méta Icons — classement des archétypes (leader + base)</h1>
 <div class="meta">Mis à jour le {fd(A.date)} · {len(tour)} {E_(CFG["event_label"])} · {nd} decks de top cut pris en compte · données Competitive Hub.</div>
@@ -122,6 +122,6 @@ page = f'''<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name
 <details class="comps"><summary>Tournois pris en compte ({len(tour)})</summary><ul>{tl}</ul><p class="muted">Non comptés : </p><ul>{xl}</ul><p class="muted">{unknown} deck(s) du top cut sans liste publiée (« Unknow Leader ») ignoré(s).</p></details>
 <div class="meta">Clique sur un titre de colonne pour trier (le # reste le rang aux points ; le top 10 et les decks types restent classés aux points). « Joué » = nombre de decks joués sur l'ensemble des joueurs des tournois comptés ; « Top cut / joueurs » = part de ces decks qui atteignent le top cut. Source : <a href="https://www.swu-competitivehub.com/tournaments-results/">SWU Competitive Hub</a>. Les bases « Bleue / Rouge / Jaune / Verte (30 PV) » regroupent les bases standard de même aspect.</div>
 {SORTJS}
-<div id="site-footer"></div><script src="js/site.js"></script></body></html>'''
+</main><div id="site-footer"></div><script src="js/site.js"></script></body></html>'''
 open(OUT + '/swu_ranking_meta.html', 'w').write(page)
 print(len(leaders), 'leaders', len(archs), 'archétypes', nd, 'decks', unknown, 'inconnus;', sum(1 for a in archs if a.get('deck')), 'liens decks types')
