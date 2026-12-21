@@ -1,0 +1,70 @@
+/* Page Actualités : les tableaux de données restent des <table> (lignes inchangées), seul l'habillage change. */
+.act { padding-bottom: 56px; }
+.act-hero { padding: 40px 0 28px; }
+.act .meta { margin: 12px 0 0; font-size: 16px; color: #b4bbc6; }
+.act section[id] { padding-bottom: 40px; }
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+.act .section-title { margin: 0; font-size: 24px; color: #fff; }
+.sec-link { font-size: 15px; font-weight: 600; color: var(--blue); }
+.sec-link:hover { text-decoration: underline; }
+
+/* tableaux : on neutralise le rendu "tableau" pour obtenir cartes et lignes */
+.act table, .act tbody, .act tr, .act td { display: block; }
+.act table { width: 100%; background: none; border: 0; }
+.act thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.act td { padding: 0; border: 0; }
+
+/* badges de type */
+.type-badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.type-apercu { background: #20313a; color: #7dd6ff; }
+.type-interview { background: #2a203a; color: #c9a0ff; }
+.type-retro { background: #3a3020; color: #e0b03c; }
+.type-guide { background: #20353a; color: #7de0ff; }
+.type-recap { background: #3a2020; color: #ff9a8a; }
+.type-sortie { background: #20353a; color: #7de0ff; }
+a.linkbtn { color: var(--blue); font-weight: 600; white-space: nowrap; }
+a.linkbtn:hover { text-decoration: underline; }
+.act td span[style*="6b7280"] { color: var(--muted) !important; }
+
+/* prochaines sorties : 4 cartes */
+#sorties tbody { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+#sorties tr { display: flex; flex-direction: column; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+#sorties td.date { font-size: 13px; font-weight: 700; color: var(--text); order: 1; }
+#sorties td:nth-child(2) { font-size: 18px; font-weight: 600; color: #fff; line-height: 1.3; order: 2; }
+#sorties td:nth-child(3) { order: 3; }
+#sorties td:nth-child(4) { order: 4; font-size: 14px; color: var(--muted); margin-top: auto; }
+#sorties td.date span { font-weight: 400; }
+
+/* articles : liste, ligne entière cliquable */
+.art-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.art-chip { min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid #3a4049; background: transparent; color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.art-chip:hover { border-color: #5a626e; }
+.art-chip[aria-pressed="true"] { background: var(--red); border-color: var(--red); }
+#articles table { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface); }
+#articles tr { position: relative; display: grid; grid-template-columns: 100px 150px minmax(0, 1fr) auto; gap: 20px; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--line-soft); }
+#articles tr:last-child { border-bottom: 0; }
+#articles tr:hover { background: #1b2027; }
+#articles tr[hidden] { display: none; }
+#articles td { grid-row: 1; }
+#articles td.date { grid-column: 1; font-size: 14px; color: var(--muted); }
+#articles td:nth-child(3) { grid-column: 2; }
+#articles td:nth-child(2) { grid-column: 3; font-size: 16px; font-weight: 600; color: #fff; }
+#articles td:nth-child(4) { grid-column: 4; }
+#articles td:nth-child(4) a::after { content: ""; position: absolute; inset: 0; }
+#articles tr:has(a:focus-visible) { outline: 3px solid var(--blue); outline-offset: -3px; }
+
+.act .source { margin-top: 4px; font-size: 13px; color: #9aa3af; line-height: 1.6; }
+.act .source a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 860px) { #sorties tbody { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 720px) {
+  .act-hero { padding: 28px 0 20px; }
+  .act .section-title { font-size: 21px; }
+  #sorties tbody { grid-template-columns: 1fr; }
+  #articles tr { grid-template-columns: auto 1fr; gap: 6px 12px; padding: 14px 16px; }
+  #articles td { grid-row: 1; }
+#articles td.date { grid-column: 1; grid-row: 1; }
+  #articles td:nth-child(3) { grid-column: 2; grid-row: 1; justify-self: start; }
+  #articles td:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+  #articles td:nth-child(4) { grid-column: 1 / -1; grid-row: 3; }
+}
