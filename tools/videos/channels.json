@@ -1,0 +1,10 @@
+{
+  "_aide": "Une chaîne par entrée. Renseigne 'handle' (ex. @DinozorGaming) ou 'channel_id' (UC...). Une entrée sans handle ni channel_id est ignorée.",
+  "channels": [
+    {"name": "Dinozor Gaming", "handle": "@DinozorGaming"},
+    {"name": "KTOD", "handle": ""},
+    {"name": "Veiled Shot", "handle": ""},
+    {"name": "Mog TCG", "handle": ""},
+    {"name": "Swoop Racers", "handle": ""}
+  ]
+}
