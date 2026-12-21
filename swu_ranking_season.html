@@ -4,101 +4,73 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Team AR Meta Analysis — Classement Saison (ASH)</title>
-<style>
-  :root { color-scheme: dark; }
-  * { box-sizing: border-box; }
-  body {
-    background: #0f1216; color: #e6e8eb;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    margin: 0; padding: 32px;
-  }
-  .site-brand { font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: #d4af37; margin-bottom: 4px; font-weight: 600; }
-  .back-nav { margin-bottom: 16px; }
-  .back-nav a { color: #6ea8fe; text-decoration: none; font-size: 0.85rem; }
-  .back-nav a:hover { text-decoration: underline; }
-  h1 { font-size: 22px; margin: 0 0 4px; }
-  .meta { color: #9aa1ab; font-size: 13px; margin-bottom: 14px; }
-  .meta a { color: #7fa8d3; }
-  details.comps {
-    margin-bottom: 20px; background: #171b21; border: 1px solid #24282f; border-radius: 8px; padding: 10px 14px;
-  }
-  details.comps summary { cursor: pointer; color: #7fa8d3; font-size: 0.85rem; }
-  details.comps ul { margin: 10px 0 0; padding-left: 20px; font-size: 0.82rem; color: #c3c8cf; max-height: 300px; overflow-y: auto; }
-  details.comps li { margin-bottom: 4px; }
-  details.comps a { color: #7fa8d3; }
-  .formula {
-    margin-bottom: 12px; background: #1f1a2e; border: 1px solid #3d2f5c; border-radius: 8px;
-    padding: 10px 14px; font-size: 0.82rem; color: #c3b3e8;
-  }
-  .warning {
-    margin-bottom: 20px; background: #2a2013; border: 1px solid #4a3820; border-radius: 8px;
-    padding: 10px 14px; font-size: 0.82rem; color: #e0c080;
-  }
-  .cta {
-    margin-bottom: 20px; background: #12261f; border: 1px solid #1f4a3a; border-radius: 8px;
-    padding: 12px 16px; font-size: 0.88rem; color: #a3ebc4;
-  }
-  .cta a { color: #7fd39a; font-weight: 700; text-decoration: none; }
-  .cta a:hover { text-decoration: underline; }
-  .legend {
-    display: flex; gap: 16px; flex-wrap: wrap;
-    margin-bottom: 20px; font-size: 13px; color: #c3c8cf;
-  }
-  .legend-item { display: inline-flex; align-items: center; gap: 6px; }
-  .dot {
-    display: inline-block; width: 10px; height: 10px;
-    border-radius: 50%; flex-shrink: 0;
-  }
-  table { border-collapse: collapse; width: 100%; max-width: 1180px; }
-  th, td {
-    text-align: left; padding: 8px 12px;
-    border-bottom: 1px solid #24282f; font-size: 13.5px; vertical-align: middle;
-  }
-  th {
-    color: #9aa1ab; font-weight: 600; text-transform: uppercase;
-    font-size: 11px; letter-spacing: 0.04em;
-  }
-  td.rank { color: #6b7280; width: 32px; }
-  td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  td.points { font-weight: 600; color: #7fd39a; }
-  td.best-result { color: #9a7fd4; font-size: 12.5px; white-space: nowrap; }
-  td.leader { display: flex; align-items: center; gap: 10px; }
-  .leader-text { display: inline-block; }
-  .icon {
-    display: inline-block; width: 28px; height: 28px; border-radius: 50%;
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"><link rel="stylesheet" href="css/chrome.css"><link rel="stylesheet" href="css/site.css"><style>
+.rankpage .back-nav{margin-bottom: 16px;}
+.rankpage .back-nav a{color: #6ea8fe; text-decoration: none; font-size: 0.85rem;}
+.rankpage .back-nav a:hover{text-decoration: underline;}
+.rankpage h1{font-size: 22px; margin: 0 0 4px;}
+.rankpage .meta{color: #9aa1ab; font-size: 13px; margin-bottom: 14px;}
+.rankpage .meta a{color: #7fa8d3;}
+.rankpage details.comps{margin-bottom: 20px; background: #171b21; border: 1px solid #24282f; border-radius: 8px; padding: 10px 14px;}
+.rankpage details.comps summary{cursor: pointer; color: #7fa8d3; font-size: 0.85rem;}
+.rankpage details.comps ul{margin: 10px 0 0; padding-left: 20px; font-size: 0.82rem; color: #c3c8cf; max-height: 300px; overflow-y: auto;}
+.rankpage details.comps li{margin-bottom: 4px;}
+.rankpage details.comps a{color: #7fa8d3;}
+.rankpage .formula{margin-bottom: 12px; background: #1f1a2e; border: 1px solid #3d2f5c; border-radius: 8px;
+    padding: 10px 14px; font-size: 0.82rem; color: #c3b3e8;}
+.rankpage .warning{margin-bottom: 20px; background: #2a2013; border: 1px solid #4a3820; border-radius: 8px;
+    padding: 10px 14px; font-size: 0.82rem; color: #e0c080;}
+.rankpage .cta{margin-bottom: 20px; background: #12261f; border: 1px solid #1f4a3a; border-radius: 8px;
+    padding: 12px 16px; font-size: 0.88rem; color: #a3ebc4;}
+.rankpage .cta a{color: #7fd39a; font-weight: 700; text-decoration: none;}
+.rankpage .cta a:hover{text-decoration: underline;}
+.rankpage .legend{display: flex; gap: 16px; flex-wrap: wrap;
+    margin-bottom: 20px; font-size: 13px; color: #c3c8cf;}
+.rankpage .legend-item{display: inline-flex; align-items: center; gap: 6px;}
+.rankpage .dot{display: inline-block; width: 10px; height: 10px;
+    border-radius: 50%; flex-shrink: 0;}
+.rankpage table{border-collapse: collapse; width: 100%; max-width: 1180px;}
+.rankpage th,.rankpage td{text-align: left; padding: 8px 12px;
+    border-bottom: 1px solid #24282f; font-size: 13.5px; vertical-align: middle;}
+.rankpage th{color: #9aa1ab; font-weight: 600; text-transform: uppercase;
+    font-size: 11px; letter-spacing: 0.04em;}
+.rankpage td.rank{color: #6b7280; width: 32px;}
+.rankpage td.num{text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap;}
+.rankpage td.points{font-weight: 600; color: #7fd39a;}
+.rankpage td.best-result{color: #9a7fd4; font-size: 12.5px; white-space: nowrap;}
+.rankpage td.leader{display: flex; align-items: center; gap: 10px;}
+.rankpage .leader-text{display: inline-block;}
+.rankpage .icon{display: inline-block; width: 28px; height: 28px; border-radius: 50%;
     background-size: cover; background-position: center top;
-    background-color: #1c2027; border: 1px solid #2c313a; flex-shrink: 0;
-  }
-  .icon-fallback {
-    display: flex; align-items: center; justify-content: center;
-    color: #6b7280; font-weight: 700; font-size: 13px;
-  }
-  .set-badge {
-    display: inline-block; padding: 2px 7px; border-radius: 4px;
+    background-color: #1c2027; border: 1px solid #2c313a; flex-shrink: 0;}
+.rankpage .icon-fallback{display: flex; align-items: center; justify-content: center;
+    color: #6b7280; font-weight: 700; font-size: 13px;}
+.rankpage .set-badge{display: inline-block; padding: 2px 7px; border-radius: 4px;
     background: #1c2027; border: 1px solid #2c313a;
-    font-size: 11px; font-weight: 600; letter-spacing: 0.03em; color: #c3c8cf;
-  }
-  .sub { color: #8a8f98; font-size: 12px; }
-  a.analysis-link {
-    display: inline-block; padding: 3px 10px; border-radius: 6px;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.03em; color: #c3c8cf;}
+.rankpage .sub{color: #8a8f98; font-size: 12px;}
+.rankpage a.analysis-link{display: inline-block; padding: 3px 10px; border-radius: 6px;
     background: #1c2b3d; border: 1px solid #2c4a63; color: #7fa8d3;
-    font-size: 12px; text-decoration: none; white-space: nowrap;
-  }
-  a.analysis-link:hover { background: #24374a; }
-  tr:hover { background: #171b21; }
-  tr.suspended { background: #23150f; }
-  tr.suspended:hover { background: #2b1a12; }
-  tr.suspended td { color: #8a7268; }
-  tr.suspended .leader-text { color: #c9a68f; text-decoration: line-through; text-decoration-color: #7a4a3a; }
-  .suspended-badge {
-    display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 10.5px;
-    font-weight: 700; background: #4a1f14; color: #ff8f6b; margin-left: 8px; letter-spacing: 0.03em;
-  }
+    font-size: 12px; text-decoration: none; white-space: nowrap;}
+.rankpage a.analysis-link:hover{background: #24374a;}
+.rankpage tr:hover{background: #171b21;}
+.rankpage tr.suspended{background: #23150f;}
+.rankpage tr.suspended:hover{background: #2b1a12;}
+.rankpage tr.suspended td{color: #8a7268;}
+.rankpage tr.suspended .leader-text{color: #c9a68f; text-decoration: line-through; text-decoration-color: #7a4a3a;}
+.rankpage .suspended-badge{display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 10.5px;
+    font-weight: 700; background: #4a1f14; color: #ff8f6b; margin-left: 8px; letter-spacing: 0.03em;}
+
+
+.rankpage{padding-top:40px;padding-bottom:64px}.rankpage h1{font-size:30px;line-height:1.15;color:#fff;margin:14px 0 8px}
+.rankpage .meta{line-height:1.55;max-width:900px}.rankpage .tscroll{overflow-x:auto;max-width:100%;margin-bottom:12px}.rankpage .tscroll table{min-width:640px}
+.rankpage .back-nav{margin-bottom:6px}
+.rankpage td.leader{display:table-cell;white-space:nowrap}.rankpage td.leader .icon{margin-right:8px;vertical-align:middle}
+@media (max-width:760px){.rankpage{padding-top:24px}.rankpage h1{font-size:24px}}
 </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"><link rel="stylesheet" href="css/chrome.css"><!-- apercu:debut --><meta name="description" content="Classement Saison (ASH) : analyse de la méta Star Wars Unlimited par la Team AR."><meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Team AR"><meta property="og:title" content="Team AR Meta Analysis — Classement Saison (ASH)"><meta property="og:description" content="Classement Saison (ASH) : analyse de la méta Star Wars Unlimited par la Team AR."><meta property="og:url" content="https://ar-axelmore.github.io/team-ar/swu_ranking_season.html"><meta property="og:image" content="https://ar-axelmore.github.io/team-ar/alliance_rebelle_logo.jpg"><meta name="twitter:card" content="summary"><!-- apercu:fin --></head>
-<body><div id="site-header"></div>
-  <div class="back-nav"><a href="index.html">&larr; Retour à l'accueil</a></div>
-  <div class="site-brand">Team AR Meta Analysis</div>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"><link rel="stylesheet" href="css/chrome.css"><!-- apercu:debut --><meta name="description" content="Classement Saison (ASH) : analyse de la méta Star Wars Unlimited par la Team AR."><meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Team AR"><meta property="og:title" content="Team AR Meta Analysis — Classement Saison (ASH)"><meta property="og:description" content="Classement Saison (ASH) : analyse de la méta Star Wars Unlimited par la Team AR."><meta property="og:url" content="https://ar-axelmore.github.io/team-ar/swu_ranking_season.html"><meta property="og:image" content="https://ar-axelmore.github.io/team-ar/alliance_rebelle_logo.jpg"><meta name="twitter:card" content="summary"><!-- apercu:fin --></head><body data-page="meta"><a class="skip" href="#contenu">Aller au contenu</a><header id="site-header"></header>
+<main id="contenu" class="wrap rankpage">
+<div class="back-nav"><a href="index.html">&larr; Retour à l'accueil</a></div>
   <h1>Classement des archétypes — Saison (Set ASH)</h1>
   <div class="meta">
     Regroupement par archétype (même Leader ET même Base — les PV sont indiqués à titre informatif, jamais comme critère de fusion) · 121 compétitions agrégées à ce jour
@@ -249,7 +221,7 @@
     <span class="legend-item"><span class="dot" style="background:#d4b23c"></span>Jaune (Cunning)</span>
     <span class="legend-item"><span class="dot" style="background:#8a8f98"></span>Gris (Neutre / multi-aspect)</span>
   </div>
-  <table>
+  <div class="tscroll"><table>
     <thead>
       <tr>
         <th>#</th><th>Leader</th><th>Édition</th><th>Base</th>
@@ -1351,6 +1323,6 @@
         <td></td>
       </tr>
     </tbody>
-  </table>
-<div id="site-footer"></div><script src="js/site.js"></script></body>
+  </table></div>
+</main><div id="site-footer"></div><script src="js/site.js"></script></body>
 </html>
