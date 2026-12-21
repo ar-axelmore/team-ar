@@ -6,9 +6,9 @@ idx, mj = sys.argv[1], sys.argv[2]
 m = json.load(open(mj)); d = '/'.join(m['generated'].split('-')[::-1]); n = len(m['tournois']); 
 h = open(idx, encoding='utf-8').read()
 a = h.index('<div class="section-label-lg">Méta du moment'); b = h.index('<div class="section-label">Ressources')
-blk = f'''<div class="section-label-lg">Méta du moment — Icons 2027</div>
+blk = f'''<div class="section-label-lg">Méta du moment - Icons 2027</div>
     <a class="card card-meta" href="swu_ranking_meta.html">
-      <h2>📈 Méta Icons — tournois officiels<span class="deck-count-inline">Mis à jour le {d} · {n} qualifiers · Classement des archétypes (top cut)</span></h2>
+      <h2>Méta Icons : tournois officiels<span class="deck-count-inline">Mis à jour le {d} · {n} qualifiers · Classement des archétypes (top cut)</span></h2>
     </a>
 
     '''

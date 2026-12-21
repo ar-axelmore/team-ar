@@ -40,9 +40,9 @@ for path in sorted(glob.glob(os.path.join(ROOT, '*.html'))):
     if fname in DESC:
         desc = DESC[fname]
     elif fname.startswith('deck_type_'):
-        desc = f"Deck type Star Wars Unlimited : {title.split('—')[-1].strip()}. Liste moyenne, cartes les plus jouées et variantes."
+        desc = f"Deck type Star Wars Unlimited : {title.split('|')[-1].strip()}. Liste moyenne, cartes les plus jouées et variantes."
     else:
-        desc = f"{title.split('—')[-1].strip()} : analyse de la méta Star Wars Unlimited par la Team AR."
+        desc = f"{title.split('|')[-1].strip()} : analyse de la méta Star Wars Unlimited par la Team AR."
     s = re.sub(re.escape(START) + r'.*?' + re.escape(END), '', s, flags=re.S)
     s = re.sub(r'<meta name="description"[^>]*>', '', s)  # une seule description par page
     s = s.replace('</head>', block(fname, title, desc) + '</head>', 1)

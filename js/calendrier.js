@@ -77,7 +77,7 @@
   function normalize(e) {
     if (!(e.type in RANK)) return null;
     var tm = /(\d{1,2})h(\d{2})/.exec(e.name);
-    var title = e.name.replace(/\s*\d{1,2}h\d{2}\s*$/, '').replace(/\s*\(\d{1,2}-\d{1,2}\/\d{2}\)/, '').replace(/\s*—\s*\d{1,2}-\d{1,2} .*$/, '').trim();
+    var title = e.name.replace(/\s*\d{1,2}h\d{2}\s*$/, '').replace(/\s*\(\d{1,2}-\d{1,2}\/\d{2}\)/, '').replace(/\s*—\s*\d{1,2}-\d{1,2} .*$/, '').replace(/\s*—\s*/g, ' - ').trim();
     var d = new Date(e.date + 'T00:00:00');
     var shop = cleanShop(e.shop_or_organizer);
     var loc = (e.location || '');
