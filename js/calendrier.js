@@ -139,7 +139,7 @@
     var logo = LOGO[e.type] ? '<img src="' + LOGO[e.type] + '" alt="" width="16" height="16" style="object-fit:contain">' : '';
     return '<span class="pill" style="background:' + t.pbg + ';color:' + t.pfg + ';border-color:' + (e.type === 'weekly' ? '#2f353e' : t.col) + '">' + logo + LABEL[e.type] + '</span>';
   }
-  function dateTxt(e) { return e.iso === e.end ? e.dow + ' ' + e.dnum + ' ' + e.mon : e.dow + ' ' + e.dnum + ' ' + e.mon + ' au ' + e.end.slice(8) + ' ' + MSHORT[+e.end.slice(5, 7) - 1]; }
+  function dateTxt(e) { return e.iso === e.end ? e.dow + ' ' + e.dnum + ' ' + e.mon : e.dow + ' ' + e.dnum + ' ' + e.mon + ' → ' + e.end.slice(8) + ' ' + MSHORT[+e.end.slice(5, 7) - 1]; }
   function detailHTML(e) {
     var lieu = e.venue + (e.addr && e.venue.indexOf(e.addr) < 0 ? ' (' + e.addr + ')' : '');
     return '<div class="det"><dl><div><dt>Lieu</dt><dd>' + esc(lieu) + '</dd></div><div><dt>Format</dt><dd>' + esc(e.format || 'Non communiqué') + '</dd></div><div><dt>Prix</dt><dd>' + esc(e.price) + '</dd></div><div><dt>Places</dt><dd>' + esc(e.places === 'Places n/d' ? 'Non communiqué' : e.places) + '</dd></div><div><dt>Depuis Lille</dt><dd>' + esc(e.trip) + '</dd></div></dl>' +
@@ -175,7 +175,7 @@
   }
   function upHTML(list) {
     var up = upcoming(list); if (!up.length) return '';
-    return '<section aria-labelledby="h-up" style="margin-bottom:8px"><div class="up-head"><h2 id="h-up">À venir</h2><span class="up-nav"><button type="button" class="btn" data-act="car" data-d="-1" aria-label="Évènements précédents">Précédent</button> <button type="button" class="btn" data-act="car" data-d="1" aria-label="Évènements suivants">Suivant</button></span></div>' +
+    return '<section aria-labelledby="h-up" style="margin-bottom:8px"><div class="up-head"><h2 id="h-up">À venir</h2><span class="up-nav"><button type="button" class="btn" data-act="car" data-d="-1" aria-label="Évènements précédents">←</button> <button type="button" class="btn" data-act="car" data-d="1" aria-label="Évènements suivants">→</button></span></div>' +
       '<div class="up-track" id="track">' + up.map(function (e) {
         var t = TIER[e.type];
         return '<a class="up-card" href="#ev-' + esc(slug(e.id)) + '" data-act="jump" data-id="' + esc(e.id) + '" style="border-left-color:' + t.col + ';background:' + t.bg + '"><span class="d">' + esc(dateTxt(e)) + (e.time ? ' · ' + esc(e.time) : '') + '</span><b>' + esc(e.title) + '</b><span class="m">' + esc(e.venue) + '</span><span style="display:flex;gap:8px;align-items:center;margin-top:4px">' + typePill(e) + '<span class="pl ' + e.st + '">' + esc(e.places) + '</span></span></a>';
@@ -210,9 +210,9 @@
     }).join('');
     var pager = '';
     if (pages > 1) {
-      pager = '<nav class="pager" aria-label="Pagination"><button type="button" data-act="page" data-p="' + (S.page - 1) + '"' + (S.page === 0 ? ' disabled' : '') + ' aria-label="Page précédente">Précédent</button>';
+      pager = '<nav class="pager" aria-label="Pagination"><button type="button" data-act="page" data-p="' + (S.page - 1) + '"' + (S.page === 0 ? ' disabled' : '') + ' aria-label="Page précédente">←</button>';
       for (var i = 0; i < pages; i++) pager += '<button type="button" data-act="page" data-p="' + i + '"' + (i === S.page ? ' aria-current="page"' : '') + ' aria-label="Page ' + (i + 1) + '">' + (i + 1) + '</button>';
-      pager += '<button type="button" data-act="page" data-p="' + (S.page + 1) + '"' + (S.page === pages - 1 ? ' disabled' : '') + ' aria-label="Page suivante">Suivant</button></nav>';
+      pager += '<button type="button" data-act="page" data-p="' + (S.page + 1) + '"' + (S.page === pages - 1 ? ' disabled' : '') + ' aria-label="Page suivante">→</button></nav>';
     }
     return summary + html + pager;
   }
@@ -239,7 +239,7 @@
       var t = TIER[e.type];
       return '<div class="it" style="border-left-color:' + t.col + '"><span style="font-size:12px;font-weight:700;color:#a1a9b5">' + esc(dateTxt(e)) + '</span><span style="font-size:' + (e.type === 'weekly' ? '15px' : '17px') + ';font-weight:' + t.w + ';color:#fff">' + titleBtn(e) + '</span><span style="font-size:14px;color:#a1a9b5">' + esc(e.venue) + '</span><span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">' + typePill(e) + '<span class="pl ' + e.st + '">' + esc(e.places) + '</span></span>' + ctaHTML(e) + (S.sel === e.id ? detailHTML(e) : '') + '</div>';
     }).join('') || '<p class="empty" style="padding:16px">Aucun évènement annoncé.</p>';
-    return '<div class="mois-nav"><h2>' + monthName(S.month) + '</h2><span><button type="button" class="btn" data-act="mnav" data-d="-1" aria-label="Mois précédent"' + (mi === 0 ? ' disabled' : '') + '>Précédent</button> <button type="button" class="btn" data-act="mnav" data-d="1" aria-label="Mois suivant"' + (mi === months.length - 1 ? ' disabled' : '') + '>Suivant</button></span></div>' +
+    return '<div class="mois-nav"><h2>' + monthName(S.month) + '</h2><span><button type="button" class="btn" data-act="mnav" data-d="-1" aria-label="Mois précédent"' + (mi === 0 ? ' disabled' : '') + '>←</button> <button type="button" class="btn" data-act="mnav" data-d="1" aria-label="Mois suivant"' + (mi === months.length - 1 ? ' disabled' : '') + '>→</button></span></div>' +
       '<div class="mois"><div class="grid7">' + cells + '</div><aside class="aside" aria-label="Évènements du mois"><h3>' + (S.day ? esc(fmtDate(S.day)) + ' <button type="button" class="clear" data-act="day" data-d="" style="background:none;border:0;color:#a9cdf5;font-size:13px;font-weight:600;text-decoration:underline">Tout le mois</button>' : 'Tout le mois') + '</h3>' + aside + '</aside></div>';
   }
   function footHTML(base) {

@@ -110,7 +110,7 @@ page = f'''<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name
 <title>Méta Icons - tournois officiels - Alliance Rebelle</title><link rel="icon" href="alliance_rebelle_logo.jpg"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"><link rel="stylesheet" href="css/chrome.css"><link rel="stylesheet" href="css/site.css"><style>
 {CSS}</style></head><body data-page="meta"><a class="skip" href="#contenu">Aller au contenu</a><header id="site-header"></header>
 <main id="contenu" class="wrap metapage">
-<div class="back-nav"><a href="index.html">Retour à l'accueil</a>{' · <a href="swu_decks_types.html">Tous les decks types</a>' if slug_of else ''}</div>
+<div class="back-nav"><a href="index.html">← Retour à l'accueil</a>{' · <a href="swu_decks_types.html">Tous les decks types</a>' if slug_of else ''}</div>
 <h1>Méta Icons : classement des archétypes (leader + base)</h1>
 <div class="meta">Mis à jour le {fd(A.date)} · {len(tour)} {E_(CFG["event_label"])} · {nd} decks de top cut pris en compte · données Competitive Hub.</div>
 <div class="warning">{CFG["page_warning"].format(first=fd(min(e["date"] for e in ev)), last=fd(max(e["date"] for e in ev)), n_events=len(ev))}</div>
