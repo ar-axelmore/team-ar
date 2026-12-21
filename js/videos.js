@@ -51,7 +51,7 @@
       }
       box.appendChild(grid); draw();
       var more = box.getAttribute('data-more');
-      if (more) { var m = el('a', 'vid-more', 'Toutes les vidéos →'); m.href = more; box.appendChild(m); }
+      if (more) { var m = el('a', 'vid-more', 'Toutes les vidéos'); m.href = more; box.appendChild(m); }
     });
   }).catch(function () { boxes.forEach(function (b) { empty(b, 'Les vidéos ne sont pas disponibles pour le moment.'); }); });
 })();

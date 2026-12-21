@@ -35,7 +35,7 @@
     box.appendChild(item('Prochain évènement', next[0]));
     var big = next.filter(function (e) { return BIG[e.type]; })[0];
     if (big && big !== next[0]) box.appendChild(item('Prochain qualifier', big));
-    box.appendChild(el('span', 'next-all', 'Toutes les dates →'));
+    box.appendChild(el('span', 'next-all', 'Toutes les dates'));
     box.hidden = false;
   }).catch(function () { /* la carte reste masquée */ });
 })();
