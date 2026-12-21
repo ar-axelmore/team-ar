@@ -1,0 +1,52 @@
+/* Accueil. Les classes .card, .card-meta, .card-row, .card-tall, .deck-count-inline, .section-label(-lg), .badge
+   sont aussi émises par tools/metadecks/home_cards.py : on garde leurs noms. */
+.home { padding-bottom: 56px; }
+.home-hero { display: flex; flex-wrap: wrap; gap: 40px; align-items: center; padding: 56px 0 40px; }
+.home-hero-text { flex: 1 1 480px; min-width: 0; }
+.home-hero h1 { margin: 0 0 16px; font-size: 48px; line-height: 1.1; letter-spacing: -0.01em; color: #fff; }
+.home-hero p { margin: 0 0 28px; font-size: 18px; line-height: 1.55; color: #b4bbc6; max-width: 540px; }
+.home-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-primary, .btn-ghost { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 10px; font-size: 16px; font-weight: 600; color: #fff; }
+.btn-primary { background: var(--red); }
+.btn-primary:hover { background: #cc3033; }
+.btn-ghost { border: 1px solid #3a4049; }
+.btn-ghost:hover { border-color: #5a626e; }
+
+/* prochains évènements (rempli par js/accueil.js) */
+.next-card { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+.next-card[hidden] { display: none; }
+.next-card:hover { border-color: #3a414d; }
+.next-item { display: flex; flex-direction: column; gap: 6px; }
+.next-item + .next-item { border-top: 1px solid var(--line-soft); padding-top: 18px; }
+.next-kicker { font-size: 12px; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: 0.04em; }
+.next-name { font-family: "Space Grotesk", Inter, system-ui, sans-serif; font-size: 22px; font-weight: 700; color: #fff; line-height: 1.25; }
+.next-when { font-size: 15px; color: var(--text-2); }
+.next-all { font-size: 15px; font-weight: 600; color: var(--green); }
+
+/* titres de section */
+.section-label-lg { font-family: "Space Grotesk", Inter, system-ui, sans-serif; font-size: 28px; font-weight: 700; color: #fff; margin: 40px 0 18px; }
+.section-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted-2); margin: 36px 0 12px; }
+
+/* cartes (avec ou sans image de fond) */
+.card { position: relative; display: block; min-height: 120px; border-radius: 14px; overflow: hidden; margin-bottom: 14px; color: inherit; background-color: var(--surface); background-size: cover; background-position: center; border: 1px solid var(--line); transition: border-color .15s; }
+.card:hover { border-color: #4a5260; }
+.card::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,17,22,.15) 0%, rgba(15,17,22,.55) 55%, rgba(15,17,22,.92) 100%); }
+.card h2 { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 18px 22px; font-size: 19px; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,.6); z-index: 1; }
+.card h2 .deck-count-inline { display: block; font-size: 13px; font-weight: 500; color: var(--green); margin-top: 4px; }
+.card .badge, .badge { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 6px; background: #1c2b3d; color: var(--blue-2); margin-left: 8px; vertical-align: middle; }
+.card.card-meta { min-height: 130px; background-image: linear-gradient(135deg, #1a2433 0%, #2a1a1a 55%, #3a2a0e 100%); }
+.card-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-bottom: 14px; }
+.card-row .card { margin-bottom: 0; }
+.card-row .card-tall { height: 300px; }
+
+.home > p { margin: 32px 0 0; font-size: 14px; color: var(--muted-2); }
+
+@media (max-width: 760px) {
+  .home-hero { padding: 32px 0 24px; gap: 28px; }
+  .home-hero h1 { font-size: 32px; }
+  .home-hero p { font-size: 16px; }
+  .section-label-lg { font-size: 24px; margin: 32px 0 14px; }
+  .card-row { grid-template-columns: 1fr; gap: 14px; }
+  .card-row .card-tall { height: 220px; }
+  .card h2 { font-size: 17px; padding: 14px 16px; }
+}
