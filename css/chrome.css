@@ -26,9 +26,6 @@ html.legacy-chrome { overflow-x: clip; }
 .nav a { padding: 10px 14px; border-radius: 8px; font-size: 15px; font-weight: 500; color: var(--text-2); }
 .nav a:hover { background: var(--surface); color: #fff; }
 .nav a[aria-current="page"] { color: #fff; background: var(--surface); box-shadow: inset 0 -2px 0 var(--red); }
-.actions { display: flex; gap: 8px; align-items: center; }
-.icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 10px; border: 1px solid #3a4049; color: #fff; }
-.icon-btn.red { background: var(--red); border-color: var(--red); }
 .burger { display: none; width: 44px; height: 44px; border-radius: 10px; border: 1px solid #3a4049; background: transparent; color: #fff; margin-left: auto; cursor: pointer; align-items: center; justify-content: center; }
 .mobile-menu { display: none; padding: 8px 16px 16px; border-top: 1px solid var(--line-soft); }
 .mobile-menu a { display: flex; align-items: center; min-height: 48px; font-size: 16px; font-weight: 500; border-bottom: 1px solid #1c222b; }
@@ -50,7 +47,12 @@ html.legacy-chrome { overflow-x: clip; }
 
 @media (max-width: 760px) {
   .site-header .wrap, .site-footer .wrap { padding: 0 16px; }
-  .nav, .actions { display: none; }
+  .nav { display: none; }
   .burger { display: inline-flex; }
   .site-header .bar { height: 64px; }
+}
+
+/* Pages historiques : sur mobile, les tableaux larges défilent horizontalement au lieu de dépasser de l'écran */
+@media (max-width: 720px) {
+  html.legacy-chrome table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 }

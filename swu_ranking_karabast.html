@@ -3,66 +3,50 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Classement SWU — Karabast Premier (semaines 40-43)</title>
-<style>
-  :root { color-scheme: dark; }
-  * { box-sizing: border-box; }
-  body {
-    background: #0f1216;
-    color: #e6e8eb;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    margin: 0;
-    padding: 32px;
-  }
-  h1 { font-size: 22px; margin: 0 0 4px; }
-  .meta { color: #9aa1ab; font-size: 13px; margin-bottom: 20px; }
-  .meta a { color: #7fa8d3; }
-  .legend {
-    display: flex; gap: 16px; flex-wrap: wrap;
-    margin-bottom: 20px; font-size: 13px; color: #c3c8cf;
-  }
-  .legend-item { display: inline-flex; align-items: center; gap: 6px; }
-  .dot {
-    display: inline-block; width: 10px; height: 10px;
-    border-radius: 50%; flex-shrink: 0;
-  }
-  table { border-collapse: collapse; width: 100%; max-width: 1080px; }
-  th, td {
-    text-align: left; padding: 8px 12px;
-    border-bottom: 1px solid #24282f; font-size: 14px; vertical-align: middle;
-  }
-  th {
-    color: #9aa1ab; font-weight: 600; text-transform: uppercase;
-    font-size: 11px; letter-spacing: 0.04em;
-  }
-  td.rank { color: #6b7280; width: 32px; }
-  td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  td.winrate { font-weight: 600; color: #7fd39a; }
-  td.leader { display: flex; align-items: center; gap: 10px; }
-  .leader-text { display: inline-block; }
-  .icon {
-    display: inline-block; width: 28px; height: 28px; border-radius: 50%;
+<title>Classement SWU - Karabast Premier (semaines 40-43)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"><link rel="stylesheet" href="css/chrome.css"><link rel="stylesheet" href="css/site.css"><style>
+.rankpage h1{font-size: 22px; margin: 0 0 4px;}
+.rankpage .meta{color: #9aa1ab; font-size: 13px; margin-bottom: 20px;}
+.rankpage .meta a{color: #7fa8d3;}
+.rankpage .legend{display: flex; gap: 16px; flex-wrap: wrap;
+    margin-bottom: 20px; font-size: 13px; color: #c3c8cf;}
+.rankpage .legend-item{display: inline-flex; align-items: center; gap: 6px;}
+.rankpage .dot{display: inline-block; width: 10px; height: 10px;
+    border-radius: 50%; flex-shrink: 0;}
+.rankpage table{border-collapse: collapse; width: 100%; max-width: 1080px;}
+.rankpage th,.rankpage td{text-align: left; padding: 8px 12px;
+    border-bottom: 1px solid #24282f; font-size: 14px; vertical-align: middle;}
+.rankpage th{color: #9aa1ab; font-weight: 600; text-transform: uppercase;
+    font-size: 11px; letter-spacing: 0.04em;}
+.rankpage td.rank{color: #6b7280; width: 32px;}
+.rankpage td.num{text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap;}
+.rankpage td.winrate{font-weight: 600; color: #7fd39a;}
+.rankpage td.leader{display: flex; align-items: center; gap: 10px;}
+.rankpage .leader-text{display: inline-block;}
+.rankpage .icon{display: inline-block; width: 28px; height: 28px; border-radius: 50%;
     background-size: cover; background-position: center top;
-    background-color: #1c2027; border: 1px solid #2c313a; flex-shrink: 0;
-  }
-  .icon-empty { background: #1c2027; }
-  .set-badge {
-    display: inline-block; padding: 2px 7px; border-radius: 4px;
+    background-color: #1c2027; border: 1px solid #2c313a; flex-shrink: 0;}
+.rankpage .icon-empty{background: #1c2027;}
+.rankpage .set-badge{display: inline-block; padding: 2px 7px; border-radius: 4px;
     background: #1c2027; border: 1px solid #2c313a;
-    font-size: 11px; font-weight: 600; letter-spacing: 0.03em; color: #c3c8cf;
-  }
-  .sub { color: #8a8f98; font-size: 12px; }
-  tr:hover { background: #171b21; }
-  .back-nav { margin-bottom: 16px; }
-  .back-nav a { color: #6ea8fe; text-decoration: none; font-size: 0.85rem; }
-  .back-nav a:hover { text-decoration: underline; }
-  .site-brand { font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: #d4af37; margin-bottom: 4px; font-weight: 600; }
+    font-size: 11px; font-weight: 600; letter-spacing: 0.03em; color: #c3c8cf;}
+.rankpage .sub{color: #8a8f98; font-size: 12px;}
+.rankpage tr:hover{background: #171b21;}
+.rankpage .back-nav{margin-bottom: 16px;}
+.rankpage .back-nav a{color: #6ea8fe; text-decoration: none; font-size: 0.85rem;}
+.rankpage .back-nav a:hover{text-decoration: underline;}
+
+
+.rankpage{padding-top:40px;padding-bottom:64px}.rankpage h1{font-size:30px;line-height:1.15;color:#fff;margin:14px 0 8px}
+.rankpage .meta{line-height:1.55;max-width:900px}.rankpage .tscroll{overflow-x:auto;max-width:100%;margin-bottom:12px}.rankpage .tscroll table{min-width:640px}
+.rankpage .back-nav{margin-bottom:6px}
+.rankpage td.leader{display:table-cell;white-space:nowrap}.rankpage td.leader .icon{margin-right:8px;vertical-align:middle}
+@media (max-width:760px){.rankpage{padding-top:24px}.rankpage h1{font-size:24px}}
 </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"><link rel="stylesheet" href="css/chrome.css"></head>
-<body><div id="site-header"></div>
-  <div class="back-nav"><a href="index.html">&larr; Retour à l'accueil</a></div>
-  <div class="site-brand">Team AR Meta Analysis</div>
-  <h1>Classement Star Wars: Unlimited — Premier (Karabast)</h1>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"><link rel="stylesheet" href="css/chrome.css"><!-- apercu:debut --><meta name="description" content="Classement SWU - Karabast Premier (semaines 40-43) : analyse de la méta Star Wars Unlimited par la Team AR."><meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Team AR"><meta property="og:title" content="Classement SWU - Karabast Premier (semaines 40-43)"><meta property="og:description" content="Classement SWU - Karabast Premier (semaines 40-43) : analyse de la méta Star Wars Unlimited par la Team AR."><meta property="og:url" content="https://ar-axelmore.github.io/team-ar/swu_ranking_karabast.html"><meta property="og:image" content="https://ar-axelmore.github.io/team-ar/alliance_rebelle_logo.jpg"><meta name="twitter:card" content="summary"><!-- apercu:fin --></head><body data-page="meta"><a class="skip" href="#contenu">Aller au contenu</a><header id="site-header"></header>
+<main id="contenu" class="wrap rankpage">
+<div class="back-nav"><a href="index.html">&larr; Retour à l'accueil</a></div>
+  <h1>Classement Star Wars: Unlimited - Premier (Karabast)</h1>
   <div class="meta">
     Semaines 40 à 43 (SWU Stats) · Decks avec plus de 100 parties ·
     Généré le 2026-08-07 12:06 ·
@@ -70,7 +54,7 @@
     <a href="https://www.swu-db.com/">swu-db.com</a>
   </div>
   <div class="legend"><span class="legend-item"><span class="dot" style="background:#3b82c4"></span>Bleu (Vigilance)</span><span class="legend-item"><span class="dot" style="background:#4c9a5b"></span>Vert (Command)</span><span class="legend-item"><span class="dot" style="background:#c1443f"></span>Rouge (Aggression)</span><span class="legend-item"><span class="dot" style="background:#d4b23c"></span>Jaune (Cunning)</span><span class="legend-item"><span class="dot" style="background:#8a8f98"></span>Gris (Neutre / multi-aspect)</span></div>
-  <table>
+  <div class="tscroll"><table>
     <thead>
       <tr>
         <th>#</th><th>Leader</th><th>Édition</th><th>Base</th>
@@ -83,7 +67,7 @@
           <td class="rank">1</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/LAW/018.png')"></span>
-            <span class="leader-text">Lando Calrissian <span class="sub">— Full Sabacc</span></span>
+            <span class="leader-text">Lando Calrissian <span class="sub">Full Sabacc</span></span>
           </td>
           <td class="set"><span class="set-badge">LAW</span></td>
           <td class="base">
@@ -97,7 +81,7 @@
           <td class="rank">2</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/LOF/002.png')"></span>
-            <span class="leader-text">Mother Talzin <span class="sub">— Power Through Magick</span></span>
+            <span class="leader-text">Mother Talzin <span class="sub">Power Through Magick</span></span>
           </td>
           <td class="set"><span class="set-badge">LOF</span></td>
           <td class="base">
@@ -111,7 +95,7 @@
           <td class="rank">3</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/ASH/011.png')"></span>
-            <span class="leader-text">Cad Bane <span class="sub">— Still Faster than You</span></span>
+            <span class="leader-text">Cad Bane <span class="sub">Still Faster than You</span></span>
           </td>
           <td class="set"><span class="set-badge">ASH</span></td>
           <td class="base">
@@ -125,7 +109,7 @@
           <td class="rank">4</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/LAW/018.png')"></span>
-            <span class="leader-text">Lando Calrissian <span class="sub">— Full Sabacc</span></span>
+            <span class="leader-text">Lando Calrissian <span class="sub">Full Sabacc</span></span>
           </td>
           <td class="set"><span class="set-badge">LAW</span></td>
           <td class="base">
@@ -139,7 +123,7 @@
           <td class="rank">5</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/ASH/017.png')"></span>
-            <span class="leader-text">Greef Karga <span class="sub">— Gracious Magistrate</span></span>
+            <span class="leader-text">Greef Karga <span class="sub">Gracious Magistrate</span></span>
           </td>
           <td class="set"><span class="set-badge">ASH</span></td>
           <td class="base">
@@ -153,7 +137,7 @@
           <td class="rank">6</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/JTL/012.png')"></span>
-            <span class="leader-text">Luke Skywalker <span class="sub">— Hero of Yavin</span></span>
+            <span class="leader-text">Luke Skywalker <span class="sub">Hero of Yavin</span></span>
           </td>
           <td class="set"><span class="set-badge">JTL</span></td>
           <td class="base">
@@ -167,7 +151,7 @@
           <td class="rank">7</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/SEC/004.png')"></span>
-            <span class="leader-text">Leia Organa <span class="sub">— Of A Secret Bloodline</span></span>
+            <span class="leader-text">Leia Organa <span class="sub">Of A Secret Bloodline</span></span>
           </td>
           <td class="set"><span class="set-badge">SEC</span></td>
           <td class="base">
@@ -181,7 +165,7 @@
           <td class="rank">8</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/LAW/004.png')"></span>
-            <span class="leader-text">Aurra Sing <span class="sub">— Assassin</span></span>
+            <span class="leader-text">Aurra Sing <span class="sub">Assassin</span></span>
           </td>
           <td class="set"><span class="set-badge">LAW</span></td>
           <td class="base">
@@ -195,7 +179,7 @@
           <td class="rank">9</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/JTL/006.png')"></span>
-            <span class="leader-text">Darth Vader <span class="sub">— Victor Squadron Leader</span></span>
+            <span class="leader-text">Darth Vader <span class="sub">Victor Squadron Leader</span></span>
           </td>
           <td class="set"><span class="set-badge">JTL</span></td>
           <td class="base">
@@ -209,7 +193,7 @@
           <td class="rank">10</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/JTL/009.png')"></span>
-            <span class="leader-text">Boba Fett <span class="sub">— Any Methods Necessary</span></span>
+            <span class="leader-text">Boba Fett <span class="sub">Any Methods Necessary</span></span>
           </td>
           <td class="set"><span class="set-badge">JTL</span></td>
           <td class="base">
@@ -223,7 +207,7 @@
           <td class="rank">11</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/SEC/010.png')"></span>
-            <span class="leader-text">Dedra Meero <span class="sub">— Not Wasting Time</span></span>
+            <span class="leader-text">Dedra Meero <span class="sub">Not Wasting Time</span></span>
           </td>
           <td class="set"><span class="set-badge">SEC</span></td>
           <td class="base">
@@ -237,7 +221,7 @@
           <td class="rank">12</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/SEC/017.png')"></span>
-            <span class="leader-text">Sabé <span class="sub">— Queen&#x27;s Shadow</span></span>
+            <span class="leader-text">Sabé <span class="sub">Queen&#x27;s Shadow</span></span>
           </td>
           <td class="set"><span class="set-badge">SEC</span></td>
           <td class="base">
@@ -251,7 +235,7 @@
           <td class="rank">13</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/ASH/009.png')"></span>
-            <span class="leader-text">Ahsoka Tano <span class="sub">— Trust in the Force</span></span>
+            <span class="leader-text">Ahsoka Tano <span class="sub">Trust in the Force</span></span>
           </td>
           <td class="set"><span class="set-badge">ASH</span></td>
           <td class="base">
@@ -265,7 +249,7 @@
           <td class="rank">14</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/JTL/013.png')"></span>
-            <span class="leader-text">Poe Dameron <span class="sub">— I Can Fly Anything</span></span>
+            <span class="leader-text">Poe Dameron <span class="sub">I Can Fly Anything</span></span>
           </td>
           <td class="set"><span class="set-badge">JTL</span></td>
           <td class="base">
@@ -279,7 +263,7 @@
           <td class="rank">15</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/ASH/004.png')"></span>
-            <span class="leader-text">Grand Admiral Thrawn <span class="sub">— Victory is Mine</span></span>
+            <span class="leader-text">Grand Admiral Thrawn <span class="sub">Victory is Mine</span></span>
           </td>
           <td class="set"><span class="set-badge">ASH</span></td>
           <td class="base">
@@ -293,7 +277,7 @@
           <td class="rank">16</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/ASH/011.png')"></span>
-            <span class="leader-text">Cad Bane <span class="sub">— Still Faster than You</span></span>
+            <span class="leader-text">Cad Bane <span class="sub">Still Faster than You</span></span>
           </td>
           <td class="set"><span class="set-badge">ASH</span></td>
           <td class="base">
@@ -307,7 +291,7 @@
           <td class="rank">17</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/JTL/009.png')"></span>
-            <span class="leader-text">Boba Fett <span class="sub">— Any Methods Necessary</span></span>
+            <span class="leader-text">Boba Fett <span class="sub">Any Methods Necessary</span></span>
           </td>
           <td class="set"><span class="set-badge">JTL</span></td>
           <td class="base">
@@ -321,7 +305,7 @@
           <td class="rank">18</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/LAW/008.png')"></span>
-            <span class="leader-text">Director Krennic <span class="sub">— Amidst My Achievement</span></span>
+            <span class="leader-text">Director Krennic <span class="sub">Amidst My Achievement</span></span>
           </td>
           <td class="set"><span class="set-badge">LAW</span></td>
           <td class="base">
@@ -335,7 +319,7 @@
           <td class="rank">19</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/JTL/005.png')"></span>
-            <span class="leader-text">Admiral Piett <span class="sub">— Commanding the Armada</span></span>
+            <span class="leader-text">Admiral Piett <span class="sub">Commanding the Armada</span></span>
           </td>
           <td class="set"><span class="set-badge">JTL</span></td>
           <td class="base">
@@ -349,7 +333,7 @@
           <td class="rank">20</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/SEC/010.png')"></span>
-            <span class="leader-text">Dedra Meero <span class="sub">— Not Wasting Time</span></span>
+            <span class="leader-text">Dedra Meero <span class="sub">Not Wasting Time</span></span>
           </td>
           <td class="set"><span class="set-badge">SEC</span></td>
           <td class="base">
@@ -363,7 +347,7 @@
           <td class="rank">21</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/ASH/011.png')"></span>
-            <span class="leader-text">Cad Bane <span class="sub">— Still Faster than You</span></span>
+            <span class="leader-text">Cad Bane <span class="sub">Still Faster than You</span></span>
           </td>
           <td class="set"><span class="set-badge">ASH</span></td>
           <td class="base">
@@ -377,7 +361,7 @@
           <td class="rank">22</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/JTL/017.png')"></span>
-            <span class="leader-text">Han Solo <span class="sub">— Never Tell Me the Odds</span></span>
+            <span class="leader-text">Han Solo <span class="sub">Never Tell Me the Odds</span></span>
           </td>
           <td class="set"><span class="set-badge">JTL</span></td>
           <td class="base">
@@ -391,7 +375,7 @@
           <td class="rank">23</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/IBH/53.png')"></span>
-            <span class="leader-text">Darth Vader <span class="sub">— Don&#x27;t Fail Me Again</span></span>
+            <span class="leader-text">Darth Vader <span class="sub">Don&#x27;t Fail Me Again</span></span>
           </td>
           <td class="set"><span class="set-badge">IBH</span></td>
           <td class="base">
@@ -405,7 +389,7 @@
           <td class="rank">24</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/SEC/004.png')"></span>
-            <span class="leader-text">Leia Organa <span class="sub">— Of A Secret Bloodline</span></span>
+            <span class="leader-text">Leia Organa <span class="sub">Of A Secret Bloodline</span></span>
           </td>
           <td class="set"><span class="set-badge">SEC</span></td>
           <td class="base">
@@ -419,7 +403,7 @@
           <td class="rank">25</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/LOF/001.png')"></span>
-            <span class="leader-text">Kylo Ren <span class="sub">— We&#x27;re Not Done Yet</span></span>
+            <span class="leader-text">Kylo Ren <span class="sub">We&#x27;re Not Done Yet</span></span>
           </td>
           <td class="set"><span class="set-badge">LOF</span></td>
           <td class="base">
@@ -433,7 +417,7 @@
           <td class="rank">26</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/LOF/007.png')"></span>
-            <span class="leader-text">Avar Kriss <span class="sub">— Marshal of Starlight</span></span>
+            <span class="leader-text">Avar Kriss <span class="sub">Marshal of Starlight</span></span>
           </td>
           <td class="set"><span class="set-badge">LOF</span></td>
           <td class="base">
@@ -447,7 +431,7 @@
           <td class="rank">27</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/ASH/013.png')"></span>
-            <span class="leader-text">Ezra Bridger <span class="sub">— It&#x27;s Now or Never</span></span>
+            <span class="leader-text">Ezra Bridger <span class="sub">It&#x27;s Now or Never</span></span>
           </td>
           <td class="set"><span class="set-badge">ASH</span></td>
           <td class="base">
@@ -461,7 +445,7 @@
           <td class="rank">28</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/JTL/005.png')"></span>
-            <span class="leader-text">Admiral Piett <span class="sub">— Commanding the Armada</span></span>
+            <span class="leader-text">Admiral Piett <span class="sub">Commanding the Armada</span></span>
           </td>
           <td class="set"><span class="set-badge">JTL</span></td>
           <td class="base">
@@ -475,7 +459,7 @@
           <td class="rank">29</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/ASH/014.png')"></span>
-            <span class="leader-text">The Mandalorian <span class="sub">— We Can&#x27;t Keep Running</span></span>
+            <span class="leader-text">The Mandalorian <span class="sub">We Can&#x27;t Keep Running</span></span>
           </td>
           <td class="set"><span class="set-badge">ASH</span></td>
           <td class="base">
@@ -489,7 +473,7 @@
           <td class="rank">30</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/JTL/002.png')"></span>
-            <span class="leader-text">Grand Admiral Thrawn <span class="sub">— ...How Unfortunate</span></span>
+            <span class="leader-text">Grand Admiral Thrawn <span class="sub">...How Unfortunate</span></span>
           </td>
           <td class="set"><span class="set-badge">JTL</span></td>
           <td class="base">
@@ -503,7 +487,7 @@
           <td class="rank">31</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/JTL/012.png')"></span>
-            <span class="leader-text">Luke Skywalker <span class="sub">— Hero of Yavin</span></span>
+            <span class="leader-text">Luke Skywalker <span class="sub">Hero of Yavin</span></span>
           </td>
           <td class="set"><span class="set-badge">JTL</span></td>
           <td class="base">
@@ -517,7 +501,7 @@
           <td class="rank">32</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/LOF/002.png')"></span>
-            <span class="leader-text">Mother Talzin <span class="sub">— Power Through Magick</span></span>
+            <span class="leader-text">Mother Talzin <span class="sub">Power Through Magick</span></span>
           </td>
           <td class="set"><span class="set-badge">LOF</span></td>
           <td class="base">
@@ -531,7 +515,7 @@
           <td class="rank">33</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/JTL/008.png')"></span>
-            <span class="leader-text">Wedge Antilles <span class="sub">— Leader of Red Squadron</span></span>
+            <span class="leader-text">Wedge Antilles <span class="sub">Leader of Red Squadron</span></span>
           </td>
           <td class="set"><span class="set-badge">JTL</span></td>
           <td class="base">
@@ -545,7 +529,7 @@
           <td class="rank">34</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/JTL/009.png')"></span>
-            <span class="leader-text">Boba Fett <span class="sub">— Any Methods Necessary</span></span>
+            <span class="leader-text">Boba Fett <span class="sub">Any Methods Necessary</span></span>
           </td>
           <td class="set"><span class="set-badge">JTL</span></td>
           <td class="base">
@@ -559,7 +543,7 @@
           <td class="rank">35</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/ASH/009.png')"></span>
-            <span class="leader-text">Ahsoka Tano <span class="sub">— Trust in the Force</span></span>
+            <span class="leader-text">Ahsoka Tano <span class="sub">Trust in the Force</span></span>
           </td>
           <td class="set"><span class="set-badge">ASH</span></td>
           <td class="base">
@@ -573,7 +557,7 @@
           <td class="rank">36</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/LOF/002.png')"></span>
-            <span class="leader-text">Mother Talzin <span class="sub">— Power Through Magick</span></span>
+            <span class="leader-text">Mother Talzin <span class="sub">Power Through Magick</span></span>
           </td>
           <td class="set"><span class="set-badge">LOF</span></td>
           <td class="base">
@@ -587,7 +571,7 @@
           <td class="rank">37</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/LOF/009.png')"></span>
-            <span class="leader-text">Darth Maul <span class="sub">— Sith Revealed</span></span>
+            <span class="leader-text">Darth Maul <span class="sub">Sith Revealed</span></span>
           </td>
           <td class="set"><span class="set-badge">LOF</span></td>
           <td class="base">
@@ -601,7 +585,7 @@
           <td class="rank">38</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/SEC/006.png')"></span>
-            <span class="leader-text">Colonel Yularen <span class="sub">— This Is Why We Plan</span></span>
+            <span class="leader-text">Colonel Yularen <span class="sub">This Is Why We Plan</span></span>
           </td>
           <td class="set"><span class="set-badge">SEC</span></td>
           <td class="base">
@@ -615,7 +599,7 @@
           <td class="rank">39</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/JTL/002.png')"></span>
-            <span class="leader-text">Grand Admiral Thrawn <span class="sub">— ...How Unfortunate</span></span>
+            <span class="leader-text">Grand Admiral Thrawn <span class="sub">...How Unfortunate</span></span>
           </td>
           <td class="set"><span class="set-badge">JTL</span></td>
           <td class="base">
@@ -629,7 +613,7 @@
           <td class="rank">40</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/LAW/005.png')"></span>
-            <span class="leader-text">Jyn Erso <span class="sub">— Time to Fight</span></span>
+            <span class="leader-text">Jyn Erso <span class="sub">Time to Fight</span></span>
           </td>
           <td class="set"><span class="set-badge">LAW</span></td>
           <td class="base">
@@ -643,7 +627,7 @@
           <td class="rank">41</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/LAW/008.png')"></span>
-            <span class="leader-text">Director Krennic <span class="sub">— Amidst My Achievement</span></span>
+            <span class="leader-text">Director Krennic <span class="sub">Amidst My Achievement</span></span>
           </td>
           <td class="set"><span class="set-badge">LAW</span></td>
           <td class="base">
@@ -657,7 +641,7 @@
           <td class="rank">42</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/ASH/017.png')"></span>
-            <span class="leader-text">Greef Karga <span class="sub">— Gracious Magistrate</span></span>
+            <span class="leader-text">Greef Karga <span class="sub">Gracious Magistrate</span></span>
           </td>
           <td class="set"><span class="set-badge">ASH</span></td>
           <td class="base">
@@ -671,7 +655,7 @@
           <td class="rank">43</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/JTL/018.png')"></span>
-            <span class="leader-text">Kazuda Xiono <span class="sub">— Best Pilot in the Galaxy</span></span>
+            <span class="leader-text">Kazuda Xiono <span class="sub">Best Pilot in the Galaxy</span></span>
           </td>
           <td class="set"><span class="set-badge">JTL</span></td>
           <td class="base">
@@ -685,7 +669,7 @@
           <td class="rank">44</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/JTL/002.png')"></span>
-            <span class="leader-text">Grand Admiral Thrawn <span class="sub">— ...How Unfortunate</span></span>
+            <span class="leader-text">Grand Admiral Thrawn <span class="sub">...How Unfortunate</span></span>
           </td>
           <td class="set"><span class="set-badge">JTL</span></td>
           <td class="base">
@@ -699,7 +683,7 @@
           <td class="rank">45</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/ASH/017.png')"></span>
-            <span class="leader-text">Greef Karga <span class="sub">— Gracious Magistrate</span></span>
+            <span class="leader-text">Greef Karga <span class="sub">Gracious Magistrate</span></span>
           </td>
           <td class="set"><span class="set-badge">ASH</span></td>
           <td class="base">
@@ -713,7 +697,7 @@
           <td class="rank">46</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/LOF/008.png')"></span>
-            <span class="leader-text">Obi-Wan Kenobi <span class="sub">— Courage Makes Heroes</span></span>
+            <span class="leader-text">Obi-Wan Kenobi <span class="sub">Courage Makes Heroes</span></span>
           </td>
           <td class="set"><span class="set-badge">LOF</span></td>
           <td class="base">
@@ -727,7 +711,7 @@
           <td class="rank">47</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/ASH/005.png')"></span>
-            <span class="leader-text">Luke Skywalker <span class="sub">— I Can Save Him</span></span>
+            <span class="leader-text">Luke Skywalker <span class="sub">I Can Save Him</span></span>
           </td>
           <td class="set"><span class="set-badge">ASH</span></td>
           <td class="base">
@@ -741,7 +725,7 @@
           <td class="rank">48</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/JTL/009.png')"></span>
-            <span class="leader-text">Boba Fett <span class="sub">— Any Methods Necessary</span></span>
+            <span class="leader-text">Boba Fett <span class="sub">Any Methods Necessary</span></span>
           </td>
           <td class="set"><span class="set-badge">JTL</span></td>
           <td class="base">
@@ -755,7 +739,7 @@
           <td class="rank">49</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/ASH/013.png')"></span>
-            <span class="leader-text">Ezra Bridger <span class="sub">— It&#x27;s Now or Never</span></span>
+            <span class="leader-text">Ezra Bridger <span class="sub">It&#x27;s Now or Never</span></span>
           </td>
           <td class="set"><span class="set-badge">ASH</span></td>
           <td class="base">
@@ -769,7 +753,7 @@
           <td class="rank">50</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/JTL/005.png')"></span>
-            <span class="leader-text">Admiral Piett <span class="sub">— Commanding the Armada</span></span>
+            <span class="leader-text">Admiral Piett <span class="sub">Commanding the Armada</span></span>
           </td>
           <td class="set"><span class="set-badge">JTL</span></td>
           <td class="base">
@@ -783,7 +767,7 @@
           <td class="rank">51</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/JTL/012.png')"></span>
-            <span class="leader-text">Luke Skywalker <span class="sub">— Hero of Yavin</span></span>
+            <span class="leader-text">Luke Skywalker <span class="sub">Hero of Yavin</span></span>
           </td>
           <td class="set"><span class="set-badge">JTL</span></td>
           <td class="base">
@@ -797,7 +781,7 @@
           <td class="rank">52</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/ASH/011.png')"></span>
-            <span class="leader-text">Cad Bane <span class="sub">— Still Faster than You</span></span>
+            <span class="leader-text">Cad Bane <span class="sub">Still Faster than You</span></span>
           </td>
           <td class="set"><span class="set-badge">ASH</span></td>
           <td class="base">
@@ -811,7 +795,7 @@
           <td class="rank">53</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/ASH/016.png')"></span>
-            <span class="leader-text">Shin Hati <span class="sub">— Eager Adversary</span></span>
+            <span class="leader-text">Shin Hati <span class="sub">Eager Adversary</span></span>
           </td>
           <td class="set"><span class="set-badge">ASH</span></td>
           <td class="base">
@@ -825,7 +809,7 @@
           <td class="rank">54</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/LOF/008.png')"></span>
-            <span class="leader-text">Obi-Wan Kenobi <span class="sub">— Courage Makes Heroes</span></span>
+            <span class="leader-text">Obi-Wan Kenobi <span class="sub">Courage Makes Heroes</span></span>
           </td>
           <td class="set"><span class="set-badge">LOF</span></td>
           <td class="base">
@@ -839,7 +823,7 @@
           <td class="rank">55</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/JTL/016.png')"></span>
-            <span class="leader-text">Admiral Ackbar <span class="sub">— It&#x27;s A Trap!</span></span>
+            <span class="leader-text">Admiral Ackbar <span class="sub">It&#x27;s A Trap!</span></span>
           </td>
           <td class="set"><span class="set-badge">JTL</span></td>
           <td class="base">
@@ -853,7 +837,7 @@
           <td class="rank">56</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/LOF/008.png')"></span>
-            <span class="leader-text">Obi-Wan Kenobi <span class="sub">— Courage Makes Heroes</span></span>
+            <span class="leader-text">Obi-Wan Kenobi <span class="sub">Courage Makes Heroes</span></span>
           </td>
           <td class="set"><span class="set-badge">LOF</span></td>
           <td class="base">
@@ -867,7 +851,7 @@
           <td class="rank">57</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/ASH/004.png')"></span>
-            <span class="leader-text">Grand Admiral Thrawn <span class="sub">— Victory is Mine</span></span>
+            <span class="leader-text">Grand Admiral Thrawn <span class="sub">Victory is Mine</span></span>
           </td>
           <td class="set"><span class="set-badge">ASH</span></td>
           <td class="base">
@@ -881,7 +865,7 @@
           <td class="rank">58</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/JTL/002.png')"></span>
-            <span class="leader-text">Grand Admiral Thrawn <span class="sub">— ...How Unfortunate</span></span>
+            <span class="leader-text">Grand Admiral Thrawn <span class="sub">...How Unfortunate</span></span>
           </td>
           <td class="set"><span class="set-badge">JTL</span></td>
           <td class="base">
@@ -895,7 +879,7 @@
           <td class="rank">59</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/JTL/005.png')"></span>
-            <span class="leader-text">Admiral Piett <span class="sub">— Commanding the Armada</span></span>
+            <span class="leader-text">Admiral Piett <span class="sub">Commanding the Armada</span></span>
           </td>
           <td class="set"><span class="set-badge">JTL</span></td>
           <td class="base">
@@ -909,7 +893,7 @@
           <td class="rank">60</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/ASH/013.png')"></span>
-            <span class="leader-text">Ezra Bridger <span class="sub">— It&#x27;s Now or Never</span></span>
+            <span class="leader-text">Ezra Bridger <span class="sub">It&#x27;s Now or Never</span></span>
           </td>
           <td class="set"><span class="set-badge">ASH</span></td>
           <td class="base">
@@ -923,7 +907,7 @@
           <td class="rank">61</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/JTL/002.png')"></span>
-            <span class="leader-text">Grand Admiral Thrawn <span class="sub">— ...How Unfortunate</span></span>
+            <span class="leader-text">Grand Admiral Thrawn <span class="sub">...How Unfortunate</span></span>
           </td>
           <td class="set"><span class="set-badge">JTL</span></td>
           <td class="base">
@@ -937,7 +921,7 @@
           <td class="rank">62</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/ASH/005.png')"></span>
-            <span class="leader-text">Luke Skywalker <span class="sub">— I Can Save Him</span></span>
+            <span class="leader-text">Luke Skywalker <span class="sub">I Can Save Him</span></span>
           </td>
           <td class="set"><span class="set-badge">ASH</span></td>
           <td class="base">
@@ -951,7 +935,7 @@
           <td class="rank">63</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/SEC/002.png')"></span>
-            <span class="leader-text">Jabba the Hutt <span class="sub">— Wonderful Human Being</span></span>
+            <span class="leader-text">Jabba the Hutt <span class="sub">Wonderful Human Being</span></span>
           </td>
           <td class="set"><span class="set-badge">SEC</span></td>
           <td class="base">
@@ -965,7 +949,7 @@
           <td class="rank">64</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/SEC/003.png')"></span>
-            <span class="leader-text">Lama Su <span class="sub">— We Modified Their Genetics</span></span>
+            <span class="leader-text">Lama Su <span class="sub">We Modified Their Genetics</span></span>
           </td>
           <td class="set"><span class="set-badge">SEC</span></td>
           <td class="base">
@@ -979,7 +963,7 @@
           <td class="rank">65</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/SEC/017.png')"></span>
-            <span class="leader-text">Sabé <span class="sub">— Queen&#x27;s Shadow</span></span>
+            <span class="leader-text">Sabé <span class="sub">Queen&#x27;s Shadow</span></span>
           </td>
           <td class="set"><span class="set-badge">SEC</span></td>
           <td class="base">
@@ -993,7 +977,7 @@
           <td class="rank">66</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/LAW/011.png')"></span>
-            <span class="leader-text">Darth Vader <span class="sub">— Unstoppable</span></span>
+            <span class="leader-text">Darth Vader <span class="sub">Unstoppable</span></span>
           </td>
           <td class="set"><span class="set-badge">LAW</span></td>
           <td class="base">
@@ -1007,7 +991,7 @@
           <td class="rank">67</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/ASH/007.png')"></span>
-            <span class="leader-text">Grand Admiral Sloane <span class="sub">— Holding the Empire Together</span></span>
+            <span class="leader-text">Grand Admiral Sloane <span class="sub">Holding the Empire Together</span></span>
           </td>
           <td class="set"><span class="set-badge">ASH</span></td>
           <td class="base">
@@ -1021,7 +1005,7 @@
           <td class="rank">68</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/ASH/015.png')"></span>
-            <span class="leader-text">Emperor Palpatine <span class="sub">— According to My Design</span></span>
+            <span class="leader-text">Emperor Palpatine <span class="sub">According to My Design</span></span>
           </td>
           <td class="set"><span class="set-badge">ASH</span></td>
           <td class="base">
@@ -1035,7 +1019,7 @@
           <td class="rank">69</td>
           <td class="leader">
             <span class="icon" style="background-image:url('https://cdn.swu-db.com/images/cards/JTL/006.png')"></span>
-            <span class="leader-text">Darth Vader <span class="sub">— Victor Squadron Leader</span></span>
+            <span class="leader-text">Darth Vader <span class="sub">Victor Squadron Leader</span></span>
           </td>
           <td class="set"><span class="set-badge">JTL</span></td>
           <td class="base">
@@ -1046,6 +1030,6 @@
           <td class="num winrate">12.39%</td>
         </tr>
     </tbody>
-  </table>
-<div id="site-footer"></div><script src="js/site.js"></script></body>
+  </table></div>
+</main><div id="site-footer"></div><script src="js/site.js"></script></body>
 </html>

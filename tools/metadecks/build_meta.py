@@ -78,7 +78,7 @@ pos, missing = sprites.extend(ids, 'meta.json', 'meta_icons.jpg', OUT + '/img/me
 if missing: sys.exit('PLANCHES MANQUANTES (télécharger depuis l\'artefact dans %s/planches/) : %s' % (WORK, ' '.join(missing)))
 import shutil; shutil.copy(OUT + '/img/meta_icons.jpg', OUT + '/img/meta_icons_ic.jpg')
 tour = [dict(nom=e['nom'], date=e['date'], joueurs=e['joueurs'], top_n=e['top_n'], url=('https://www.swu-competitivehub.com/event/' + e['slug'] + '/') if e['slug'] else '') for e in ev]
-meta = dict(mode='tournois', generated=A.date, source='Competitive Hub — ' + CFG['event_label'], total_plays=nd, tournois=tour, exclus=CFG['exclus'], inconnus=unknown,
+meta = dict(mode='tournois', generated=A.date, source='Competitive Hub - ' + CFG['event_label'], total_plays=nd, tournois=tour, exclus=CFG['exclus'], inconnus=unknown,
             weights=dict(swustats=0, tournois=1), leaders=leaders, low=low, archetypes=archs, icons=pos, icon_size=56, cols=8, top10=[t['code'] for t in top10])
 json.dump(meta, open(OUT + '/meta.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 # ---- page AR
@@ -99,19 +99,19 @@ def arow(i, a):
     pl = a['played'] or None
     return (f'<tr><td class="rank">{i}</td><td><div class="leader">{icon(l["code"])}<div><b>{E_(l["name"])}</b>{(' <a class="dl" href="deck_type_' + a["deck"] + '.html"><span class="tag">deck type ›</span></a>') if a.get("deck") else ''}<div class="muted">{E_(l["sub"])}</div></div></div></td>'
             f'<td><span class="dot" style="background:{dot(b["asp"])}"></span>{E_(b["name"])}</td><td class="num wr" data-v="{a["pts"]}">{a["pts"]:.1f}</td><td class="num" data-v="{a["top"]}">{a["top"]}</td><td class="num" data-v="{a["win"]}">{a["win"]}</td>'
-            f'<td class="num" data-v="{pl or -1}">{pl if pl else "—"}</td><td class="num" data-v="{a["conv"] if a["conv"] is not None else -1}">{(str(a["conv"]).replace(".", ",") + " %") if a["conv"] is not None else "—"}</td></tr>')
-tl = ''.join(f'<li>{fd(t["date"])} · <a href="{t["url"]}">{E_(t["nom"])}</a> — {t["joueurs"]} joueurs, top {t["top_n"]}</li>' for t in tour)
+            f'<td class="num" data-v="{pl or -1}">{pl if pl else "-"}</td><td class="num" data-v="{a["conv"] if a["conv"] is not None else -1}">{(str(a["conv"]).replace(".", ",") + " %") if a["conv"] is not None else "-"}</td></tr>')
+tl = ''.join(f'<li>{fd(t["date"])} · <a href="{t["url"]}">{E_(t["nom"])}</a> - {t["joueurs"]} joueurs, top {t["top_n"]}</li>' for t in tour)
 xl = ''.join(f'<li>{E_(x["nom"])} ({x["joueurs"]} joueurs) : {E_(x["raison"])}</li>' for x in CFG['exclus'])
 lowtxt = ', '.join(f'{E_(x["name"])} ({E_(x["sub"])})' for x in low)
 t10 = ''.join(f'<a class="t10" href="deck_type_{a["deck"]}.html">{icon(a["leader"]["code"])}<span><b>{i+1}. {E_(a["leader"]["name"])}</b><span class="muted"> {E_(a["base"]["name"])} · {a["pts"]:.0f} pts · {a["top"]} top cut</span></span></a>' for i, a in enumerate(archs[:N]) if a.get('deck'))
-t10blk = f'<h2>Top {N} — decks types détaillés (leader + base)</h2><div class="t10w">{t10}</div>' if t10 else ''
+t10blk = f'<h2>Top {N} : decks types détaillés (leader + base)</h2><div class="t10w">{t10}</div>' if t10 else ''
 CSS = open(HERE + '/page.css').read(); SORTJS = open(HERE + '/sort.js').read()
 page = f'''<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Méta Icons – tournois officiels – Alliance Rebelle</title><style>
-{CSS}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"><link rel="stylesheet" href="css/chrome.css"></head><body><div id="site-header"></div>
-<div class="site-brand">Alliance Rebelle</div>
+<title>Méta Icons - tournois officiels - Alliance Rebelle</title><link rel="icon" href="alliance_rebelle_logo.jpg"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"><link rel="stylesheet" href="css/chrome.css"><link rel="stylesheet" href="css/site.css"><style>
+{CSS}</style></head><body data-page="meta"><a class="skip" href="#contenu">Aller au contenu</a><header id="site-header"></header>
+<main id="contenu" class="wrap metapage">
 <div class="back-nav"><a href="index.html">← Retour à l'accueil</a>{' · <a href="swu_decks_types.html">Tous les decks types</a>' if slug_of else ''}</div>
-<h1>Méta Icons — classement des archétypes (leader + base)</h1>
+<h1>Méta Icons : classement des archétypes (leader + base)</h1>
 <div class="meta">Mis à jour le {fd(A.date)} · {len(tour)} {E_(CFG["event_label"])} · {nd} decks de top cut pris en compte · données Competitive Hub.</div>
 <div class="warning">{CFG["page_warning"].format(first=fd(min(e["date"] for e in ev)), last=fd(max(e["date"] for e in ev)), n_events=len(ev))}</div>
 <div class="formula">Points d'un deck = 64 × √(joueurs / {CFG["ref_players"]}) × (top + 1 − rang) / top, sommés par archétype (leader + base). Référence : Galactic Championship Las Vegas, {CFG["ref_players"]} joueurs. Seuls les decks du top cut (top 8, ou top 4 pour les très petits tournois) marquent des points.</div>
@@ -122,6 +122,6 @@ page = f'''<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name
 <details class="comps"><summary>Tournois pris en compte ({len(tour)})</summary><ul>{tl}</ul><p class="muted">Non comptés : </p><ul>{xl}</ul><p class="muted">{unknown} deck(s) du top cut sans liste publiée (« Unknow Leader ») ignoré(s).</p></details>
 <div class="meta">Clique sur un titre de colonne pour trier (le # reste le rang aux points ; le top 10 et les decks types restent classés aux points). « Joué » = nombre de decks joués sur l'ensemble des joueurs des tournois comptés ; « Top cut / joueurs » = part de ces decks qui atteignent le top cut. Source : <a href="https://www.swu-competitivehub.com/tournaments-results/">SWU Competitive Hub</a>. Les bases « Bleue / Rouge / Jaune / Verte (30 PV) » regroupent les bases standard de même aspect.</div>
 {SORTJS}
-<div id="site-footer"></div><script src="js/site.js"></script></body></html>'''
+</main><div id="site-footer"></div><script src="js/site.js"></script></body></html>'''
 open(OUT + '/swu_ranking_meta.html', 'w').write(page)
 print(len(leaders), 'leaders', len(archs), 'archétypes', nd, 'decks', unknown, 'inconnus;', sum(1 for a in archs if a.get('deck')), 'liens decks types')

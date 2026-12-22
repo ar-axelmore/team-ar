@@ -2,75 +2,32 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<title>Team AR Meta Analysis — Luke Skywalker, Hero of Yavin</title>
-<style>
-  :root { --bg:#0f1115; --panel:#171a21; --border:#2a2e38; --text:#e8e8ec; --muted:#9aa0ac; --accent:#d4af37; --accent2:#6ea8fe; --best:#9a7fd4; --recent:#5fd0c9; }
-  * { box-sizing: border-box; }
-  body { background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; margin:0; padding:32px 24px 64px; }
-  .wrap { max-width:1180px; margin:0 auto; }
-  .site-brand { font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: #d4af37; margin-bottom: 4px; font-weight: 600; }
-  .back-nav { margin-bottom: 18px; }
-  .back-nav a { color: #6ea8fe; text-decoration: none; font-size: 0.85rem; }
-  .back-nav a:hover { text-decoration: underline; }
-  header { border-bottom:1px solid var(--border); padding-bottom:20px; margin-bottom:28px; }
-  header h1 { margin:0 0 6px; font-size:1.6rem; color:var(--accent); }
-  header .subtitle { color:var(--muted); font-size:0.95rem; }
-  header .meta { margin-top:10px; font-size:0.85rem; color:var(--muted); }
-  header .meta a { color:var(--accent2); }
-  .warning { margin-top:14px; background:#2a2013; border:1px solid #4a3820; border-radius:8px; padding:10px 14px; font-size:0.85rem; color:#e0c080; }
-  .best-info { margin-top:10px; background:#1f1a2e; border:1px solid #3d2f5c; border-radius:8px; padding:10px 14px; font-size:0.85rem; color:#c3b3e8; }
-  .recent-info { margin-top:10px; background:#132a28; border:1px solid #1f4a45; border-radius:8px; padding:10px 14px; font-size:0.85rem; color:#a3ebe4; }
-  details.decks { margin-top:16px; background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:10px 14px; }
-  details.decks summary { cursor:pointer; color:var(--accent2); font-size:0.9rem; }
-  details.decks table { margin-top:10px; }
-  section.category { margin-bottom:36px; }
-  section.category h2 { font-size:1.15rem; border-left:3px solid var(--accent); padding-left:10px; margin-bottom:10px; }
-  table { width:100%; border-collapse:collapse; background:var(--panel); border:1px solid var(--border); border-radius:8px; overflow:hidden; }
-  th, td { padding:8px 12px; text-align:left; border-bottom:1px solid var(--border); font-size:0.9rem; }
-  th { background:#1d212b; color:var(--muted); font-weight:600; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.03em; }
-  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
-  td.cost { color: var(--accent); font-weight: 700; text-align: right; }
-  td.unknown-cost { color: var(--muted); font-weight: 400; font-style: italic; }
-  td.best, th.best { color: var(--best); font-weight: 600; }
-  td.recent-4w, th.recent-4w { color: var(--recent); font-weight: 600; }
-  td.recent-4w.trending-up { font-weight: 800; }
-  td.recent-4w.trending-up::after { content: " ▲"; font-size: 0.75em; }
-  td.suggested, th.suggested { color:var(--accent2); font-weight:600; }
-  tr.zero-suggested td { color:var(--muted); }
-  tr.zero-suggested td.suggested { color:var(--muted); font-weight:600; }
-  tr:last-child td { border-bottom:none; }
-  section.global-summary { margin-bottom:36px; }
-  section.global-summary h2 { font-size:1.15rem; border-left:3px solid var(--accent2); padding-left:10px; margin-bottom:10px; }
-  tr.grand-total td { font-weight:700; background:#1d212b; }
-  tr.cat-subtotal th { border-bottom:2px solid var(--border); background:#1a1e27; }
-  footer { margin-top:40px; color:var(--muted); font-size:0.8rem; }
-</style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"><link rel="stylesheet" href="css/chrome.css"></head>
-<body><div id="site-header"></div>
-<div class="wrap">
+<title>Team AR Meta Analysis | Luke Skywalker, Hero of Yavin</title>
+<link rel="icon" href="alliance_rebelle_logo.jpg"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"><link rel="stylesheet" href="css/chrome.css"><link rel="stylesheet" href="css/site.css"><link rel="stylesheet" href="css/decks.css"><!-- apercu:debut --><meta name="description" content="Deck type Star Wars Unlimited : Luke Skywalker, Hero of Yavin. Liste moyenne, cartes les plus jouées et variantes."><meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Team AR"><meta property="og:title" content="Team AR Meta Analysis | Luke Skywalker, Hero of Yavin"><meta property="og:description" content="Deck type Star Wars Unlimited : Luke Skywalker, Hero of Yavin. Liste moyenne, cartes les plus jouées et variantes."><meta property="og:url" content="https://ar-axelmore.github.io/team-ar/deck_type_luke_datavault.html"><meta property="og:image" content="https://ar-axelmore.github.io/team-ar/alliance_rebelle_logo.jpg"><meta name="twitter:card" content="summary"><!-- apercu:fin --></head>
+<body data-page="meta"><a class="skip" href="#contenu">Aller au contenu</a><header id="site-header"></header>
+<main id="contenu" class="wrap deckpage">
   <div class="back-nav"><a href="index.html">&larr; Accueil</a> &nbsp;·&nbsp; <a href="swu_ranking_season.html">Classement saison</a> &nbsp;·&nbsp; <a href="swu_ranking_post_ban.html">Tendance post-ban</a></div>
-  <div class="site-brand">Team AR Meta Analysis</div>
   <header>
-    <h1>Deck ideal - Luke Skywalker, Hero of Yavin</h1>
-    <div class="subtitle">Base etudiee : Data Vault (33 PV) - 71 decks (saison complete, 37 tournois), coefficient total 754.74</div>
+    <h1>Deck idéal - Luke Skywalker, Hero of Yavin</h1>
+    <div class="subtitle">Base étudiée : Data Vault (33 PV) - 71 decks (saison complète, 37 tournois), coefficient total 754.74</div>
     <div class="meta">
-      Source : agregation de plusieurs tournois (voir <a href="swu_ranking_season.html">classement saison</a>) - Decklists via melee.gg<br>
-      Derniere mise a jour de ce rapport : 2026-09-08
+      Source : agrégation de plusieurs tournois (voir <a href="swu_ranking_season.html">classement saison</a>) - Decklists via melee.gg<br>
+      Dernière mise à jour de ce rapport : 2026-09-08
     </div>
     <div class="warning">
-      Colonne "Cout" : 114/114 cartes verifiees (source : swuhub.com). Cartes triees par cout croissant au sein de chaque categorie.<br>
+      Colonne "Coût" : 114/114 cartes vérifiées (source : swuhub.com). Cartes triées par coût croissant au sein de chaque catégorie.<br>
       4 decks du classement saison n'ont pas de decklist exploitable : Planetary Qualifier Ridgeland (rang 1), Showdown Las Palmas (rang 3), Showdown Gran Canaria (rang 2), Planetary Qualifier Leon (rang 7, liste invalide). Comptes dans les points du classement mais pas dans ce rapport.
     </div>
     <div class="best-info">
-      Colonne "Meilleur classement" : deck de FO_Munzstar (Galactic Championship 2026 - Las Vegas - le deck avec le plus de points sur la saison, tous tournois ponderes confondus).
+      Colonne "Meilleur classement" : deck de FO_Munzstar (Galactic Championship 2026 - Las Vegas - le deck avec le plus de points sur la saison, tous tournois pondérés confondus).
     </div>
     <div class="recent-info">
-      🆕 <strong>Colonne "Qte ponderee (4 sem.)"</strong> : meme calcul mais restreint aux 45 decks des tournois des 4 dernieres semaines (depuis le 2026-08-09, poids cumule 439.51) — reperes ★ dans le tableau des decks ci-dessous. Fenetre mise a jour pour inclure le weekend post-suspension de Cad Bane (29-30/08 et 05-06/09). Voir la <a href="swu_ranking_post_ban.html" style="color:#7fd39a;">page tendance post-ban</a> pour le contexte complet.
+      <strong>Colonne "Qté pondérée (4 sem.)"</strong> : même calcul mais restreint aux 45 decks des tournois des 4 dernières semaines (depuis le 2026-08-09, poids cumulé 439.51), repères ★ dans le tableau des decks ci-dessous. Fenêtre mise à jour pour inclure le weekend post-suspension de Cad Bane (29-30/08 et 05-06/09). Voir la <a href="swu_ranking_post_ban.html" style="color:#7fd39a;">page tendance post-ban</a> pour le contexte complet.
     </div>
     <details class="decks">
-      <summary>Voir les 71 decks utilises et leur poids (points ponderes par tournoi)</summary>
+      <summary>Voir les 71 decks utilisés et leur poids (points pondérés par tournoi)</summary>
       <table>
-        <thead><tr><th>Tournoi</th><th>Date</th><th>Rang</th><th>Joueur</th><th>Base reelle jouee</th><th>Poids (pts)</th></tr></thead>
+        <thead><tr><th>Tournoi</th><th>Date</th><th>Rang</th><th>Joueur</th><th>Base réelle jouée</th><th>Poids (pts)</th></tr></thead>
         <tbody>
         <tr><td>Galactic Championship 2026 - Las Vegas</td><td>2026-07-25</td><td>?</td><td>FO_Munzstar</td><td>Data Vault</td><td>37.00</td></tr>
         <tr><td>Galactic Championship 2026 - Las Vegas</td><td>2026-07-25</td><td>?</td><td>STAR_Napoleonofthewest</td><td>Data Vault</td><td>32.00</td></tr>
@@ -151,7 +108,7 @@
   <section class="global-summary">
     <h2>Total global</h2>
     <table>
-      <thead><tr><th></th><th>Qte moyenne</th><th>Qte ponderee</th><th>Qte ponderee (4 sem.)</th><th>Meilleur classement</th><th>Qte suggeree</th></tr></thead>
+      <thead><tr><th></th><th>Qté moyenne</th><th>Qté pondérée</th><th>Qté pondérée (4 sem.)</th><th>Meilleur classement</th><th>Qté suggérée</th></tr></thead>
       <tbody>
         <tr><td class="name">Maindeck</td><td class="num">60.3</td><td class="num">60.4</td><td class="num recent-4w">60.3</td><td class="num best">60.0</td><td class="num suggested">50</td></tr>
         <tr><td class="name">Sideboard</td><td class="num">9.9</td><td class="num">9.9</td><td class="num recent-4w">10.0</td><td class="num best">10.0</td><td class="num suggested">10</td></tr>
@@ -164,7 +121,7 @@
           <h2>Unit - Ground</h2>
           <table>
             <thead>
-              <tr><th>Carte</th><th>Coût</th><th>Qte moyenne</th><th>Qte ponderee</th><th>Qte ponderee (4 sem.)</th><th>Meilleur classement</th><th>Qte suggeree</th></tr>
+              <tr><th>Carte</th><th>Coût</th><th>Qté moyenne</th><th>Qté pondérée</th><th>Qté pondérée (4 sem.)</th><th>Meilleur classement</th><th>Qté suggérée</th></tr>
               <tr class="cat-subtotal">
                 <th>Total Unit - Ground</th><th></th><th class="num">12.7</th><th class="num">12.7</th><th class="num recent-4w">12.7</th><th class="num best">12.0</th><th class="num suggested">10</th>
               </tr>
@@ -176,7 +133,7 @@
               <td class="num">0.07</td>
               <td class="num">0.06</td>
               <td class="num recent-4w trending-up">0.11</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -185,7 +142,7 @@
               <td class="num">0.38</td>
               <td class="num">0.36</td>
               <td class="num recent-4w trending-up">0.52</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -194,7 +151,7 @@
               <td class="num">0.14</td>
               <td class="num">0.16</td>
               <td class="num recent-4w">0.16</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -203,7 +160,7 @@
               <td class="num">0.15</td>
               <td class="num">0.16</td>
               <td class="num recent-4w">0.08</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -212,7 +169,7 @@
               <td class="num">0.35</td>
               <td class="num">0.35</td>
               <td class="num recent-4w trending-up">0.60</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -220,8 +177,8 @@
               <td class="num cost">3</td>
               <td class="num">0.04</td>
               <td class="num">0.06</td>
-              <td class="num recent-4w">—</td>
-              <td class="num best">—</td>
+              <td class="num recent-4w">-</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -230,7 +187,7 @@
               <td class="num">0.04</td>
               <td class="num">0.01</td>
               <td class="num recent-4w trending-up">0.02</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -239,7 +196,7 @@
               <td class="num">0.75</td>
               <td class="num">0.60</td>
               <td class="num recent-4w">0.41</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -248,7 +205,7 @@
               <td class="num">0.07</td>
               <td class="num">0.07</td>
               <td class="num recent-4w">0.02</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row">
@@ -275,7 +232,7 @@
               <td class="num">0.03</td>
               <td class="num">0.06</td>
               <td class="num recent-4w trending-up">0.11</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -284,7 +241,7 @@
               <td class="num">0.08</td>
               <td class="num">0.06</td>
               <td class="num recent-4w">0.04</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row">
@@ -302,7 +259,7 @@
               <td class="num">0.03</td>
               <td class="num">0.01</td>
               <td class="num recent-4w trending-up">0.01</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row">
@@ -320,7 +277,7 @@
               <td class="num">0.20</td>
               <td class="num">0.20</td>
               <td class="num recent-4w">0.23</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             </tbody>
@@ -330,7 +287,7 @@
           <h2>Unit - Space</h2>
           <table>
             <thead>
-              <tr><th>Carte</th><th>Coût</th><th>Qte moyenne</th><th>Qte ponderee</th><th>Qte ponderee (4 sem.)</th><th>Meilleur classement</th><th>Qte suggeree</th></tr>
+              <tr><th>Carte</th><th>Coût</th><th>Qté moyenne</th><th>Qté pondérée</th><th>Qté pondérée (4 sem.)</th><th>Meilleur classement</th><th>Qté suggérée</th></tr>
               <tr class="cat-subtotal">
                 <th>Total Unit - Space</th><th></th><th class="num">35.4</th><th class="num">35.7</th><th class="num recent-4w">35.5</th><th class="num best">36.0</th><th class="num suggested">31</th>
               </tr>
@@ -351,7 +308,7 @@
               <td class="num">0.23</td>
               <td class="num">0.25</td>
               <td class="num recent-4w trending-up">0.42</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row">
@@ -405,7 +362,7 @@
               <td class="num">0.30</td>
               <td class="num">0.37</td>
               <td class="num recent-4w">0.24</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -414,7 +371,7 @@
               <td class="num">0.07</td>
               <td class="num">0.06</td>
               <td class="num recent-4w trending-up">0.11</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -423,7 +380,7 @@
               <td class="num">0.01</td>
               <td class="num">0.01</td>
               <td class="num recent-4w trending-up">0.02</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -432,7 +389,7 @@
               <td class="num">0.03</td>
               <td class="num">0.01</td>
               <td class="num recent-4w trending-up">0.02</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row">
@@ -468,7 +425,7 @@
               <td class="num">0.39</td>
               <td class="num">0.45</td>
               <td class="num recent-4w">0.43</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -477,7 +434,7 @@
               <td class="num">0.15</td>
               <td class="num">0.11</td>
               <td class="num recent-4w">0.06</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -486,7 +443,7 @@
               <td class="num">0.06</td>
               <td class="num">0.10</td>
               <td class="num recent-4w trending-up">0.16</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row">
@@ -522,7 +479,7 @@
               <td class="num">0.11</td>
               <td class="num">0.07</td>
               <td class="num recent-4w trending-up">0.12</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -531,7 +488,7 @@
               <td class="num">0.01</td>
               <td class="num">0.04</td>
               <td class="num recent-4w trending-up">0.06</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -540,7 +497,7 @@
               <td class="num">0.06</td>
               <td class="num">0.03</td>
               <td class="num recent-4w trending-up">0.05</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -549,7 +506,7 @@
               <td class="num">0.01</td>
               <td class="num">0.00</td>
               <td class="num recent-4w trending-up">0.01</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -558,7 +515,7 @@
               <td class="num">0.01</td>
               <td class="num">0.00</td>
               <td class="num recent-4w trending-up">0.01</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row">
@@ -575,8 +532,8 @@
               <td class="num cost">5</td>
               <td class="num">0.21</td>
               <td class="num">0.10</td>
-              <td class="num recent-4w">—</td>
-              <td class="num best">—</td>
+              <td class="num recent-4w">-</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -585,7 +542,7 @@
               <td class="num">0.07</td>
               <td class="num">0.06</td>
               <td class="num recent-4w">0.04</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -593,8 +550,8 @@
               <td class="num cost">5</td>
               <td class="num">0.01</td>
               <td class="num">0.02</td>
-              <td class="num recent-4w">—</td>
-              <td class="num best">—</td>
+              <td class="num recent-4w">-</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -603,7 +560,7 @@
               <td class="num">0.03</td>
               <td class="num">0.02</td>
               <td class="num recent-4w trending-up">0.04</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -612,7 +569,7 @@
               <td class="num">0.01</td>
               <td class="num">0.00</td>
               <td class="num recent-4w trending-up">0.01</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -621,7 +578,7 @@
               <td class="num">0.06</td>
               <td class="num">0.08</td>
               <td class="num recent-4w trending-up">0.14</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             </tbody>
@@ -631,7 +588,7 @@
           <h2>Event</h2>
           <table>
             <thead>
-              <tr><th>Carte</th><th>Coût</th><th>Qte moyenne</th><th>Qte ponderee</th><th>Qte ponderee (4 sem.)</th><th>Meilleur classement</th><th>Qte suggeree</th></tr>
+              <tr><th>Carte</th><th>Coût</th><th>Qté moyenne</th><th>Qté pondérée</th><th>Qté pondérée (4 sem.)</th><th>Meilleur classement</th><th>Qté suggérée</th></tr>
               <tr class="cat-subtotal">
                 <th>Total Event</th><th></th><th class="num">9.8</th><th class="num">9.6</th><th class="num recent-4w">9.7</th><th class="num best">9.0</th><th class="num suggested">7</th>
               </tr>
@@ -652,7 +609,7 @@
               <td class="num">1.32</td>
               <td class="num">1.22</td>
               <td class="num recent-4w">1.37</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">1</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -661,7 +618,7 @@
               <td class="num">0.13</td>
               <td class="num">0.06</td>
               <td class="num recent-4w trending-up">0.11</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -670,7 +627,7 @@
               <td class="num">0.08</td>
               <td class="num">0.06</td>
               <td class="num recent-4w">0.02</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -679,7 +636,7 @@
               <td class="num">0.06</td>
               <td class="num">0.03</td>
               <td class="num recent-4w trending-up">0.05</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row">
@@ -697,7 +654,7 @@
               <td class="num">0.23</td>
               <td class="num">0.13</td>
               <td class="num recent-4w">0.11</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -706,7 +663,7 @@
               <td class="num">0.03</td>
               <td class="num">0.01</td>
               <td class="num recent-4w trending-up">0.01</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -715,7 +672,7 @@
               <td class="num">0.01</td>
               <td class="num">0.00</td>
               <td class="num recent-4w trending-up">0.01</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row">
@@ -733,7 +690,7 @@
               <td class="num">0.03</td>
               <td class="num">0.02</td>
               <td class="num recent-4w trending-up">0.03</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -742,7 +699,7 @@
               <td class="num">0.37</td>
               <td class="num">0.42</td>
               <td class="num recent-4w">0.31</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -751,7 +708,7 @@
               <td class="num">0.03</td>
               <td class="num">0.01</td>
               <td class="num recent-4w trending-up">0.01</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             </tbody>
@@ -761,7 +718,7 @@
           <h2>Upgrade</h2>
           <table>
             <thead>
-              <tr><th>Carte</th><th>Coût</th><th>Qte moyenne</th><th>Qte ponderee</th><th>Qte ponderee (4 sem.)</th><th>Meilleur classement</th><th>Qte suggeree</th></tr>
+              <tr><th>Carte</th><th>Coût</th><th>Qté moyenne</th><th>Qté pondérée</th><th>Qté pondérée (4 sem.)</th><th>Meilleur classement</th><th>Qté suggérée</th></tr>
               <tr class="cat-subtotal">
                 <th>Total Upgrade</th><th></th><th class="num">2.5</th><th class="num">2.4</th><th class="num recent-4w">2.4</th><th class="num best">3.0</th><th class="num suggested">2</th>
               </tr>
@@ -773,7 +730,7 @@
               <td class="num">0.03</td>
               <td class="num">0.01</td>
               <td class="num recent-4w trending-up">0.02</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row">
@@ -791,7 +748,7 @@
               <td class="num">0.01</td>
               <td class="num">0.00</td>
               <td class="num recent-4w trending-up">0.01</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             </tbody>
@@ -801,7 +758,7 @@
           <h2>Sideboard</h2>
           <table>
             <thead>
-              <tr><th>Carte</th><th>Coût</th><th>Qte moyenne</th><th>Qte ponderee</th><th>Qte ponderee (4 sem.)</th><th>Meilleur classement</th><th>Qte suggeree</th></tr>
+              <tr><th>Carte</th><th>Coût</th><th>Qté moyenne</th><th>Qté pondérée</th><th>Qté pondérée (4 sem.)</th><th>Meilleur classement</th><th>Qté suggérée</th></tr>
               <tr class="cat-subtotal">
                 <th>Total Sideboard</th><th></th><th class="num">9.9</th><th class="num">9.9</th><th class="num recent-4w">10.0</th><th class="num best">10.0</th><th class="num suggested">10</th>
               </tr>
@@ -813,7 +770,7 @@
               <td class="num">0.73</td>
               <td class="num">0.64</td>
               <td class="num recent-4w trending-up">0.90</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">1</td>
             </tr>
             <tr class="card-row">
@@ -840,7 +797,7 @@
               <td class="num">0.03</td>
               <td class="num">0.01</td>
               <td class="num recent-4w trending-up">0.02</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -849,7 +806,7 @@
               <td class="num">0.03</td>
               <td class="num">0.01</td>
               <td class="num recent-4w trending-up">0.01</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -858,7 +815,7 @@
               <td class="num">0.28</td>
               <td class="num">0.32</td>
               <td class="num recent-4w">0.27</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -867,7 +824,7 @@
               <td class="num">0.17</td>
               <td class="num">0.07</td>
               <td class="num recent-4w trending-up">0.12</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -876,7 +833,7 @@
               <td class="num">0.08</td>
               <td class="num">0.06</td>
               <td class="num recent-4w">0.02</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -885,7 +842,7 @@
               <td class="num">0.06</td>
               <td class="num">0.06</td>
               <td class="num recent-4w trending-up">0.10</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -894,7 +851,7 @@
               <td class="num">0.10</td>
               <td class="num">0.05</td>
               <td class="num recent-4w trending-up">0.09</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -903,7 +860,7 @@
               <td class="num">0.04</td>
               <td class="num">0.04</td>
               <td class="num recent-4w trending-up">0.06</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -911,8 +868,8 @@
               <td class="num cost">2</td>
               <td class="num">0.01</td>
               <td class="num">0.02</td>
-              <td class="num recent-4w">—</td>
-              <td class="num best">—</td>
+              <td class="num recent-4w">-</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -921,7 +878,7 @@
               <td class="num">0.04</td>
               <td class="num">0.02</td>
               <td class="num recent-4w">0.01</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -929,8 +886,8 @@
               <td class="num cost">2</td>
               <td class="num">0.01</td>
               <td class="num">0.01</td>
-              <td class="num recent-4w">—</td>
-              <td class="num best">—</td>
+              <td class="num recent-4w">-</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -939,7 +896,7 @@
               <td class="num">0.01</td>
               <td class="num">0.00</td>
               <td class="num recent-4w trending-up">0.01</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row">
@@ -957,7 +914,7 @@
               <td class="num">0.44</td>
               <td class="num">0.48</td>
               <td class="num recent-4w">0.53</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">1</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -966,7 +923,7 @@
               <td class="num">0.17</td>
               <td class="num">0.15</td>
               <td class="num recent-4w">0.19</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -975,7 +932,7 @@
               <td class="num">0.01</td>
               <td class="num">0.02</td>
               <td class="num recent-4w trending-up">0.04</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -984,7 +941,7 @@
               <td class="num">0.03</td>
               <td class="num">0.02</td>
               <td class="num recent-4w trending-up">0.03</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -993,7 +950,7 @@
               <td class="num">0.03</td>
               <td class="num">0.01</td>
               <td class="num recent-4w trending-up">0.02</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -1002,7 +959,7 @@
               <td class="num">0.03</td>
               <td class="num">0.01</td>
               <td class="num recent-4w trending-up">0.02</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -1011,7 +968,7 @@
               <td class="num">0.01</td>
               <td class="num">0.00</td>
               <td class="num recent-4w trending-up">0.01</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row">
@@ -1038,7 +995,7 @@
               <td class="num">0.15</td>
               <td class="num">0.15</td>
               <td class="num recent-4w">0.17</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -1047,7 +1004,7 @@
               <td class="num">0.10</td>
               <td class="num">0.12</td>
               <td class="num recent-4w trending-up">0.18</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -1056,7 +1013,7 @@
               <td class="num">0.06</td>
               <td class="num">0.12</td>
               <td class="num recent-4w trending-up">0.20</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -1065,7 +1022,7 @@
               <td class="num">0.04</td>
               <td class="num">0.05</td>
               <td class="num recent-4w trending-up">0.08</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -1073,8 +1030,8 @@
               <td class="num cost">4</td>
               <td class="num">0.03</td>
               <td class="num">0.03</td>
-              <td class="num recent-4w">—</td>
-              <td class="num best">—</td>
+              <td class="num recent-4w">-</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -1083,7 +1040,7 @@
               <td class="num">0.01</td>
               <td class="num">0.01</td>
               <td class="num recent-4w trending-up">0.02</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -1092,7 +1049,7 @@
               <td class="num">0.23</td>
               <td class="num">0.11</td>
               <td class="num recent-4w">0.02</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -1101,7 +1058,7 @@
               <td class="num">0.10</td>
               <td class="num">0.10</td>
               <td class="num recent-4w">0.11</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -1110,7 +1067,7 @@
               <td class="num">0.11</td>
               <td class="num">0.05</td>
               <td class="num recent-4w trending-up">0.09</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -1119,7 +1076,7 @@
               <td class="num">0.03</td>
               <td class="num">0.05</td>
               <td class="num recent-4w trending-up">0.09</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -1127,8 +1084,8 @@
               <td class="num cost">5</td>
               <td class="num">0.04</td>
               <td class="num">0.05</td>
-              <td class="num recent-4w">—</td>
-              <td class="num best">—</td>
+              <td class="num recent-4w">-</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -1136,8 +1093,8 @@
               <td class="num cost">5</td>
               <td class="num">0.03</td>
               <td class="num">0.04</td>
-              <td class="num recent-4w">—</td>
-              <td class="num best">—</td>
+              <td class="num recent-4w">-</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -1145,8 +1102,8 @@
               <td class="num cost">5</td>
               <td class="num">0.03</td>
               <td class="num">0.02</td>
-              <td class="num recent-4w">—</td>
-              <td class="num best">—</td>
+              <td class="num recent-4w">-</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -1155,7 +1112,7 @@
               <td class="num">0.01</td>
               <td class="num">0.01</td>
               <td class="num recent-4w trending-up">0.02</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -1164,7 +1121,7 @@
               <td class="num">0.03</td>
               <td class="num">0.01</td>
               <td class="num recent-4w trending-up">0.02</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -1173,7 +1130,7 @@
               <td class="num">0.01</td>
               <td class="num">0.00</td>
               <td class="num recent-4w trending-up">0.01</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -1182,7 +1139,7 @@
               <td class="num">0.23</td>
               <td class="num">0.17</td>
               <td class="num recent-4w">0.17</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -1190,8 +1147,8 @@
               <td class="num cost">6</td>
               <td class="num">0.01</td>
               <td class="num">0.01</td>
-              <td class="num recent-4w">—</td>
-              <td class="num best">—</td>
+              <td class="num recent-4w">-</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -1200,7 +1157,7 @@
               <td class="num">0.01</td>
               <td class="num">0.01</td>
               <td class="num recent-4w trending-up">0.02</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row">
@@ -1209,7 +1166,7 @@
               <td class="num">0.52</td>
               <td class="num">0.56</td>
               <td class="num recent-4w">0.58</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">1</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -1218,7 +1175,7 @@
               <td class="num">0.06</td>
               <td class="num">0.03</td>
               <td class="num recent-4w trending-up">0.04</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -1227,7 +1184,7 @@
               <td class="num">0.04</td>
               <td class="num">0.02</td>
               <td class="num recent-4w">0.02</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             <tr class="card-row">
@@ -1236,7 +1193,7 @@
               <td class="num">0.87</td>
               <td class="num">0.78</td>
               <td class="num recent-4w">0.94</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">1</td>
             </tr>
             <tr class="card-row zero-suggested">
@@ -1245,7 +1202,7 @@
               <td class="num">0.01</td>
               <td class="num">0.01</td>
               <td class="num recent-4w trending-up">0.02</td>
-              <td class="num best">—</td>
+              <td class="num best">-</td>
               <td class="num suggested">0</td>
             </tr>
             </tbody>
@@ -1253,14 +1210,14 @@
         </section>
 
   <footer>
-    Qte moyenne = moyenne simple sur les 71 decks. Qte ponderee = moyenne ponderee par le poids de chaque deck
-    (poids = 64 x racine(joueurs_tournoi/546) x (top_n+1-rang)/top_n, formule saison - reference = Galactic Championship, 546 joueurs).
-    Qte ponderee (4 sem.) = meme formule, restreinte aux decks des tournois des 4 dernieres semaines.
-    Meilleur classement = quantite jouee dans le deck ayant le poids (points) le plus eleve de la saison pour cet archetype.
-    Qte suggeree = qte ponderee (saison complete) arrondie (bornee 0-3). Ajustements +/- appliques pour respecter 50 cartes en maindeck et 10 en sideboard.
-    Au sein de chaque categorie, les cartes sont classees par cout croissant.
-    Couts de cartes : swuhub.com (voir swu_cards_costs.json).
+    Qté moyenne = moyenne simple sur les 71 decks. Qté pondérée = moyenne pondérée par le poids de chaque deck
+    (poids = 64 x racine(joueurs_tournoi/546) x (top_n+1-rang)/top_n, formule saison - référence = Galactic Championship, 546 joueurs).
+    Qté pondérée (4 sem.) = même formule, restreinte aux decks des tournois des 4 dernières semaines.
+    Meilleur classement = quantité jouée dans le deck ayant le poids (points) le plus élevé de la saison pour cet archétype.
+    Qté suggérée = qté pondérée (saison complète) arrondie (bornée 0-3). Ajustements +/- appliqués pour respecter 50 cartes en maindeck et 10 en sideboard.
+    Au sein de chaque catégorie, les cartes sont classées par coût croissant.
+    Coûts de cartes : swuhub.com (voir swu_cards_costs.json).
   </footer>
-</div>
+</main>
 <div id="site-footer"></div><script src="js/site.js"></script></body>
 </html>

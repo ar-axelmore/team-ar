@@ -3,116 +3,44 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alliance Rebelle — Team AR Meta Analysis</title>
-<style>
-  :root { color-scheme: dark; }
-  * { box-sizing: border-box; }
-  body {
-    background: #0f1216; color: #e6e8eb;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    margin: 0; padding: 0 32px 48px;
-  }
-  .wrap { max-width: 760px; margin: 0 auto; }
-  .banner {
-    display: flex; align-items: center; gap: 20px;
-    padding: 32px 0 28px; border-bottom: 1px solid #24282f; margin-bottom: 12px;
-  }
-  .banner img {
-    width: 84px; height: 84px; border-radius: 50%; flex-shrink: 0;
-    box-shadow: 0 0 0 2px #3a1414, 0 0 22px rgba(193,68,63,0.35);
-  }
-  .banner-text h1 { font-size: 24px; margin: 0 0 4px; letter-spacing: 0.02em; }
-  .banner-text .site-sub { color: #c1443f; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
-  .disclaimer { color: #6b7280; font-size: 11px; line-height: 1.5; margin-bottom: 28px; max-width: 640px; }
-  .card {
-    position: relative; display: block; height: 130px; border-radius: 10px; overflow: hidden;
-    margin-bottom: 14px; text-decoration: none; color: inherit;
-    background-size: cover; background-position: center;
-    border: 1px solid #24282f; transition: border-color 0.15s, transform 0.15s;
-  }
-  .card:hover { border-color: #6b5620; transform: scale(1.01); }
-  .card::before {
-    content: ""; position: absolute; inset: 0;
-    background: linear-gradient(180deg, rgba(15,17,22,0.15) 0%, rgba(15,17,22,0.55) 55%, rgba(15,17,22,0.92) 100%);
-  }
-  .card h2 {
-    position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 14px 18px;
-    font-size: 16px; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,0.6); z-index: 1;
-  }
-  .card h2 .deck-count-inline {
-    display: block; font-size: 12px; font-weight: 500; color: #7fd39a;
-    margin-top: 3px; text-shadow: 0 2px 6px rgba(0,0,0,0.6);
-  }
-  .card .badge {
-    background: rgba(28,43,61,0.85); color: #a9cdf5;
-  }
-  .card.card-meta { background-image: linear-gradient(135deg, #1a2433 0%, #2a1a1a 55%, #3a2a0e 100%); }
-  .section-label {
-    font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em;
-    color: #6b7280; margin: 28px 0 10px;
-  }
-  .section-label-lg {
-    font-size: 26px; text-transform: none; letter-spacing: 0.01em;
-    color: #e6e8eb; font-weight: 700; margin: 28px 0 14px;
-  }
-  .card-row {
-    display: flex; gap: 14px; margin-bottom: 14px;
-  }
-  .card-row .card {
-    flex: 1 1 0; margin-bottom: 0; min-width: 0;
-  }
-  .card-row .card-tall {
-    height: 390px;
-  }
-  .badge {
-    display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 4px;
-    background: #1c2b3d; color: #7fa8d3; margin-left: 8px;
-  }
-  .deck-grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    gap: 14px; margin-bottom: 14px;
-  }
-  .deck-card {
-    display: flex; flex-direction: column; text-decoration: none; color: inherit;
-    background: #171b21; border: 1px solid #24282f; border-radius: 10px; overflow: hidden;
-    transition: border-color 0.15s, transform 0.15s;
-  }
-  .deck-card:hover { border-color: #6b5620; transform: scale(1.02); }
-  .deck-card .deck-title {
-    padding: 10px 10px 8px; font-size: 12.5px; font-weight: 600; line-height: 1.3;
-    text-align: center; border-bottom: 1px solid #24282f;
-  }
-  .deck-card .deck-title .badge { display: block; margin: 4px auto 0; width: fit-content; }
-  .deck-title .rank-num { color: #d4af37; font-weight: 800; margin-right: 4px; }
-  .deck-card .card-img {
-    width: 100%; height: auto; display: block;
-  }
-</style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"><link rel="stylesheet" href="css/chrome.css"></head>
-<body><div id="site-header"></div>
-  <div class="wrap">
-    <div class="banner">
-      <img src="alliance_rebelle_logo.jpg" alt="Logo Alliance Rebelle">
-      <div class="banner-text">
-        <div class="site-sub">Site web de l'Alliance Rebelle</div>
-        <h1>Toute l'info SWU</h1>
+<title>Alliance Rebelle - Team AR Meta Analysis</title>
+<link rel="icon" href="alliance_rebelle_logo.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+<link rel="stylesheet" href="css/chrome.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/videos.css">
+
+<!-- apercu:debut --><meta name="description" content="Team AR (Alliance Rebelle) : calendrier des tournois, méta du moment et decks types pour Star Wars Unlimited, autour de Lille."><meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Team AR"><meta property="og:title" content="Alliance Rebelle - Team AR Meta Analysis"><meta property="og:description" content="Team AR (Alliance Rebelle) : calendrier des tournois, méta du moment et decks types pour Star Wars Unlimited, autour de Lille."><meta property="og:url" content="https://ar-axelmore.github.io/team-ar/index.html"><meta property="og:image" content="https://ar-axelmore.github.io/team-ar/alliance_rebelle_logo.jpg"><meta name="twitter:card" content="summary"><!-- apercu:fin --></head>
+<body data-page="accueil">
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header id="site-header"></header>
+<main id="contenu" class="wrap home">
+    <section class="home-hero">
+      <div class="home-hero-text">
+        <h1>Les tournois et la méta de Star Wars Unlimited</h1>
+        <p>Le calendrier des évènements autour de Lille, les actualités officielles et le classement des leaders. Un site de la Team AR, l'Alliance Rebelle.</p>
+        <div class="home-cta"><a class="btn-primary" href="calendrier.html">Voir le calendrier →</a><a class="btn-ghost" href="swu_ranking_meta.html">Voir la méta</a></div>
       </div>
-    </div>
-    <div class="disclaimer">AR-team is in no way affiliated with Disney or Fantasy Flight Games. Star Wars characters, cards, logos, and art are property of Disney and/or Fantasy Flight Games.</div>
+      <a class="next-card" id="next-events" href="calendrier.html" hidden aria-label="Prochains évènements"></a>
+    </section>
 
     <div class="section-label-lg">Actualité</div>
     <div class="card-row">
       <a class="card card-tall" href="calendrier.html" style="background-image:url('image_tournoi.jpeg')">
-        <h2>Calendrier des évènements — Team AR<span class="deck-count-inline">Mis à jour le 19/12/2026</span></h2>
+        <h2>Calendrier des évènements - Team AR<span class="deck-count-inline" data-events-updated>Mis à jour le 19/12/2026</span></h2>
       </a>
       <a class="card card-tall" href="actualites_swu.html" style="background-image:url('https://starwarsunlimited.com/_next/image?url=https%3A%2F%2Fcdn.starwarsunlimited.com%2F%2FSWH_09_Article_Teaser_preview_b1e030e517.jpg&w=640&q=75')">
         <h2>Actualités &amp; annonces Star Wars</h2>
       </a>
     </div>
 
-    <div class="section-label-lg">Méta du moment — Icons 2027</div>
+    <div class="section-label-lg">Dernières vidéos</div>
+    <div class="vid-box" data-videos data-limit="3" data-more="actualites_swu.html#videos"></div>
+
+    <div class="section-label-lg">Méta du moment - Icons 2027</div>
     <a class="card card-meta" href="swu_ranking_meta.html">
-      <h2>📈 Méta Icons — tournois officiels<span class="deck-count-inline">Mis à jour le 19/12/2026 · 50 qualifiers · Classement des archétypes (top cut)</span></h2>
+      <h2>Méta Icons : tournois officiels<span class="deck-count-inline">Mis à jour le 19/12/2026 · 50 qualifiers · Classement des archétypes (top cut)</span></h2>
     </a>
 
     <div class="section-label">Ressources de l'Alliance</div>
@@ -120,9 +48,9 @@
       <h2>🔗 Toutes les ressources<span class="deck-count-inline" style="color:#a9cdf5">Site officiel, jeu en ligne, compétitif, cartes et decks</span></h2>
     </a>
     <a class="card" href="https://www.swuhub.com/" target="_blank" rel="noopener" style="background-image:url('https://cdn.starwarsunlimited.com/SWH_Button_No_Good_to_Me_Dead_06140337bd.jpg')">
-      <h2>SWUHub — Base de cartes &amp; outils <span class="badge">Externe</span></h2>
+      <h2>SWUHub - Base de cartes &amp; outils <span class="badge">Externe</span></h2>
     </a>
     <p style="margin:28px 0 0;font-size:13px;color:#8b93a0"><a href="a_propos.html" style="color:#7db3e8;text-decoration:underline">À propos du site</a> · <a href="evenements_swu.html" style="color:#7db3e8;text-decoration:underline">Ancienne page évènements (inscriptions de la team)</a></p>
-  </div>
-<div id="site-footer"></div><script src="js/site.js"></script></body>
+</main>
+<div id="site-footer"></div><script src="js/site.js"></script><script src="js/videos.js"></script><script src="js/accueil.js"></script></body>
 </html>
