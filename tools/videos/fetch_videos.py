@@ -29,7 +29,12 @@ def fetch_channel(ch):
     cid = resolve_id(ch)
     root = ET.fromstring(get(f'{BASE}/feeds/videos.xml?channel_id={cid}'))
     out = []
-    for e in root.findall('a:entry', NS)[:PER_CHANNEL]:
+    rx = re.compile(ch['titre_contient'], re.I) if ch.get('titre_contient') else None
+    for e in root.findall('a:entry', NS):
+        if rx and not rx.search(e.findtext('a:title', namespaces=NS) or ''):
+            continue
+        if len(out) >= PER_CHANNEL:
+            break
         vid = e.findtext('yt:videoId', namespaces=NS)
         thumb = e.find('m:group/m:thumbnail', NS)
         out.append({
@@ -61,7 +66,8 @@ def main():
         except Exception as ex:
             failed.append(ch['name'])
             print(f"! {ch['name']} : échec ({ex}) -> on garde les vidéos précédentes")
-            videos += [v for v in old.get('videos', []) if v.get('channel') == ch['name']]
+            rx = re.compile(ch['titre_contient'], re.I) if ch.get('titre_contient') else None
+            videos += [v for v in old.get('videos', []) if v.get('channel') == ch['name'] and (not rx or rx.search(v.get('title', '')))]
             channels += [c for c in old.get('channels', []) if c.get('name') == ch['name']]
     if not videos and not old.get('videos'):
         print('Aucune vidéo disponible : videos.json inchangé.')
