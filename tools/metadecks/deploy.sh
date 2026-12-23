@@ -18,6 +18,6 @@ git add -A swu_ranking_meta.html swu_decks_types.html deck_type_*.html img/meta_
 git status --short | head -40
 git commit -q -m "$MSG
 
-Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01PSL7uc18MjjRa9o7DTnrVE"
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01Wsk2Z9x2Sr3eUGySXMu4pq"
 [ -n "$SWU_DRY" ] && echo '(dry-run : pas de push)' || git push origin main

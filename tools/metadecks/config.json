@@ -10,6 +10,8 @@
  "decks_warning": "Page <b>provisoire</b> : moyenne des decks du top cut des qualifiers officiels Icons du {first} au {last} (Competitive Hub). Petit échantillon. Cartes triées par coût croissant. Les lignes dorées sont des cartes du set Icons 2027.",
  "exclus": [
   {"nom": "Wang Thonglang", "date": "2026-11-28", "joueurs": 7, "raison": "3 rondes suisses, pas de top cut"},
+  {"nom": "Manila", "date": "2026-12-05", "joueurs": 11, "raison": "pas de top cut"},
+  {"nom": "Bangkok", "date": "2026-12-19", "joueurs": 8, "raison": "pas de top cut"},
   {"nom": "TwoMoons Championship", "date": "2026-11-28", "joueurs": 27, "raison": "en cours"}
  ],
  "alias": {"Hemlock|HMW": "Doctor Hemlock", "Ezra|ASH": "Ezra Bridger", "Admiral Sloane|ASH": "Grand Admiral Sloane", "Luke|IC27": "Luke Skywalker"},
