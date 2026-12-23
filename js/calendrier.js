@@ -9,15 +9,15 @@
   var DOW = ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'];
   var RANK = { galactic: 0, regional: 1, sector: 2, planetary: 3, showdown: 4, weekly: 5 };
   var LABEL = { galactic: 'Galactic', regional: 'Regional', sector: 'Sector', planetary: 'Planetary', showdown: 'Showdown', weekly: 'Weekly' };
-  var DOT = { galactic: '#8fd3ff', regional: '#d4af37', sector: '#c0c5cc', planetary: '#cd7f32', showdown: '#e6e8eb', weekly: '#5a626e' };
+  var DOT = { galactic: '#8fd3ff', regional: '#d4af37', sector: 'var(--sector)', planetary: '#cd7f32', showdown: 'var(--showdown)', weekly: '#5a626e' };
   /* Poids visuel par niveau : plus le tournoi est important, plus la ligne est grande et colorée. */
   var TIER = {
-    galactic: { bg: '#142636', bd: '10px', col: '#8fd3ff', sz: '24px', w: 800, tc: '#fff', mc: '#c9e3f5', pad: '28px', pbg: 'linear-gradient(135deg,#e8f6ff,#8fd3ff 50%,#4aa3e0)', pfg: '#04121f' },
-    regional: { bg: '#262012', bd: '8px', col: '#d4af37', sz: '21px', w: 800, tc: '#fff', mc: '#d9d0b4', pad: '22px', pbg: 'linear-gradient(135deg,#f3d27a,#d4af37 55%,#a67c1a)', pfg: '#1f1500' },
-    sector: { bg: '#22262c', bd: '7px', col: '#c0c5cc', sz: '19px', w: 700, tc: '#fff', mc: '#c0c6d0', pad: '18px', pbg: 'linear-gradient(135deg,#f2f4f7,#c0c5cc 55%,#8e949c)', pfg: '#0f1216' },
-    planetary: { bg: '#251c16', bd: '5px', col: '#cd7f32', sz: '17px', w: 700, tc: '#f1f2f4', mc: '#cdbfb3', pad: '16px', pbg: 'linear-gradient(135deg,#e9b384,#cd7f32 55%,#8a4f1d)', pfg: '#1f1005' },
-    showdown: { bg: '#1c2128', bd: '4px', col: '#e6e8eb', sz: '16px', w: 700, tc: '#fff', mc: '#b4bbc6', pad: '14px', pbg: '#e6e8eb', pfg: '#0f1216' },
-    weekly: { bg: '#12161a', bd: '2px', col: '#2a2f38', sz: '15px', w: 500, tc: '#b4bbc6', mc: '#8b93a0', pad: '12px', pbg: 'transparent', pfg: '#8b93a0' }
+    galactic: { bg: 'var(--tb-galactic)', bd: '10px', col: '#8fd3ff', sz: '24px', w: 800, tc: 'var(--tt-galactic)', mc: 'var(--tm-galactic)', pad: '28px', pbg: 'linear-gradient(135deg,#e8f6ff,#8fd3ff 50%,#4aa3e0)', pfg: '#04121f' },
+    regional: { bg: 'var(--tb-regional)', bd: '8px', col: '#d4af37', sz: '21px', w: 800, tc: 'var(--tt-regional)', mc: 'var(--tm-regional)', pad: '22px', pbg: 'linear-gradient(135deg,#f3d27a,#d4af37 55%,#a67c1a)', pfg: '#1f1500' },
+    sector: { bg: 'var(--tb-sector)', bd: '7px', col: '#c0c5cc', sz: '19px', w: 700, tc: 'var(--tt-sector)', mc: 'var(--tm-sector)', pad: '18px', pbg: 'linear-gradient(135deg,#f2f4f7,#c0c5cc 55%,#8e949c)', pfg: '#0f1216' },
+    planetary: { bg: 'var(--tb-planetary)', bd: '5px', col: '#cd7f32', sz: '17px', w: 700, tc: 'var(--tt-planetary)', mc: 'var(--tm-planetary)', pad: '16px', pbg: 'linear-gradient(135deg,#e9b384,#cd7f32 55%,#8a4f1d)', pfg: '#1f1005' },
+    showdown: { bg: 'var(--tb-showdown)', bd: '4px', col: '#e6e8eb', sz: '16px', w: 700, tc: 'var(--tt-showdown)', mc: 'var(--tm-showdown)', pad: '14px', pbg: '#e6e8eb', pfg: '#0f1216' },
+    weekly: { bg: 'var(--tb-weekly)', bd: '2px', col: 'var(--line)', sz: '15px', w: 500, tc: 'var(--tt-weekly)', mc: 'var(--tm-weekly)', pad: '12px', pbg: 'transparent', pfg: 'var(--muted-2)' }
   };
   var LOGO = { galactic: 'img/tiers/galactic.png', regional: 'img/tiers/regional.png', sector: 'img/tiers/sector.png', planetary: 'img/tiers/planetary.png' };
   /* Adresses des boutiques (absentes du JSON, reprises de l'ancienne page évènements). */
@@ -218,8 +218,8 @@
   }
   function pastHTML(past) {
     if (!past.length) return '';
-    return '<details class="past"><summary><span>Évènements passés <span class="n" style="margin-left:8px;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#2a2f38;color:#c9ced6">' + past.length + '</span></span><span aria-hidden="true" style="color:#a1a9b5">▾</span></summary><ul>' +
-      past.slice().reverse().map(function (e) { return '<li><span style="font-size:14px;font-weight:600;color:#a1a9b5;min-width:72px">' + esc(e.dow + ' ' + e.dnum + '/' + e.iso.slice(5, 7)) + '</span>' + typePill(e) + '<span style="flex:1 1 180px;min-width:0;font-size:15px">' + esc(e.title) + '</span>' + (RANK[e.type] <= 3 ? '<a class="link" style="font-size:14px;font-weight:600" href="' + RESULTS_URL + '" target="_blank" rel="noopener">Voir les résultats</a>' : '') + '</li>'; }).join('') + '</ul></details>';
+    return '<details class="past"><summary><span>Évènements passés <span class="n" style="margin-left:8px;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--line);color:var(--text-2)">' + past.length + '</span></span><span aria-hidden="true" style="color:var(--muted)">▾</span></summary><ul>' +
+      past.slice().reverse().map(function (e) { return '<li><span style="font-size:14px;font-weight:600;color:var(--muted);min-width:72px">' + esc(e.dow + ' ' + e.dnum + '/' + e.iso.slice(5, 7)) + '</span>' + typePill(e) + '<span style="flex:1 1 180px;min-width:0;font-size:15px">' + esc(e.title) + '</span>' + (RANK[e.type] <= 3 ? '<a class="link" style="font-size:14px;font-weight:600" href="' + RESULTS_URL + '" target="_blank" rel="noopener">Voir les résultats</a>' : '') + '</li>'; }).join('') + '</ul></details>';
   }
   function monthHTML(base) {
     var months = []; base.forEach(function (e) { if (months.indexOf(e.mkey) < 0) months.push(e.mkey); });
@@ -232,15 +232,15 @@
     for (var i = 0; i < lead; i++) cells += '<span class="cell off"></span>';
     for (var d = 1; d <= days; d++) {
       var iso = S.month + '-' + p2(d), evs = base.filter(function (e) { return e.iso <= iso && iso <= e.end; });
-      cells += evs.length ? '<button type="button" class="cell" data-act="day" data-d="' + iso + '" aria-pressed="' + (S.day === iso) + '" aria-label="' + d + ' ' + MONTHS[m] + ', ' + evs.length + ' évènement' + (evs.length > 1 ? 's' : '') + '"><span class="dd">' + d + '</span><span class="dots">' + evs.map(function (e) { return '<span class="dot" style="background:' + DOT[e.type] + '"></span>'; }).join('') + '</span></button>' : '<span class="cell"><span class="dd" style="color:#6b7280">' + d + '</span></span>';
+      cells += evs.length ? '<button type="button" class="cell" data-act="day" data-d="' + iso + '" aria-pressed="' + (S.day === iso) + '" aria-label="' + d + ' ' + MONTHS[m] + ', ' + evs.length + ' évènement' + (evs.length > 1 ? 's' : '') + '"><span class="dd">' + d + '</span><span class="dots">' + evs.map(function (e) { return '<span class="dot" style="background:' + DOT[e.type] + '"></span>'; }).join('') + '</span></button>' : '<span class="cell"><span class="dd" style="color:var(--muted-2)">' + d + '</span></span>';
     }
     var list = base.filter(function (e) { return e.mkey === S.month && (!S.day || (e.iso <= S.day && S.day <= e.end)); });
     var aside = list.map(function (e) {
       var t = TIER[e.type];
-      return '<div class="it" style="border-left-color:' + t.col + '"><span style="font-size:12px;font-weight:700;color:#a1a9b5">' + esc(dateTxt(e)) + '</span><span style="font-size:' + (e.type === 'weekly' ? '15px' : '17px') + ';font-weight:' + t.w + ';color:#fff">' + titleBtn(e) + '</span><span style="font-size:14px;color:#a1a9b5">' + esc(e.venue) + '</span><span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">' + typePill(e) + '<span class="pl ' + e.st + '">' + esc(e.places) + '</span></span>' + ctaHTML(e) + (S.sel === e.id ? detailHTML(e) : '') + '</div>';
+      return '<div class="it" style="border-left-color:' + t.col + '"><span style="font-size:12px;font-weight:700;color:var(--muted)">' + esc(dateTxt(e)) + '</span><span style="font-size:' + (e.type === 'weekly' ? '15px' : '17px') + ';font-weight:' + t.w + ';color:var(--title)">' + titleBtn(e) + '</span><span style="font-size:14px;color:var(--muted)">' + esc(e.venue) + '</span><span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">' + typePill(e) + '<span class="pl ' + e.st + '">' + esc(e.places) + '</span></span>' + ctaHTML(e) + (S.sel === e.id ? detailHTML(e) : '') + '</div>';
     }).join('') || '<p class="empty" style="padding:16px">Aucun évènement annoncé.</p>';
     return '<div class="mois-nav"><h2>' + monthName(S.month) + '</h2><span><button type="button" class="btn" data-act="mnav" data-d="-1" aria-label="Mois précédent"' + (mi === 0 ? ' disabled' : '') + '>←</button> <button type="button" class="btn" data-act="mnav" data-d="1" aria-label="Mois suivant"' + (mi === months.length - 1 ? ' disabled' : '') + '>→</button></span></div>' +
-      '<div class="mois"><div class="grid7">' + cells + '</div><aside class="aside" aria-label="Évènements du mois"><h3>' + (S.day ? esc(fmtDate(S.day)) + ' <button type="button" class="clear" data-act="day" data-d="" style="background:none;border:0;color:#a9cdf5;font-size:13px;font-weight:600;text-decoration:underline">Tout le mois</button>' : 'Tout le mois') + '</h3>' + aside + '</aside></div>';
+      '<div class="mois"><div class="grid7">' + cells + '</div><aside class="aside" aria-label="Évènements du mois"><h3>' + (S.day ? esc(fmtDate(S.day)) + ' <button type="button" class="clear" data-act="day" data-d="" style="background:none;border:0;color:var(--blue-2);font-size:13px;font-weight:600;text-decoration:underline">Tout le mois</button>' : 'Tout le mois') + '</h3>' + aside + '</aside></div>';
   }
   function footHTML(base) {
     var mj = META.last_updated ? 'Mis à jour le ' + fmtDate(META.last_updated) + ' · ' : '';

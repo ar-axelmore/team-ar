@@ -5,6 +5,39 @@
   --text: #e6e8eb; --text-2: #c9ced6; --muted: #a1a9b5; --muted-2: #8b93a0;
   --red: #b8282b; --blue: #7db3e8; --blue-2: #a9cdf5; --green: #7fd39a;
   --galactic: #8fd3ee; --regional: #e0b03c; --sector: #c4cad3; --planetary: #c98a58; --showdown: #e6e8eb; --weekly: #8b93a0;
+  /* ajoutés pour le thème clair : toutes les couleurs des feuilles de style passent par des variables */
+  --title: #fff; --lead: #b4bbc6; --btn-line: #3a4049; --line-hi: #4a5260; --muted-3: #9aa3af; --muted-4: #5b6270;
+  --thumb-bg: #1d212b; --pill-bg: #222730; --hover-bg: #1b2027; --foot-bg: #0b0e11; --blue-3: #7fa8d3;
+  --soft-blue: #1c2b3d; --soft-blue-line: #2c4a63;
+  --warn-bg: #2a2013; --warn-line: #4a3820; --warn-text: #e0c080;
+  --best-bg: #1f1a2e; --best-line: #3d2f5c; --best-text: #c3b3e8;
+  --recent-bg: #132a28; --recent-line: #1f4a45; --recent-text: #a3ebe4;
+  --new-row: #2a2410; --new-name: #f0d070; --subtotal-bg: #1a1e27; --ok-bg: #12281b;
+  --t-apercu-bg: #20313a; --t-apercu: #7dd6ff; --t-interview-bg: #2a203a; --t-interview: #c9a0ff;
+  --t-retro-bg: #3a3020; --t-retro: #e0b03c; --t-guide-bg: #20353a; --t-guide: #7de0ff; --t-recap-bg: #3a2020; --t-recap: #ff9a8a;
+  --tb-galactic: #142636; --tb-regional: #262012; --tb-sector: #22262c; --tb-planetary: #251c16; --tb-showdown: #1c2128; --tb-weekly: #12161a;
+  --tt-galactic: #fff; --tt-regional: #fff; --tt-sector: #fff; --tt-planetary: #f1f2f4; --tt-showdown: #fff; --tt-weekly: #b4bbc6;
+  --tm-galactic: #c9e3f5; --tm-regional: #d9d0b4; --tm-sector: #c0c6d0; --tm-planetary: #cdbfb3; --tm-showdown: #b4bbc6; --tm-weekly: #8b93a0;
+}
+/* Thème clair : choisi par js/site.js (réglage Système / Clair / Sombre), posé sur <html data-theme="light">. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f5f7; --surface: #ffffff; --surface-2: #eef0f3; --line: #d3d8df; --line-soft: #e2e5ea;
+  --text: #1a1f27; --text-2: #3a4350; --muted: #566070; --muted-2: #667082;
+  --red: #b8282b; --blue: #1b5fa6; --blue-2: #1b5fa6; --green: #1b7a3d;
+  --galactic: #0a7ea6; --regional: #a37300; --sector: #646d7a; --planetary: #96562a; --showdown: #1a1f27; --weekly: #667082;
+  --title: #0f1319; --lead: #475160; --btn-line: #b6bdc8; --line-hi: #98a1ae; --muted-3: #566070; --muted-4: #8b93a0;
+  --thumb-bg: #e2e5ea; --pill-bg: #e6e9ee; --hover-bg: #f0f2f5; --foot-bg: #e9ecf0; --blue-3: #1b5fa6;
+  --soft-blue: #e3eefb; --soft-blue-line: #b5cfee;
+  --warn-bg: #fff4d9; --warn-line: #e6c97a; --warn-text: #6b4a00;
+  --best-bg: #f1ebfc; --best-line: #cdbbee; --best-text: #4b2f8f;
+  --recent-bg: #dff5f2; --recent-line: #9ad6cd; --recent-text: #0e5a52;
+  --new-row: #fff6d6; --new-name: #7a5a00; --subtotal-bg: #e6e9ee; --ok-bg: #dff3e6;
+  --t-apercu-bg: #dff1fb; --t-apercu: #0a5f86; --t-interview-bg: #efe6fb; --t-interview: #5b2fa0;
+  --t-retro-bg: #fbefd2; --t-retro: #7a5400; --t-guide-bg: #dcf3f6; --t-guide: #0b6070; --t-recap-bg: #fbe3e0; --t-recap: #a3362a;
+  --tb-galactic: #e4f3fc; --tb-regional: #fbf4da; --tb-sector: #eceef2; --tb-planetary: #f9ece0; --tb-showdown: #ffffff; --tb-weekly: #f6f7f9;
+  --tt-galactic: #0f1319; --tt-regional: #0f1319; --tt-sector: #0f1319; --tt-planetary: #0f1319; --tt-showdown: #0f1319; --tt-weekly: #566070;
+  --tm-galactic: #2f5f7e; --tm-regional: #6b5a22; --tm-sector: #4a5260; --tm-planetary: #6e5240; --tm-showdown: #566070; --tm-weekly: #667082;
 }
 .site-header, .site-header *, .site-footer, .site-footer * { box-sizing: border-box; }
 .site-header, .site-footer { font-family: Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; line-height: 1.5; color: var(--text); text-align: left; }
@@ -20,29 +53,29 @@ html.legacy-chrome { overflow-x: clip; }
 /* En-tête */
 .site-header { border-bottom: 1px solid var(--line-soft); position: relative; }
 .site-header .bar { height: 72px; display: flex; align-items: center; gap: 32px; }
-.brand { display: flex; align-items: center; gap: 12px; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 20px; color: #fff; }
+.brand { display: flex; align-items: center; gap: 12px; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 20px; color: var(--title); }
 .brand img { width: 40px; height: 40px; border-radius: 50%; display: block; }
 .nav { display: flex; gap: 4px; flex: 1; }
 .nav a { padding: 10px 14px; border-radius: 8px; font-size: 15px; font-weight: 500; color: var(--text-2); }
-.nav a:hover { background: var(--surface); color: #fff; }
-.nav a[aria-current="page"] { color: #fff; background: var(--surface); box-shadow: inset 0 -2px 0 var(--red); }
-.burger { display: none; width: 44px; height: 44px; border-radius: 10px; border: 1px solid #3a4049; background: transparent; color: #fff; margin-left: auto; cursor: pointer; align-items: center; justify-content: center; }
+.nav a:hover { background: var(--surface); color: var(--title); }
+.nav a[aria-current="page"] { color: var(--title); background: var(--surface); box-shadow: inset 0 -2px 0 var(--red); }
+.burger { display: none; width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--btn-line); background: transparent; color: var(--title); margin-left: auto; cursor: pointer; align-items: center; justify-content: center; }
 .mobile-menu { display: none; padding: 8px 16px 16px; border-top: 1px solid var(--line-soft); }
-.mobile-menu a { display: flex; align-items: center; min-height: 48px; font-size: 16px; font-weight: 500; border-bottom: 1px solid #1c222b; }
+.mobile-menu a { display: flex; align-items: center; min-height: 48px; font-size: 16px; font-weight: 500; border-bottom: 1px solid var(--line-soft); }
 .mobile-menu a[aria-current="page"] { color: var(--blue); }
 .mobile-menu.open { display: block; }
 
 /* Pied de page */
-.site-footer { border-top: 1px solid var(--line-soft); background: #0b0e11; padding: 48px 0 36px; margin-top: 56px; }
+.site-footer { border-top: 1px solid var(--line-soft); background: var(--foot-bg); padding: 48px 0 36px; margin-top: 56px; }
 .site-footer .cols { display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between; }
 .site-footer .about { flex: 1 1 280px; display: flex; flex-direction: column; gap: 12px; }
 .site-footer .about img { width: 36px; height: 36px; border-radius: 50%; }
-.site-footer .about p { margin: 0; font-size: 14px; line-height: 1.6; color: #9aa3af; max-width: 320px; }
+.site-footer .about p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted-3); max-width: 320px; }
 .site-footer nav { flex: 0 1 200px; display: flex; flex-direction: column; gap: 10px; }
 .site-footer h2 { margin: 0; font-family: Inter, sans-serif; font-size: 12px; font-weight: 700; color: var(--blue); }
 .site-footer nav a { font-size: 15px; color: var(--text-2); padding: 4px 0; }
-.site-footer nav a:hover { color: #fff; }
-.legal { margin: 32px 0 0; padding-top: 20px; border-top: 1px solid var(--line-soft); font-size: 13px; line-height: 1.6; color: #9aa3af; }
+.site-footer nav a:hover { color: var(--title); }
+.legal { margin: 32px 0 0; padding-top: 20px; border-top: 1px solid var(--line-soft); font-size: 13px; line-height: 1.6; color: var(--muted-3); }
 
 
 @media (max-width: 760px) {
@@ -56,3 +89,74 @@ html.legacy-chrome { overflow-x: clip; }
 @media (max-width: 720px) {
   html.legacy-chrome table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 }
+
+/* Sélecteur de thème (en-tête) */
+.theme-switch { display: inline-flex; border: 1px solid var(--btn-line); border-radius: 10px; overflow: hidden; flex: 0 0 auto; }
+.theme-switch button { width: 38px; height: 36px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-left: 1px solid var(--btn-line); background: transparent; color: var(--text-2); cursor: pointer; padding: 0; }
+.theme-switch button:first-child { border-left: 0; }
+.theme-switch button:hover { background: var(--surface); }
+.theme-switch button[aria-pressed="true"] { background: var(--red); color: #fff; }
+.theme-switch button:focus-visible { outline: 3px solid var(--blue); outline-offset: -3px; }
+.mobile-menu .theme-switch { margin-top: 12px; }
+.mobile-menu .theme-switch button { width: 56px; height: 44px; }
+.theme-label { display: block; margin: 14px 0 0; font-size: 12px; font-weight: 700; color: var(--muted-2); }
+.site-footer .theme-switch { margin-top: 4px; }
+.site-header .bar .theme-switch { margin-left: auto; }
+@media (max-width: 760px) { .site-header .bar > .theme-switch { display: none; } }
+@media (min-width: 761px) { .mobile-menu .theme-switch, .mobile-menu .theme-label { display: none; } }
+
+/* Éléments toujours rouges ou sur image : le texte reste blanc dans les deux thèmes */
+:root .btn-primary, :root .btn-primary:hover, :root .btn.red, :root .ev .cta:not(.ghost), :root .aside .cta:not(.ghost), :root .ev .new, :root .badge-n, :root .card h2,
+:root .chip[aria-pressed="true"], :root .seg button[aria-pressed="true"], :root .art-chip[aria-pressed="true"],
+:root .pager button[aria-current="page"], :root .vid-chip[aria-pressed="true"], :root .theme-switch button[aria-pressed="true"] { color: #fff; }
+
+/* Thème clair : pages générées ou historiques dont la feuille de style intégrée garde des couleurs sombres en dur.
+   On ne touche pas aux générateurs : ces règles passent par-dessus (spécificité plus forte), seulement en thème clair. */
+:root[data-theme="light"] .res .name { color: var(--title); }
+:root[data-theme="light"] .res .desc { color: var(--lead); }
+:root[data-theme="light"] .metapage h1, :root[data-theme="light"] .metapage h2 { color: var(--title); }
+:root[data-theme="light"] .metapage .formula { background: var(--best-bg); border-color: var(--best-line); color: var(--best-text); }
+:root[data-theme="light"] .metapage .warning { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn-text); }
+:root[data-theme="light"] .metapage .icon, :root[data-theme="light"] .rankpage .icon { background-color: var(--thumb-bg); }
+:root[data-theme="light"] .metapage .set-badge, :root[data-theme="light"] .rankpage .set-badge, :root[data-theme="light"] .rankpage .set { background: var(--soft-blue); border-color: var(--soft-blue-line); color: var(--blue); }
+:root[data-theme="light"] .metapage a.dl, :root[data-theme="light"] .metapage .tag { color: #8a6a00; }
+:root[data-theme="light"] .metapage a.dl { border-bottom-color: #c9a227; }
+:root[data-theme="light"] .metapage a.dl:hover { color: #6b5200; }
+:root[data-theme="light"] .metapage .fbtn[aria-pressed="true"] { background: #dbe8fa; border-color: #5a8fd8; color: var(--title); }
+:root[data-theme="light"] .metapage a.t10:hover { border-color: #c9a227; }
+/* pages .rankpage (classements historiques) */
+:root[data-theme="light"] .rankpage h1 { color: #8a6a00; }
+:root[data-theme="light"] .rankpage .meta, :root[data-theme="light"] .rankpage th, :root[data-theme="light"] .rankpage td.hubd, :root[data-theme="light"] .rankpage .stat-card .label { color: var(--muted); }
+:root[data-theme="light"] .rankpage .meta a, :root[data-theme="light"] .rankpage .note a, :root[data-theme="light"] .rankpage details summary, :root[data-theme="light"] .rankpage details.comps a, :root[data-theme="light"] .rankpage .sc, :root[data-theme="light"] .rankpage .back-nav a { color: var(--blue); }
+:root[data-theme="light"] .rankpage .legend, :root[data-theme="light"] .rankpage .method, :root[data-theme="light"] .rankpage details.comps ul { color: var(--text-2); }
+:root[data-theme="light"] .rankpage .method b { color: var(--text); }
+:root[data-theme="light"] .rankpage th, :root[data-theme="light"] .rankpage td { border-bottom-color: var(--line-soft); }
+:root[data-theme="light"] .rankpage td.rank, :root[data-theme="light"] .rankpage .mini, :root[data-theme="light"] .rankpage .note, :root[data-theme="light"] .rankpage .icon-fallback { color: var(--muted-2); }
+:root[data-theme="light"] .rankpage td.rank { color: #8a6a00; }
+:root[data-theme="light"] .rankpage td.points, :root[data-theme="light"] .rankpage td.winrate, :root[data-theme="light"] .rankpage td.fin, :root[data-theme="light"] .rankpage .stat-card .num { color: var(--green); }
+:root[data-theme="light"] .rankpage .bar, :root[data-theme="light"] .rankpage .bar-fill { background: #2e9a5a; }
+:root[data-theme="light"] .rankpage .bar-track, :root[data-theme="light"] .rankpage .barw { background: var(--thumb-bg); }
+:root[data-theme="light"] .rankpage .sub, :root[data-theme="light"] .rankpage td.ranks { color: var(--muted-2); }
+:root[data-theme="light"] .rankpage .nd { color: #8b93a0; }
+:root[data-theme="light"] .rankpage table, :root[data-theme="light"] .rankpage .stat-card, :root[data-theme="light"] .rankpage .method, :root[data-theme="light"] .rankpage details.comps { background: var(--surface); border-color: var(--line); }
+:root[data-theme="light"] .rankpage tr:hover { background: var(--hover-bg); }
+:root[data-theme="light"] .rankpage .icon-empty { background: var(--thumb-bg); }
+:root[data-theme="light"] .rankpage a.analysis-link, :root[data-theme="light"] .rankpage a.dt { background: var(--soft-blue); border-color: var(--soft-blue-line); color: var(--blue); }
+:root[data-theme="light"] .rankpage a.analysis-link:hover { background: #d3e4f8; }
+:root[data-theme="light"] .rankpage .formula { background: var(--best-bg); border-color: var(--best-line); color: var(--best-text); }
+:root[data-theme="light"] .rankpage .warning { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn-text); }
+:root[data-theme="light"] .rankpage .cta { background: var(--ok-bg); border-color: #9bd1ad; color: #17623a; }
+:root[data-theme="light"] .rankpage .cta a { color: #17623a; }
+:root[data-theme="light"] .rankpage td.best-result { color: #6a46b8; }
+:root[data-theme="light"] .rankpage tr.suspended { background: #fdeee8; }
+:root[data-theme="light"] .rankpage tr.suspended:hover { background: #fbe2d8; }
+:root[data-theme="light"] .rankpage tr.suspended td { color: #8a5a48; }
+:root[data-theme="light"] .rankpage tr.suspended .leader-text { color: #8a4a30; text-decoration-color: #b86a4a; }
+:root[data-theme="light"] .rankpage .suspended-badge { background: #f9d6c8; color: #a3361a; }
+/* cartes sur image : le texte reste blanc */
+:root .card h2, :root .card h2 .deck-count-inline { text-shadow: 0 2px 6px rgba(0,0,0,.6); }
+
+:root[data-theme="light"] .rankpage .warning[style] { background: #fde8e1 !important; border-color: #efb7a3 !important; color: #7a2a14 !important; }
+:root[data-theme="light"] .deckpage .recent-info a, :root[data-theme="light"] .deckpage .best-info a { color: inherit; text-decoration: underline; }
+:root[data-theme="light"] .deckpage .warning a { color: inherit; text-decoration: underline; }
+:root[data-theme="light"] .cta.ghost { color: var(--title); }
