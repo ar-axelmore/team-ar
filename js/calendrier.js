@@ -221,8 +221,14 @@
     return '<details class="past"><summary><span>Évènements passés <span class="n" style="margin-left:8px;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#2a2f38;color:#c9ced6">' + past.length + '</span></span><span aria-hidden="true" style="color:#a1a9b5">▾</span></summary><ul>' +
       past.slice().reverse().map(function (e) { return '<li><span style="font-size:14px;font-weight:600;color:#a1a9b5;min-width:72px">' + esc(e.dow + ' ' + e.dnum + '/' + e.iso.slice(5, 7)) + '</span>' + typePill(e) + '<span style="flex:1 1 180px;min-width:0;font-size:15px">' + esc(e.title) + '</span>' + (RANK[e.type] <= 3 ? '<a class="link" style="font-size:14px;font-weight:600" href="' + RESULTS_URL + '" target="_blank" rel="noopener">Voir les résultats</a>' : '') + '</li>'; }).join('') + '</ul></details>';
   }
+  function monthSpan(list) {
+    var ks = list.map(function (e) { return e.mkey; }).sort(); if (!ks.length) return [];
+    var out = [], y = +ks[0].slice(0, 4), m = +ks[0].slice(5) - 1, last = ks[ks.length - 1];
+    for (;;) { var k = y + '-' + p2(m + 1); out.push(k); if (k >= last) break; m++; if (m > 11) { m = 0; y++; } }
+    return out;
+  }
   function monthHTML(base) {
-    var months = []; base.forEach(function (e) { if (months.indexOf(e.mkey) < 0) months.push(e.mkey); });
+    var months = monthSpan(base);
     if (!months.length) return '<p class="empty">Aucun évènement ne correspond à ces filtres.</p>';
     if (!S.month || months.indexOf(S.month) < 0) S.month = months[0];
     var mi = months.indexOf(S.month), y = +S.month.slice(0, 4), m = +S.month.slice(5) - 1;
@@ -271,7 +277,7 @@
     else if (a === 'page') { S.page = +t.getAttribute('data-p'); }
     else if (a === 'day') { S.day = t.getAttribute('data-d') || null; }
     else if (a === 'mnav') {
-      var ms = []; filtered().forEach(function (e) { if (ms.indexOf(e.mkey) < 0) ms.push(e.mkey); }); ms.sort();
+      var ms = monthSpan(filtered());
       var i = ms.indexOf(S.month) + (+t.getAttribute('data-d')); if (i >= 0 && i < ms.length) { S.month = ms[i]; S.day = null; }
     }
     else if (a === 'car') { var tr = document.getElementById('track'); tr.scrollBy({ left: (+t.getAttribute('data-d')) * (tr.firstElementChild.offsetWidth + 16), behavior: 'smooth' }); return; }
