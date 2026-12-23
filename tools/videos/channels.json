@@ -2,7 +2,7 @@
   "_aide": "Une chaîne par entrée. Renseigne 'handle' (ex. @DinozorGaming) ou 'channel_id' (UC...). Une entrée sans handle ni channel_id est ignorée. 'titre_contient' (facultatif) : expression régulière, seules les vidéos dont le titre correspond (sans tenir compte de la casse) sont gardées.",
   "channels": [
     {"name": "Mog TCG", "handle": "@MoGTCG"},
-    {"name": "Thorrks", "handle": "@Thorrk_Gaming", "titre_contient": "star ?wars|swu|unlimited|sector|regional|galactic|showdown|icons|legacy of skywalker|twilight|lightspeed|secrets of power|lawless time|shadows of the galaxy|spark of rebellion|ashes of the empire|legends of the force"},
+    {"name": "Thorrks", "handle": "@Thorrk_Gaming", "titre_contient": "star ?wars|swu|unlimited|sector|regional|galactic|showdown|premier|qualifier|icons|legacy of skywalker|twilight|lightspeed|secrets of power|lawless time|shadows of the galaxy|spark of rebellion|ashes of the empire|legends of the force|twin suns|prerelease|hyperspace|competitive review|vader|luke|leia|han solo|boba|mace windu|lando|krennic|ahsoka|darth|maul|palpatine|sidious|yoda|obi-?wan|anakin|rey |kylo|thrawn|sabine|hera|cad bane|inquisitor|jyn|cassian|qui-?gon|jedi|sith|rebel|mandalorian|clone|jabba|chewbacca|dooku|grievous|kenobi|snoke|hux|piett|tarkin|wicket|ewok"},
     {"name": "Veiled Shot", "handle": "@VeiledShotSWU"},
     {"name": "KTOD", "handle": "@SWU_KTOD"},
     {"name": "Dinozor Gaming", "handle": "@DinozorGaming"},
