@@ -8,7 +8,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), '..', '..'))
 BASE = os.environ.get('YT_BASE', 'https://www.youtube.com').rstrip('/')
-PER_CHANNEL, TOTAL = 8, 60
+PER_CHANNEL, TOTAL = 8, 120
 NS = {'a': 'http://www.w3.org/2005/Atom', 'yt': 'http://www.youtube.com/xml/schemas/2015', 'm': 'http://search.yahoo.com/mrss/'}
 
 def get(url):
@@ -39,7 +39,7 @@ def fetch_channel(ch):
         thumb = e.find('m:group/m:thumbnail', NS)
         out.append({
             'id': vid, 'title': (e.findtext('a:title', namespaces=NS) or '').strip(),
-            'channel': ch['name'], 'channel_id': cid,
+            'channel': ch['name'], 'channel_id': cid, 'lang': ch.get('lang', 'en'),
             'published': e.findtext('a:published', namespaces=NS),
             'thumb': thumb.get('url') if thumb is not None else f'https://i.ytimg.com/vi/{vid}/hqdefault.jpg',
             'url': f'https://www.youtube.com/watch?v={vid}',
@@ -61,14 +61,17 @@ def main():
         try:
             cid, vids = fetch_channel(ch)
             videos += vids
-            channels.append({'name': ch['name'], 'url': f'https://www.youtube.com/channel/{cid}'})
+            channels.append({'name': ch['name'], 'lang': ch.get('lang', 'en'), 'url': f'https://www.youtube.com/channel/{cid}'})
             print(f"+ {ch['name']} : {len(vids)} vidéos")
         except Exception as ex:
             failed.append(ch['name'])
             print(f"! {ch['name']} : échec ({ex}) -> on garde les vidéos précédentes")
             rx = re.compile(ch['titre_contient'], re.I) if ch.get('titre_contient') else None
             videos += [v for v in old.get('videos', []) if v.get('channel') == ch['name'] and (not rx or rx.search(v.get('title', '')))]
-            channels += [c for c in old.get('channels', []) if c.get('name') == ch['name']]
+            for v in videos:
+                if v.get('channel') == ch['name']:
+                    v.setdefault('lang', ch.get('lang', 'en'))
+            channels += [dict(c, lang=ch.get('lang', 'en')) for c in old.get('channels', []) if c.get('name') == ch['name']]
     if not videos and not old.get('videos'):
         print('Aucune vidéo disponible : videos.json inchangé.')
         return

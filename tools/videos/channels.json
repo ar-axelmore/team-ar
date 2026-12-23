@@ -1,11 +1,20 @@
 {
-  "_aide": "Une chaîne par entrée. Renseigne 'handle' (ex. @DinozorGaming) ou 'channel_id' (UC...). Une entrée sans handle ni channel_id est ignorée. 'titre_contient' (facultatif) : expression régulière, seules les vidéos dont le titre correspond (sans tenir compte de la casse) sont gardées.",
+  "_aide": "Une chaîne par entrée. Renseigne 'handle' (ex. @DinozorGaming) ou 'channel_id' (UC...). Une entrée sans handle ni channel_id est ignorée. 'titre_contient' (facultatif) : expression régulière, seules les vidéos dont le titre correspond (sans tenir compte de la casse) sont gardées. 'lang' : fr ou en, sert au filtre de langue du site.",
   "channels": [
-    {"name": "Mog TCG", "handle": "@MoGTCG"},
-    {"name": "Thorrks", "handle": "@Thorrk_Gaming", "titre_contient": "star ?wars|swu|unlimited|sector|regional|galactic|showdown|premier|qualifier|icons|legacy of skywalker|twilight|lightspeed|secrets of power|lawless time|shadows of the galaxy|spark of rebellion|ashes of the empire|legends of the force|twin suns|prerelease|hyperspace|competitive review|vader|luke|leia|han solo|boba|mace windu|lando|krennic|ahsoka|darth|maul|palpatine|sidious|yoda|obi-?wan|anakin|rey |kylo|thrawn|sabine|hera|cad bane|inquisitor|jyn|cassian|qui-?gon|jedi|sith|rebel|mandalorian|clone|jabba|chewbacca|dooku|grievous|kenobi|snoke|hux|piett|tarkin|wicket|ewok"},
-    {"name": "Veiled Shot", "handle": "@VeiledShotSWU"},
-    {"name": "KTOD", "handle": "@SWU_KTOD"},
-    {"name": "Dinozor Gaming", "handle": "@DinozorGaming"},
-    {"name": "Swoop Racers", "handle": "@SWU-SwoopRacers"}
+    {"name": "Mog TCG", "handle": "@MoGTCG", "lang": "en"},
+    {"name": "Thorrks", "handle": "@Thorrk_Gaming", "titre_contient": "star ?wars|swu|unlimited|sector|regional|galactic|showdown|premier|qualifier|icons|legacy of skywalker|twilight|lightspeed|secrets of power|lawless time|shadows of the galaxy|spark of rebellion|ashes of the empire|legends of the force|twin suns|prerelease|hyperspace|competitive review|vader|luke|leia|han solo|boba|mace windu|lando|krennic|ahsoka|darth|maul|palpatine|sidious|yoda|obi-?wan|anakin|rey |kylo|thrawn|sabine|hera|cad bane|inquisitor|jyn|cassian|qui-?gon|jedi|sith|rebel|mandalorian|clone|jabba|chewbacca|dooku|grievous|kenobi|snoke|hux|piett|tarkin|wicket|ewok", "lang": "en"},
+    {"name": "Veiled Shot", "handle": "@VeiledShotSWU", "lang": "en"},
+    {"name": "KTOD", "handle": "@SWU_KTOD", "lang": "en"},
+    {"name": "Dinozor Gaming", "handle": "@DinozorGaming", "lang": "en"},
+    {"name": "Swoop Racers", "handle": "@SWU-SwoopRacers", "lang": "en"},
+    {"name": "Pure Sabacc", "handle": "@StarWarsUnlimited_fr", "lang": "fr"},
+    {"name": "Les Cartes sur Table", "handle": "@LesCartesSurTableAJS", "lang": "fr", "titre_contient": "star ?wars|swu|unlimited|sector|regional|galactic|showdown|premier|qualifier|icons|legacy of skywalker|twilight|lightspeed|secrets of power|lawless time|shadows of the galaxy|spark of rebellion|ashes of the empire|legends of the force|twin suns|prerelease|hyperspace|competitive review|star-?wars"},
+    {"name": "Wooooo", "handle": "@iamwooooo", "lang": "en"},
+    {"name": "Gonk Gang TCG", "handle": "@GonkGangTCG", "lang": "en"},
+    {"name": "Maclunky Gaming", "handle": "@Maclunkygaming", "lang": "en"},
+    {"name": "Hyperspace Cube", "handle": "@hyperspacecube", "lang": "en"},
+    {"name": "Take The Initiative", "handle": "@TaketheInitiative-SWU", "lang": "en"},
+    {"name": "Outmaneuver", "handle": "@Outmaneuver", "lang": "en"},
+    {"name": "Star Wars Dad", "handle": "@SWUDAD", "lang": "en"}
   ]
 }
