@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T13:58:31Z",
+ "updated": "2026-12-25T18:47:12Z",
  "channels": [
   {
    "name": "Mog TCG",
@@ -27,6 +27,15 @@
   }
  ],
  "videos": [
+  {
+   "id": "WaHZMB35Wgc",
+   "title": "CHRISTMAS BEATDOWN IS HERE! | Star Wars Unlimited",
+   "channel": "Veiled Shot",
+   "channel_id": "UC3hSy-2NdTLLEFlaTd0w_sA",
+   "published": "2026-12-25T07:11:40+00:00",
+   "thumb": "https://i4.ytimg.com/vi/WaHZMB35Wgc/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=WaHZMB35Wgc"
+  },
   {
    "id": "gatHe5XyEC0",
    "title": "CARDS I CANT WAIT TO LEAVE! | Star Wars Unlimited",
@@ -197,15 +206,6 @@
    "published": "2026-12-15T13:44:10+00:00",
    "thumb": "https://i2.ytimg.com/vi/MyW5cxza3Y0/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=MyW5cxza3Y0"
-  },
-  {
-   "id": "MC8B7qkf1-I",
-   "title": "This Deck is UNBEATABLE! Best DECK in Icons? | Star Wars Unlimited",
-   "channel": "Veiled Shot",
-   "channel_id": "UC3hSy-2NdTLLEFlaTd0w_sA",
-   "published": "2026-12-15T06:43:08+00:00",
-   "thumb": "https://i2.ytimg.com/vi/MC8B7qkf1-I/hqdefault.jpg",
-   "url": "https://www.youtube.com/watch?v=MC8B7qkf1-I"
   },
   {
    "id": "5QvMzyLMlIc",
