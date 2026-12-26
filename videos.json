@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T18:47:12Z",
+ "updated": "2026-12-26T13:21:54Z",
  "channels": [
   {
    "name": "Mog TCG",
@@ -27,6 +27,24 @@
   }
  ],
  "videos": [
+  {
+   "id": "NYjNtE_9q_4",
+   "title": "The Major Decks of 2026",
+   "channel": "Thorrks",
+   "channel_id": "UChKP3DoE5J0G4mFEmenv7oA",
+   "published": "2026-12-26T10:18:12+00:00",
+   "thumb": "https://i3.ytimg.com/vi/NYjNtE_9q_4/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=NYjNtE_9q_4"
+  },
+  {
+   "id": "e-dlpKBtO2Y",
+   "title": "GIFTING LOSSES TO OUR OPPONENTS ON CHRISTMAS! | Star Wars Unlimited",
+   "channel": "Veiled Shot",
+   "channel_id": "UC3hSy-2NdTLLEFlaTd0w_sA",
+   "published": "2026-12-26T07:04:16+00:00",
+   "thumb": "https://i2.ytimg.com/vi/e-dlpKBtO2Y/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=e-dlpKBtO2Y"
+  },
   {
    "id": "WaHZMB35Wgc",
    "title": "CHRISTMAS BEATDOWN IS HERE! | Star Wars Unlimited",
@@ -163,15 +181,6 @@
    "url": "https://www.youtube.com/watch?v=whpaive5D1U"
   },
   {
-   "id": "fOpos7H9aiA",
-   "title": "Is Bossk the ANTI META Counter? | Star Wars Unlimited",
-   "channel": "Veiled Shot",
-   "channel_id": "UC3hSy-2NdTLLEFlaTd0w_sA",
-   "published": "2026-12-16T06:23:10+00:00",
-   "thumb": "https://i3.ytimg.com/vi/fOpos7H9aiA/hqdefault.jpg",
-   "url": "https://www.youtube.com/watch?v=fOpos7H9aiA"
-  },
-  {
    "id": "Ny_fXHeOx7s",
    "title": "Insane Swarm Deck! GRIEVOUS LAKE - Gameplay / Star Wars Unlimited",
    "channel": "Mog TCG",
@@ -305,15 +314,6 @@
    "published": "2026-12-01T14:00:08+00:00",
    "thumb": "https://i2.ytimg.com/vi/iI2zvBPEd30/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=iI2zvBPEd30"
-  },
-  {
-   "id": "XYbB5qyrjMM",
-   "title": "The History of Darth Vader in Star Wars Unlimited",
-   "channel": "Thorrks",
-   "channel_id": "UChKP3DoE5J0G4mFEmenv7oA",
-   "published": "2026-12-01T12:26:24+00:00",
-   "thumb": "https://i1.ytimg.com/vi/XYbB5qyrjMM/hqdefault.jpg",
-   "url": "https://www.youtube.com/watch?v=XYbB5qyrjMM"
   },
   {
    "id": "sz4-zC5MSpg",
