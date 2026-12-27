@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T13:21:54Z",
+ "updated": "2026-12-27T13:32:07Z",
  "channels": [
   {
    "name": "Mog TCG",
@@ -27,6 +27,15 @@
   }
  ],
  "videos": [
+  {
+   "id": "62orogJMTcM",
+   "title": "A Final Review of Rotation and Future of Star Wars Unlimited",
+   "channel": "Veiled Shot",
+   "channel_id": "UC3hSy-2NdTLLEFlaTd0w_sA",
+   "published": "2026-12-27T07:12:19+00:00",
+   "thumb": "https://i3.ytimg.com/vi/62orogJMTcM/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=62orogJMTcM"
+  },
   {
    "id": "NYjNtE_9q_4",
    "title": "The Major Decks of 2026",
@@ -143,15 +152,6 @@
    "published": "2026-12-18T13:20:56+00:00",
    "thumb": "https://i3.ytimg.com/vi/VOCf_a8l0jI/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=VOCf_a8l0jI"
-  },
-  {
-   "id": "KMSV5pB21s0",
-   "title": "5 COLOR KALLUS GOES CRAZY! | Star Wars Unlimited",
-   "channel": "Veiled Shot",
-   "channel_id": "UC3hSy-2NdTLLEFlaTd0w_sA",
-   "published": "2026-12-18T06:44:55+00:00",
-   "thumb": "https://i4.ytimg.com/vi/KMSV5pB21s0/hqdefault.jpg",
-   "url": "https://www.youtube.com/watch?v=KMSV5pB21s0"
   },
   {
    "id": "7iKdS96ZVIY",
