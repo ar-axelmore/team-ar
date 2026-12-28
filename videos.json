@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T13:32:07Z",
+ "updated": "2026-12-28T22:37:46Z",
  "channels": [
   {
    "name": "Mog TCG",
@@ -27,6 +27,24 @@
   }
  ],
  "videos": [
+  {
+   "id": "lKX9w_7yed0",
+   "title": "National Open TOP 8 with QUI-GON GREEN! - Gameplay / Star Wars Unlimited",
+   "channel": "Mog TCG",
+   "channel_id": "UCU0zH9o4c9LT0XymAH0rVdA",
+   "published": "2026-12-28T19:45:13+00:00",
+   "thumb": "https://i1.ytimg.com/vi/lKX9w_7yed0/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=lKX9w_7yed0"
+  },
+  {
+   "id": "eP9s5xfcvBQ",
+   "title": "Why We're STILL All-In on Star Wars Unlimited | KTOD Old Pirates",
+   "channel": "KTOD",
+   "channel_id": "UCpLg-Fi_v1A-NwhIWsrvY0Q",
+   "published": "2026-12-28T13:26:28+00:00",
+   "thumb": "https://i2.ytimg.com/vi/eP9s5xfcvBQ/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=eP9s5xfcvBQ"
+  },
   {
    "id": "62orogJMTcM",
    "title": "A Final Review of Rotation and Future of Star Wars Unlimited",
@@ -226,15 +244,6 @@
    "url": "https://www.youtube.com/watch?v=5QvMzyLMlIc"
   },
   {
-   "id": "uPCl6IqFeCo",
-   "title": "Aggro lives in this midrange meta! - Monday Analysis",
-   "channel": "Mog TCG",
-   "channel_id": "UCU0zH9o4c9LT0XymAH0rVdA",
-   "published": "2026-12-14T03:00:08+00:00",
-   "thumb": "https://i2.ytimg.com/vi/uPCl6IqFeCo/hqdefault.jpg",
-   "url": "https://www.youtube.com/watch?v=uPCl6IqFeCo"
-  },
-  {
    "id": "XFcqDRfeUdM",
    "title": "My Hopes for StarCraft TMG in 2027",
    "channel": "Thorrks",
@@ -422,15 +431,6 @@
    "published": "2026-10-29T10:28:25+00:00",
    "thumb": "https://i1.ytimg.com/vi/X7tEK3Nm2lc/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=X7tEK3Nm2lc"
-  },
-  {
-   "id": "u2fjLSVEZVk",
-   "title": "Sabine Wren Datavault w/ Everett from The Karablasters | Show Me Your Deck 4.2 | Star Wars Unlimited",
-   "channel": "KTOD",
-   "channel_id": "UCpLg-Fi_v1A-NwhIWsrvY0Q",
-   "published": "2026-10-23T11:51:09+00:00",
-   "thumb": "https://i2.ytimg.com/vi/u2fjLSVEZVk/hqdefault.jpg",
-   "url": "https://www.youtube.com/watch?v=u2fjLSVEZVk"
   },
   {
    "id": "dllY3UJYxyY",
