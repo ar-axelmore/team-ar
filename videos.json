@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T19:41:06Z",
+ "updated": "2026-12-31T19:57:14Z",
  "channels": [
   {
    "name": "Mog TCG",
@@ -27,6 +27,24 @@
   }
  ],
  "videos": [
+  {
+   "id": "6Dq965ABerY",
+   "title": "EASY WINS WITH BUFFED KAZUDA SPACE! | Star Wars Unlimited",
+   "channel": "Veiled Shot",
+   "channel_id": "UC3hSy-2NdTLLEFlaTd0w_sA",
+   "published": "2026-12-31T07:18:54+00:00",
+   "thumb": "https://i3.ytimg.com/vi/6Dq965ABerY/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=6Dq965ABerY"
+  },
+  {
+   "id": "lI50fegu4Wk",
+   "title": "Planetary Top 4 with AHSOKA RED SPLASH!  - Gameplay / Star Wars Unlimited",
+   "channel": "Mog TCG",
+   "channel_id": "UCU0zH9o4c9LT0XymAH0rVdA",
+   "published": "2026-12-30T19:45:07+00:00",
+   "thumb": "https://i1.ytimg.com/vi/lI50fegu4Wk/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=lI50fegu4Wk"
+  },
   {
    "id": "Kbyh4xvuE04",
    "title": "20 Cards that I am happy or sad to see rotate!",
@@ -181,15 +199,6 @@
    "url": "https://www.youtube.com/watch?v=PLkDjFcgcCs"
   },
   {
-   "id": "lrKBXemPauU",
-   "title": "Top 5 OFF-META DECKS to WIN! | Star Wars Unlimited",
-   "channel": "Veiled Shot",
-   "channel_id": "UC3hSy-2NdTLLEFlaTd0w_sA",
-   "published": "2026-12-20T06:48:57+00:00",
-   "thumb": "https://i1.ytimg.com/vi/lrKBXemPauU/hqdefault.jpg",
-   "url": "https://www.youtube.com/watch?v=lrKBXemPauU"
-  },
-  {
    "id": "VOCf_a8l0jI",
    "title": "Mace Red w/ Dinozor Gaming | Show Me Your Deck Episode 4.6 | Star Wars Unlimited",
    "channel": "KTOD",
@@ -224,15 +233,6 @@
    "published": "2026-12-16T19:45:38+00:00",
    "thumb": "https://i4.ytimg.com/vi/whpaive5D1U/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=whpaive5D1U"
-  },
-  {
-   "id": "Ny_fXHeOx7s",
-   "title": "Insane Swarm Deck! GRIEVOUS LAKE - Gameplay / Star Wars Unlimited",
-   "channel": "Mog TCG",
-   "channel_id": "UCU0zH9o4c9LT0XymAH0rVdA",
-   "published": "2026-12-15T19:45:04+00:00",
-   "thumb": "https://i3.ytimg.com/vi/Ny_fXHeOx7s/hqdefault.jpg",
-   "url": "https://www.youtube.com/watch?v=Ny_fXHeOx7s"
   },
   {
    "id": "EbuFfCn67Yg",
