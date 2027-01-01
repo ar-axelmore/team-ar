@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T19:57:14Z",
+ "updated": "2027-01-01T19:58:03Z",
  "channels": [
   {
    "name": "Mog TCG",
@@ -27,6 +27,24 @@
   }
  ],
  "videos": [
+  {
+   "id": "r6Hy4KejhIk",
+   "title": "Terran Cards and Factions Tier List (updated with wave 4)",
+   "channel": "Thorrks",
+   "channel_id": "UChKP3DoE5J0G4mFEmenv7oA",
+   "published": "2027-01-01T11:54:30+00:00",
+   "thumb": "https://i3.ytimg.com/vi/r6Hy4KejhIk/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=r6Hy4KejhIk"
+  },
+  {
+   "id": "4u3wL0pknZ0",
+   "title": "MY ABSOLUTE FAVORITE DECKS OF 2026! | Star Wars Unlimited",
+   "channel": "Veiled Shot",
+   "channel_id": "UC3hSy-2NdTLLEFlaTd0w_sA",
+   "published": "2027-01-01T07:10:33+00:00",
+   "thumb": "https://i1.ytimg.com/vi/4u3wL0pknZ0/hqdefault.jpg",
+   "url": "https://www.youtube.com/watch?v=4u3wL0pknZ0"
+  },
   {
    "id": "6Dq965ABerY",
    "title": "EASY WINS WITH BUFFED KAZUDA SPACE! | Star Wars Unlimited",
@@ -172,15 +190,6 @@
    "url": "https://www.youtube.com/watch?v=lfJqtG7VIQA"
   },
   {
-   "id": "i2M1pN9GtXQ",
-   "title": "Top 10 ROTATION PROOF LEADERS! | Star Wars Unlimited",
-   "channel": "Veiled Shot",
-   "channel_id": "UC3hSy-2NdTLLEFlaTd0w_sA",
-   "published": "2026-12-21T06:49:03+00:00",
-   "thumb": "https://i2.ytimg.com/vi/i2M1pN9GtXQ/hqdefault.jpg",
-   "url": "https://www.youtube.com/watch?v=i2M1pN9GtXQ"
-  },
-  {
    "id": "vFMjSJCm4Q8",
    "title": "Ahsoka won the National Open and More! - Monday Analysis",
    "channel": "Mog TCG",
@@ -278,15 +287,6 @@
    "published": "2026-12-11T15:22:58+00:00",
    "thumb": "https://i1.ytimg.com/vi/89swHS0KdY4/hqdefault.jpg",
    "url": "https://www.youtube.com/watch?v=89swHS0KdY4"
-  },
-  {
-   "id": "7hHVm0pRwWU",
-   "title": "Star Wars is coming to Magic, is it a Threat to SWU?",
-   "channel": "Thorrks",
-   "channel_id": "UChKP3DoE5J0G4mFEmenv7oA",
-   "published": "2026-12-09T13:35:45+00:00",
-   "thumb": "https://i4.ytimg.com/vi/7hHVm0pRwWU/hqdefault.jpg",
-   "url": "https://www.youtube.com/watch?v=7hHVm0pRwWU"
   },
   {
    "id": "YUiAC6i_v6k",
